@@ -1,22 +1,22 @@
-import "server-only";
-import { proGateEnabled } from "@/lib/env";
+import { PRO_GATE_ENABLED } from "@/lib/config";
 import type { Profile } from "@/lib/supabase/types";
 
 /**
- * Zugriff auf Profi-Funktionen.
+ * Zugriff auf Profi-Funktionen (Anzeige im Browser).
  *
- * Testphase: PRO_GATE_ENABLED=false (Standard) → alle angemeldeten Personen
- * haben Zugriff. Mit PRO_GATE_ENABLED=true zählt profiles.plan.
+ * Testphase: NEXT_PUBLIC_PRO_GATE_ENABLED nicht gesetzt → alle angemeldeten
+ * Personen haben Zugriff. Die eigentliche Prüfung für KI-Anfragen erfolgt
+ * serverseitig in der Edge Function (Secret PRO_GATE_ENABLED + profiles.plan).
  *
  * Erweiterungspunkt Bezahlung (z. B. Stripe):
- *   1. Checkout-Session serverseitig erstellen (Route Handler /api/billing/checkout),
- *   2. Webhook /api/billing/webhook prüft die Signatur und setzt mit dem
- *      service_role-Key `profiles.plan = 'pro'` (Clients können plan nicht ändern,
- *      siehe Spaltenrechte in der Migration),
- *   3. `startCheckoutUrl()` unten auf die Checkout-Route zeigen lassen.
+ *   1. Checkout über eine weitere Edge Function erstellen,
+ *   2. Webhook-Function prüft die Signatur und setzt mit dem service_role-Key
+ *      `profiles.plan = 'pro'` (Clients können plan nicht ändern, siehe
+ *      Spaltenrechte in der Migration),
+ *   3. `startCheckoutUrl()` auf den Checkout zeigen lassen.
  */
 export function hasProAccess(profile: Pick<Profile, "plan"> | null | undefined): boolean {
-  if (!proGateEnabled()) return true;
+  if (!PRO_GATE_ENABLED) return true;
   return profile?.plan === "pro";
 }
 

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { GenerationActions } from "@/components/app/generation-actions";
-import { PrintButton } from "@/components/app/print-button";
 import { MaterialSheets } from "@/components/material/material-sheets";
 import { BerichtView } from "@/components/results/bericht-view";
 import { DiagnoseView } from "@/components/results/diagnose-view";
@@ -20,29 +20,26 @@ import {
   stundeOutputSchema,
   worksheetTextSchema,
 } from "@/lib/ai/schemas";
-import { getGeneration } from "@/lib/generations";
 import { formatDate, t } from "@/lib/i18n";
 import { normalizeMaterial } from "@/lib/material/defaults";
 import { isMaterialType, materialSchemas, type MaterialDoc } from "@/lib/material/types";
 import type { GenerationRow } from "@/lib/supabase/types";
-import {
-  isWorksheetFont,
-  isWorksheetType,
-  type Difficulty,
-  type WorksheetOptions,
-} from "@/lib/worksheets/types";
-
-export const metadata: Metadata = { title: t.app.verlauf.title };
+import { isWorksheetFont, isWorksheetType, type Difficulty, type WorksheetOptions } from "@/lib/worksheets/types";
+import { GenerationActions } from "./generation-actions";
+import { PrintButton } from "./print-button";
+import { ToolLoading } from "./pro-gate";
+import { useSession } from "./session-provider";
+import { useSavedGeneration } from "./use-saved-generation";
 
 const V = t.app.verlauf;
 
 const TOOL_HREF: Record<GenerationRow["kind"], string | null> = {
-  stunde: "/app/stunde",
-  arbeitsblatt: "/app/arbeitsblatt",
-  material: "/app/material",
-  foerderziel: "/app/foerderziele",
-  diagnose: "/app/diagnosen",
-  bericht: "/app/dokumentation",
+  stunde: "/app/stunde/",
+  arbeitsblatt: "/app/arbeitsblatt/",
+  material: "/app/material/",
+  foerderziel: "/app/foerderziele/",
+  diagnose: "/app/diagnosen/",
+  bericht: "/app/dokumentation/",
   frei: null,
 };
 
@@ -111,10 +108,7 @@ function Content({ g }: { g: GenerationRow }) {
         <div className="mx-auto w-full max-w-[720px]">
           <MaterialSheets
             doc={doc}
-            options={{
-              color: opts?.color !== false,
-              font: isWorksheetFont(opts?.font) ? opts.font : "andika",
-            }}
+            options={{ color: opts?.color !== false, font: isWorksheetFont(opts?.font) ? opts.font : "andika" }}
           />
         </div>
       );
@@ -122,31 +116,39 @@ function Content({ g }: { g: GenerationRow }) {
   }
 }
 
-export default async function VerlaufDetailPage({ params }: PageProps<"/app/verlauf/[id]">) {
-  const { id } = await params;
-  const g = await getGeneration(id);
-  if (!g) notFound();
+function Entry({ id }: { id: string }) {
+  const router = useRouter();
+  const saved = useSavedGeneration(id);
+  // Lokale Änderung des Vorlagen-Status ohne Neuladen anzeigen
+  const [templateOverride, setTemplateOverride] = useState<boolean | null>(null);
 
+  if (saved.status === "loading") return <ToolLoading />;
+  if (saved.status !== "ready") {
+    return (
+      <div className="space-y-4">
+        <BackLink />
+        <p className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
+          {V.notFound}
+        </p>
+      </div>
+    );
+  }
+
+  const g = saved.row;
+  const isTemplate = templateOverride ?? g.is_template;
   const toolHref = TOOL_HREF[g.kind];
-  const content = <Content g={g} />;
 
   return (
     <div className="space-y-5">
       <div className="no-print">
-        <Link
-          href="/app/verlauf"
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold hover:text-primary"
-        >
-          <ArrowLeft aria-hidden className="size-4" />
-          {V.title}
-        </Link>
+        <BackLink />
         <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <Badge tone="primary">{t.app.tools[g.kind]}</Badge>
             <h1 className="mt-2 text-2xl font-bold">{g.title || t.app.tools[g.kind]}</h1>
             <p className="mt-1 text-sm text-muted">
               {V.created(formatDate(g.created_at))} ·{" "}
-              {g.expires_at ? V.expires(formatDate(g.expires_at)) : V.neverExpires}
+              {isTemplate ? V.neverExpires : g.expires_at ? V.expires(formatDate(g.expires_at)) : V.neverExpires}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -163,10 +165,41 @@ export default async function VerlaufDetailPage({ params }: PageProps<"/app/verl
           </div>
         </div>
         <div className="mt-3">
-          <GenerationActions id={g.id} isTemplate={g.is_template} redirectAfterDelete="/app/verlauf" />
+          <GenerationActions
+            id={g.id}
+            isTemplate={isTemplate}
+            onChanged={() => setTemplateOverride(!isTemplate)}
+            onDeleted={() => router.push("/app/verlauf/")}
+          />
         </div>
       </div>
-      {content}
+      <Content g={g} />
     </div>
   );
+}
+
+function BackLink() {
+  return (
+    <Link href="/app/verlauf/" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold hover:text-primary">
+      <ArrowLeft aria-hidden className="size-4" />
+      {V.title}
+    </Link>
+  );
+}
+
+export function VerlaufEntry() {
+  const sp = useSearchParams();
+  const { state } = useSession();
+  const id = sp.get("id") ?? "";
+  if (state.mode === "demo") {
+    return (
+      <div className="space-y-4">
+        <BackLink />
+        <p className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
+          {V.demoEmpty}
+        </p>
+      </div>
+    );
+  }
+  return <Entry key={id} id={id} />;
 }

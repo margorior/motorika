@@ -60,6 +60,7 @@ export const de = {
     trust: "Datenschutz",
     login: "Anmelden",
     register: "Kostenlos testen",
+    demo: "Demo ansehen",
     toApp: "Zum Profi-Bereich",
     impressum: "Impressum",
     datenschutz: "Datenschutzerklärung",
@@ -71,7 +72,7 @@ export const de = {
     claim:
       "Für Psychomotoriker:innen, Ergotherapeut:innen und Eltern in Luxemburg und darüber hinaus.",
     rights: "Alle Rechte vorbehalten.",
-    noTracking: "Keine Tracker, keine Werbe-Cookies.",
+    noTracking: "Keine Tracker, keine Cookies.",
     disclaimer:
       "Motorika ersetzt keine Diagnose und keine Therapie durch Fachpersonen.",
   },
@@ -82,6 +83,7 @@ export const de = {
     heroText:
       "Motorika erstellt Stundenbilder, Arbeitsblätter und Fördermaterial für Psychomotorik und Ergotherapie – praxisnah, druckfertig und datenschutzfreundlich auf Servern in der EU.",
     heroCtaPro: "Profi-Bereich testen",
+    heroCtaDemo: "Profi-Bereich ansehen (Demo)",
     heroCtaParents: "Übungen für Eltern",
     heroNote: "Elternbereich kostenlos und ohne Anmeldung.",
     heroCardTitle: "Psychomotorikstunde · 45 Min.",
@@ -282,7 +284,6 @@ export const de = {
     teaserText:
       "Im Profi-Bereich plant Motorika ganze Förderstunden, erstellt Arbeitsblätter und formuliert Berichte – in wenigen Minuten.",
     teaserCta: "Profi-Bereich entdecken",
-    fallbackNotice: "Beispielkatalog (lokal) – Datenbank nicht verbunden.",
     related: "Ähnliche Übungen",
   },
 
@@ -333,10 +334,13 @@ export const de = {
       callbackFailed: "Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.",
       generic: "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
     },
-    notConfiguredTitle: "Anmeldung noch nicht eingerichtet",
+    notConfiguredTitle: "Demo-Version: Anmeldung nicht verfügbar",
     notConfiguredText:
-      "Für dieses Projekt ist noch keine Supabase-Datenbank verbunden. Tragen Sie NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local ein (siehe README).",
-    secureNote: "Ihre Sitzung wird nur mit einem technisch notwendigen Cookie gespeichert.",
+      "Diese Version läuft ohne Datenbank. Sie können den Profi-Bereich trotzdem als Demo ansehen – Arbeitsblätter und Material funktionieren, gespeichert wird nichts.",
+    openDemo: "Demo öffnen",
+    checking: "Anmeldung wird geprüft …",
+    secureNote:
+      "Ihre Anmeldung wird nur im lokalen Speicher Ihres Browsers gehalten (technisch notwendig, keine Cookies).",
   },
 
   app: {
@@ -356,14 +360,12 @@ export const de = {
     },
     demoLabel: "Demo-Modus",
     demoBanner:
-      "Demo-Modus: Supabase ist nicht verbunden. Es gibt keine Anmeldung und nichts wird gespeichert.",
-    notConfiguredTitle: "Profi-Bereich noch nicht eingerichtet",
-    notConfiguredText:
-      "Der Profi-Bereich braucht eine Supabase-Datenbank für Anmeldung, Verlauf und Datenschutz-Funktionen. Bitte folgen Sie der Anleitung im README: Projekt in der Region Frankfurt (eu-central-1) anlegen, Migrationen ausführen und die Variablen in .env.local eintragen.",
-    notConfiguredDemoHint:
-      "Für eine lokale Vorschau ohne Datenbank können Sie DEMO_MODE=true setzen.",
+      "Demo – es wird nichts gespeichert. Ohne Datenbank gibt es keine Anmeldung und keine KI; Arbeitsblätter und Material funktionieren.",
+    aiDisabledDemo:
+      "Im Demo-Modus ist die KI deaktiviert. Arbeitsblätter und Material funktionieren mit Standardinhalten.",
+    loadingSession: "Wird geladen …",
     aiNotConfigured:
-      "Die KI ist noch nicht eingerichtet (ANTHROPIC_API_KEY bzw. AWS-Zugang fehlt). Arbeitsblätter und Material funktionieren trotzdem mit Standardtexten.",
+      "Die KI ist auf dem Server noch nicht eingerichtet (Secrets der Edge Function „ai“ fehlen). Arbeitsblätter und Material funktionieren trotzdem mit Standardtexten.",
     aiNotConfiguredShort: "KI nicht eingerichtet",
     proGateTitle: "Diese Funktion gehört zum Profi-Abo",
     proGateText:
@@ -662,6 +664,7 @@ export const de = {
       created: (date: string) => `Erstellt am ${date}`,
       openTool: "Erneut im Werkzeug öffnen",
       notFound: "Eintrag nicht gefunden.",
+      loadError: "Die Einträge konnten nicht geladen werden.",
       demoEmpty: "Im Demo-Modus wird nichts gespeichert.",
     },
 
@@ -670,14 +673,14 @@ export const de = {
       text: "Hier behalten Sie die Kontrolle über Ihre Daten.",
       whereTitle: "Wo und wie Ihre Daten verarbeitet werden",
       whereItems: [
-        "Konto und gespeicherte Ergebnisse: Supabase, Rechenzentrum Frankfurt (EU).",
-        "KI-Anfragen: werden ohne Ihren Namen und nach automatischer Entfernung von Kontaktdaten an das KI-Modell gesendet – je nach Einrichtung über AWS Bedrock in der EU (Frankfurt) oder über die Anthropic API. Eingaben werden nicht zum Training verwendet und von Motorika nicht protokolliert.",
-        "Cookies: nur ein technisch notwendiges Sitzungs-Cookie für die Anmeldung. Keine Analyse, keine Werbung.",
+        "Webseite: statisch über GitHub Pages ausgeliefert (GitHub Inc., USA). Dabei verarbeitet GitHub technisch Ihre IP-Adresse; die Webseite selbst speichert nichts.",
+        "Konto und gespeicherte Ergebnisse: Supabase, Rechenzentrum Frankfurt (EU), geschützt durch Row Level Security.",
+        "KI-Anfragen: laufen über eine Supabase Edge Function in Frankfurt. Vorher werden Kontaktdaten und Daten automatisch entfernt; das Modell erhält keinen Namen – je nach Einrichtung Claude über AWS Bedrock (Frankfurt) oder über die Anthropic API. Keine Nutzung zum Training, keine Protokollierung der Inhalte.",
+        "Keine Cookies: Die Anmeldung wird im lokalen Speicher Ihres Browsers gehalten (technisch notwendig). Keine Analyse, keine Werbung.",
         "Als Fachkraft sind Sie Verantwortliche:r für die Daten Ihrer Klient:innen; Motorika verarbeitet sie in Ihrem Auftrag.",
       ],
-      providerLabel: "KI-Anbieter dieser Installation",
-      providerBedrock: "AWS Bedrock (EU, Frankfurt)",
-      providerAnthropic: "Anthropic API",
+      providerLabel: "KI-Verarbeitung",
+      providerValue: "Supabase Edge Function, Frankfurt (eu-central-1)",
       retentionTitle: "Aufbewahrungsdauer",
       retentionText:
         "Gespeicherte Ergebnisse werden nach dieser Zeit automatisch gelöscht. Vorlagen sind ausgenommen.",
@@ -700,6 +703,8 @@ export const de = {
       deleteConfirmLabel: (word: string) => `Zur Bestätigung „${word}“ eingeben`,
       deleteWord: "LÖSCHEN",
       deleteButton: "Konto endgültig löschen",
+      demoDisabled: "Im Demo-Modus gibt es kein Konto und keine gespeicherten Daten.",
+      exportError: "Der Export ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
       deleteMismatch: "Bitte geben Sie das Bestätigungswort exakt ein.",
       deleted: "Ihr Konto wurde gelöscht.",
       deletedText:

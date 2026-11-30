@@ -20,7 +20,9 @@ function NavList({
   return (
     <ul className="space-y-0.5">
       {items.map((item) => {
-        const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
+        // trailingSlash: true → Pfade enden auf „/“
+        const path = pathname.replace(/\/+$/, "") || "/";
+        const active = item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
         const Icon = item.icon;
         return (
           <li key={item.href}>

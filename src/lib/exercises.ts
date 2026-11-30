@@ -1,46 +1,18 @@
-import "server-only";
-import fallbackData from "@/data/exercises.json";
-import { isSupabaseConfigured } from "@/lib/env";
-import { createPublicClient } from "@/lib/supabase/server";
+import data from "@/data/exercises.json";
 import type { Exercise } from "@/lib/taxonomy";
 
-// Übungskatalog: aus Supabase (öffentliche, veröffentlichte Einträge) oder –
-// ohne Konfiguration bzw. bei Fehlern – aus der lokalen JSON-Datei.
+// Übungskatalog des Elternbereichs: vollständig statisch aus der JSON-Datei.
+// (Die Tabelle public.exercises + supabase/seed.sql bleiben für später, die
+// Seite hängt aber nicht von der Datenbank ab.)
 
-const FIELDS =
-  "slug, title, summary, category, age_groups, focus_areas, material, steps, variations, duration_min, lang, published";
+const exercises: Exercise[] = (data as Exercise[])
+  .filter((e) => e.published)
+  .sort((a, b) => a.title.localeCompare(b.title, "de"));
 
-const fallback = (fallbackData as Exercise[]).filter((e) => e.published);
-
-export type CatalogSource = "database" | "fallback";
-
-export async function getExercises(): Promise<{ exercises: Exercise[]; source: CatalogSource }> {
-  if (isSupabaseConfigured()) {
-    try {
-      const { data, error } = await createPublicClient()
-        .from("exercises")
-        .select(FIELDS)
-        .eq("published", true)
-        .eq("lang", "de")
-        .order("title");
-      if (!error && data && data.length > 0) {
-        return { exercises: data as Exercise[], source: "database" };
-      }
-    } catch {
-      // Fallback unten
-    }
-  }
-  return {
-    exercises: [...fallback].sort((a, b) => a.title.localeCompare(b.title, "de")),
-    source: "fallback",
-  };
+export function getExercises(): Exercise[] {
+  return exercises;
 }
 
-export async function getExercise(slug: string): Promise<Exercise | null> {
-  const { exercises } = await getExercises();
+export function getExercise(slug: string): Exercise | null {
   return exercises.find((e) => e.slug === slug) ?? null;
-}
-
-export function fallbackSlugs(): string[] {
-  return fallback.map((e) => e.slug);
 }

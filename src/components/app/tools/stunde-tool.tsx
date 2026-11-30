@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import type { StundeInput } from "@/lib/ai/inputs";
 import type { StundeOutput } from "@/lib/ai/schemas";
 import { Alert } from "@/components/ui/alert";
@@ -138,7 +139,7 @@ export function StundeTool({
                 onChange={(e) => set("goals", e.target.value)}
               />
             </Field>
-            {!aiEnabled ? <Alert tone="warning">{t.app.aiNotConfigured}</Alert> : null}
+            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage()}</Alert> : null}
             <Button type="submit" size="lg" disabled={!aiEnabled || state.status === "loading"}>
               <Sparkles aria-hidden className="size-4" />
               {state.status === "loading" ? t.common.generating : T.submit}

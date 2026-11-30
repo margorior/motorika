@@ -4,7 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LoaderCircle, Sparkles } from "lucide-react";
 import { t } from "@/lib/i18n";
-import type { FreiOutput } from "@/lib/ai/schemas";
+import type { FreiOutput, RouterTool } from "@/lib/ai/schemas";
+import { aiUnavailableMessage, invokeAI, piiWarning } from "@/lib/ai/invoke";
+import { heuristicRoute, routeToHref } from "@/lib/ai/router";
+import type { PiiFinding } from "@/lib/privacy/pii";
+import { sanitizeInput } from "@/lib/privacy/pii";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { FreiView } from "@/components/results/frei-view";
@@ -14,9 +18,20 @@ import { useGenerate } from "./use-generate";
 
 const D = t.app.dashboard;
 
-type RouteResponse =
-  | { ok: true; tool: string; toolLabel: string; href: string | null; query: string; warning: string | null }
-  | { ok: false; message?: string };
+type RouteResponse = {
+  ok: true;
+  tool: RouterTool;
+  href: string | null;
+  query: string;
+  findings: PiiFinding[];
+};
+
+/** Ohne KI (Demo): Zuordnung per Stichwort-Heuristik direkt im Browser. */
+function localRoute(text: string): RouteResponse {
+  const { value, findings } = sanitizeInput({ query: text });
+  const route = heuristicRoute(value.query);
+  return { ok: true, tool: route.tool, href: routeToHref(route, value.query), query: value.query, findings };
+}
 
 export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
   const router = useRouter();
@@ -35,18 +50,16 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
     setWarning(null);
     setRouteInfo(null);
     try {
-      const res = await fetch("/api/ai/route", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: text }),
-      });
-      const data = (await res.json().catch(() => null)) as RouteResponse | null;
-      if (!data || !data.ok) {
-        setError(data && !data.ok && data.message ? data.message : t.common.unknownError);
-        return;
+      let data: RouteResponse;
+      if (aiEnabled) {
+        const res = await invokeAI<RouteResponse>({ action: "route", query: text });
+        // Bei Fehlern der Edge Function trotzdem weiterleiten (Heuristik).
+        data = res.ok ? res : localRoute(text);
+      } else {
+        data = localRoute(text);
       }
-      setWarning(data.warning);
-      setRouteInfo(D.routedTo(data.toolLabel));
+      setWarning(piiWarning(data.findings));
+      setRouteInfo(D.routedTo(t.app.tools[data.tool]));
       if (data.href) {
         router.push(data.href);
         return;
@@ -129,7 +142,7 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
           </Alert>
         ) : null}
         {warning ? <Alert tone="privacy">{warning}</Alert> : null}
-        {!aiEnabled ? <Alert tone="info">{t.app.aiNotConfigured}</Alert> : null}
+        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage()}</Alert> : null}
       </div>
 
       <ResultStatus

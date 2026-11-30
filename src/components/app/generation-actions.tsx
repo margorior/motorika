@@ -1,9 +1,8 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Bookmark, BookmarkCheck, Trash2 } from "lucide-react";
-import { deleteGeneration, setTemplate } from "@/app/app/actions";
+import { deleteGeneration, setTemplate } from "@/lib/data/account";
 import { t } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 
@@ -12,13 +11,14 @@ const V = t.app.verlauf;
 export function GenerationActions({
   id,
   isTemplate,
-  redirectAfterDelete,
+  onChanged,
+  onDeleted,
 }: {
   id: string;
   isTemplate: boolean;
-  redirectAfterDelete?: string;
+  onChanged: () => void;
+  onDeleted: () => void;
 }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   return (
@@ -31,7 +31,7 @@ export function GenerationActions({
         onClick={() =>
           startTransition(async () => {
             await setTemplate(id, !isTemplate);
-            router.refresh();
+            onChanged();
           })
         }
       >
@@ -50,9 +50,8 @@ export function GenerationActions({
         onClick={() => {
           if (!window.confirm(V.deleteConfirm)) return;
           startTransition(async () => {
-            await deleteGeneration(id);
-            if (redirectAfterDelete) router.push(redirectAfterDelete);
-            else router.refresh();
+            const res = await deleteGeneration(id);
+            if (res.ok) onDeleted();
           });
         }}
       >

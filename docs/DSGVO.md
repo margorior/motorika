@@ -10,11 +10,15 @@ Zuständige Aufsichtsbehörde in Luxemburg: **CNPD – Commission nationale pour
 
 | Bereich | Daten | Einordnung |
 |---|---|---|
-| Elternbereich | keine personenbezogenen Daten (kein Konto, keine Cookies, kein Tracking) | – |
+| Alle Seitenaufrufe | IP-Adresse, Zeitpunkt, angefragte URL, User-Agent – technisch beim Hoster **GitHub Pages** (GitHub Inc., USA) | Art. 6 Abs. 1 lit. f (Auslieferung, Sicherheit) |
+| Elternbereich | darüber hinaus keine personenbezogenen Daten (kein Konto, keine Cookies, kein Tracking) | – |
 | Profi-Konto | E-Mail, Passwort-Hash (bei Supabase Auth), Anzeigename, Beruf, Sprache, Tarif, Aufbewahrungsdauer | „normale“ Daten, Art. 6 DSGVO |
 | Einwilligungen | Zeitstempel und Version (Datenschutzerklärung, Verzicht auf identifizierende Kinderdaten) | Nachweispflicht Art. 7 Abs. 1 |
 | Eingaben & Ergebnisse | Alter, Förderziele, Diagnosen/Themen, Beobachtungen, Berichte – pseudonymisiert über Kürzel | **potenziell Gesundheitsdaten von Kindern, Art. 9 DSGVO** |
 | Nutzungszähler (`ai_usage`) | Nutzer-ID, Zeitpunkt, Werkzeug (ohne Inhalte) | Missbrauchs- und Kostenschutz |
+| Anmeldesitzung | Zugriffstoken im **localStorage** des Browsers (kein Cookie) | technisch notwendig |
+
+**Architektur (Stand: statische Version):** Die Webseite ist ein reiner statischer Export (HTML/JS) auf GitHub Pages und verarbeitet selbst keine Daten auf einem Server. Der Browser spricht direkt mit **Supabase in Frankfurt** (Datenbank + Auth, abgesichert durch RLS). KI-Anfragen laufen über die **Supabase Edge Function `ai`**, die gezielt in **eu-central-1 (Frankfurt)** aufgerufen wird; nur dort liegen die KI-Schlüssel.
 
 **Pseudonymisierte Daten bleiben personenbezogene Daten** (Erwägungsgrund 26). Diagnosen wie DCD, ADHS oder Autismus sind Gesundheitsdaten, auch wenn nur ein Kürzel verwendet wird.
 
@@ -37,7 +41,8 @@ Zuständige Aufsichtsbehörde in Luxemburg: **CNPD – Commission nationale pour
 - [ ] **KI-Anbieter** – eine der beiden Varianten:
   - [ ] **AWS Bedrock (empfohlen für Gesundheitsdaten):** AWS-Vertrag mit dem AWS-DPA (in den AWS Service Terms enthalten, Vertragspartner für EU-Kunden in der Regel Amazon Web Services EMEA SARL, Luxemburg). Region **eu-central-1 (Frankfurt)** fest einstellen (`AWS_REGION=eu-central-1`). Falls ein Modell nur über ein *Cross-Region-Inferenzprofil* verfügbar ist, ausschließlich **EU-Profile** verwenden. Laut AWS werden Prompts und Antworten bei Bedrock nicht gespeichert und nicht für das Training verwendet – aktuell prüfen und dokumentieren.
   - [ ] **Anthropic API (direkt):** Commercial Terms und **DPA von Anthropic** abschließen. Anthropic PBC sitzt in den USA → **Drittlandübermittlung** (Art. 44 ff.): prüfen, ob eine Zertifizierung unter dem EU-US Data Privacy Framework besteht; andernfalls Standardvertragsklauseln + Transfer Impact Assessment. Aufbewahrungsfristen des Anbieters (z. B. für Missbrauchserkennung) dokumentieren; ggf. Zero-Data-Retention vereinbaren. Für Gesundheitsdaten von Kindern ist diese Variante deutlich schwerer zu rechtfertigen – **Bedrock in der EU bevorzugen**.
-- [ ] **Hoster** `[HOSTER]`: AVV abschließen. Bei Vercel: Region `fra1` (siehe `vercel.json`), Vercel Inc. ist US-Unternehmen → DPA mit SCC. Alternativ einen Hoster mit Sitz und Rechenzentrum in der EU wählen.
+- [ ] **Hoster: GitHub Pages** (GitHub Inc., USA; Tochter von Microsoft). Beim Abruf der Seite verarbeitet GitHub die **IP-Adressen der Besucher:innen** (Server-Logs, Sicherheit). Rechtsgrundlage: berechtigtes Interesse an einer sicheren Auslieferung (Art. 6 Abs. 1 lit. f). **Drittlandübermittlung**: prüfen, ob GitHub unter dem **EU-US Data Privacy Framework** zertifiziert ist (über Microsoft), sonst Standardvertragsklauseln; Vertragslage dokumentieren (GitHub Privacy Statement; ein DPA steht i. d. R. nur mit kostenpflichtigen Verträgen zur Verfügung). Die statische Seite selbst speichert nichts. **Alternative für strengste Anforderungen:** gleichen `out/`-Ordner bei einem EU-Hoster mit AVV ausliefern.
+- [ ] **Supabase Edge Functions**: Teil des Supabase-DPA. Aufruf erzwingt die Region `eu-central-1` (`FunctionRegion.EuCentral1`); in den Funktions-Logs stehen nur Metadaten, **keine Prompts** (der Code protokolliert keine Inhalte).
 - [ ] **E-Mail-Versand** (Bestätigungs- und Anmeldelinks): Der eingebaute Supabase-Mailversand ist nur für Tests gedacht. Für den Betrieb eigenen SMTP-Dienst (möglichst EU-Anbieter) in Supabase hinterlegen und AVV schließen.
 - [ ] Alle Verträge, Versionen und Datum der Unterzeichnung ablegen.
 
@@ -65,16 +70,19 @@ Zuständige Aufsichtsbehörde in Luxemburg: **CNPD – Commission nationale pour
 
 Bereits im Code umgesetzt (Stand Prototyp) – vor Livegang verifizieren:
 
-- [x] **EU-Region** für Datenbank (Anleitung im README) und optional für KI (Bedrock eu-central-1).
+- [x] **EU-Region** für Datenbank (Anleitung im README), Edge Function in Frankfurt und optional KI über Bedrock eu-central-1.
 - [x] **Row Level Security** auf allen Tabellen: Jede Fachkraft sieht ausschließlich eigene Daten (`auth.uid() = user_id`); der Übungskatalog ist nur lesend öffentlich.
 - [x] Nutzer:innen können ihren Tarif (`profiles.plan`) nicht selbst ändern (Spaltenrechte).
-- [x] **PII-Filter serverseitig vor jeder KI-Anfrage:** E-Mail-Adressen, Telefonnummern, Datumsangaben (z. B. Geburtsdaten), luxemburgische Matrikelnummern (13 Ziffern), IBAN und typische Namensmuster werden maskiert; die Fachkraft wird informiert.
+- [x] **PII-Filter serverseitig (Edge Function) vor jeder KI-Anfrage:** E-Mail-Adressen, Telefonnummern, Datumsangaben (z. B. Geburtsdaten), luxemburgische Matrikelnummern (13 Ziffern), IBAN und typische Namensmuster werden maskiert; die Fachkraft wird informiert.
 - [x] **Kürzel statt Namen** in der Dokumentation (Formularprüfung).
-- [x] **Keine Protokollierung von Prompts oder Ergebnissen** in Server-Logs.
-- [x] **Ratenbegrenzung** der KI-Anfragen pro Nutzer:in und Tag (`AI_DAILY_LIMIT`).
-- [x] **KI-Schlüssel nur serverseitig**, nie im Browser.
-- [x] **Sicherheits-Header** (Content-Security-Policy, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy, nosniff).
-- [x] **Keine Cookies außer der Supabase-Sitzung**, keine Analyse- oder Marketing-Tools, keine externen Skripte.
+- [x] **Keine Protokollierung von Prompts oder Ergebnissen** (die Edge Function loggt nur Fehlertypen).
+- [x] **JWT-Prüfung in der Edge Function**; alle DB-Zugriffe der Funktion laufen mit dem JWT der Person (RLS), **kein service_role-Key**.
+- [x] **CORS** der Edge Function nur für `https://margorior.github.io` und localhost (erweiterbar per Secret `ALLOWED_ORIGINS`).
+- [x] **Ratenbegrenzung** der KI-Anfragen pro Nutzer:in und Tag (Secret `AI_DAILY_LIMIT` der Edge Function).
+- [x] **KI-Schlüssel nur als Supabase-Secrets der Edge Function**, nie im Browser oder im Repository. Im Browser liegt nur der öffentliche anon-Key (Schutz durch RLS).
+- [x] **Content-Security-Policy** und **Referrer-Policy** als `<meta>`-Tags (GitHub Pages erlaubt keine eigenen HTTP-Header). HTTPS erzwingt GitHub Pages; `github.io` steht auf der HSTS-Preload-Liste.
+- [ ] Einschränkung dokumentieren: `frame-ancestors`/X-Frame-Options, Permissions-Policy und nosniff sind auf GitHub Pages **nicht** setzbar. Wer sie braucht: eigenen Hoster/Proxy (z. B. EU-CDN) vor `out/` schalten.
+- [x] **Keine Cookies.** Die Anmeldesitzung liegt im localStorage (technisch notwendig). Keine Analyse- oder Marketing-Tools, keine externen Skripte.
 - [x] **Selbst gehostete Schriften** (next/font) – kein Abruf von Google-Servern (vgl. LG München I, Urteil vom 20.01.2022, Az. 3 O 17493/20).
 - [x] **Automatische Löschung** abgelaufener Ergebnisse (Funktion + `pg_cron`-Job).
 - [x] **Export und Kontolöschung** per Selbstbedienung im Datenschutz-Center.
@@ -116,7 +124,7 @@ Organisatorisch noch zu erledigen:
 
 ## 9. Cookies und Tracking
 
-- [x] Es wird nur das **Sitzungs-Cookie von Supabase Auth** gesetzt – technisch unbedingt erforderlich für die Anmeldung. Nach Art. 4 Abs. 3 lit. e der luxemburgischen Loi du 30 mai 2005 (Umsetzung der ePrivacy-Richtlinie) ist dafür **keine Einwilligung** nötig → **kein Cookie-Banner**.
+- [x] Es werden **keine Cookies** gesetzt. Für die Anmeldung speichert Supabase Auth die Sitzung im **localStorage** des Browsers. Auch das ist ein Zugriff auf das Endgerät im Sinne der ePrivacy-Regeln, aber **technisch unbedingt erforderlich** für den ausdrücklich gewünschten Dienst (Art. 4 Abs. 3 lit. e der luxemburgischen Loi du 30 mai 2005) → **keine Einwilligung, kein Banner**. Im Elternbereich und ohne Anmeldung wird nichts gespeichert.
 - [x] Keine Analyse-, Werbe- oder Social-Media-Dienste, keine Einbettungen von Drittanbietern.
 - [ ] Bei jeder künftigen Erweiterung (z. B. Bezahldienst Stripe, Support-Chat, Statistik) neu bewerten: Einwilligung erforderlich? Datenschutzerklärung und AVV anpassen.
 
@@ -124,7 +132,7 @@ Organisatorisch noch zu erledigen:
 
 ## 10. Transparenz und Texte
 
-- [ ] **Datenschutzerklärung** (`/datenschutz`) vervollständigen: Platzhalter `[NAME]`, `[ADRESSE]`, `[E-MAIL]`, `[RCS-NUMMER]`, `[HOSTER]`, `[DATUM]` ersetzen; tatsächlich genutzten KI-Anbieter eintragen.
+- [ ] **Datenschutzerklärung** (`/datenschutz`) vervollständigen: Platzhalter `[NAME]`, `[ADRESSE]`, `[E-MAIL]`, `[RCS-NUMMER]`, `[DATUM]` ersetzen; tatsächlich genutzten KI-Anbieter eintragen (Bedrock oder Anthropic).
 - [ ] **Impressum** (`/impressum`) vervollständigen.
 - [ ] **Nutzungsbedingungen + AVV** für Fachkräfte erstellen (inkl. Hinweis: keine Namen, keine identifizierenden Daten, fachliche Prüfung der KI-Ergebnisse).
 - [ ] Hinweise zur **KI-Nutzung** (Transparenz; KI-Verordnung der EU beachten, insbesondere Transparenzpflichten für KI-generierte Inhalte).
@@ -135,7 +143,8 @@ Organisatorisch noch zu erledigen:
 ## 11. Vor dem Livegang – Kurzliste
 
 - [ ] Supabase-Projekt in Frankfurt, Migration und Seed ausgeführt, `pg_cron` aktiv
-- [ ] AVV/DPA mit Supabase, KI-Anbieter, Hoster, E-Mail-Dienst unterschrieben
+- [ ] Edge Function `ai` deployt, Secrets gesetzt, Aufruf aus `https://margorior.github.io/motorika/` getestet
+- [ ] AVV/DPA mit Supabase und KI-Anbieter unterschrieben, Vertragslage mit GitHub (Pages) und E-Mail-Dienst dokumentiert
 - [ ] KI über **Bedrock eu-central-1** konfiguriert (empfohlen)
 - [ ] DSFA dokumentiert, Verzeichnis von Verarbeitungstätigkeiten angelegt
 - [ ] Datenschutzerklärung, Impressum, Nutzungsbedingungen, AVV für Fachkräfte veröffentlicht

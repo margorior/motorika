@@ -35,7 +35,8 @@ export default function DatenschutzDe() {
       <ul>
         <li>
           <strong>Elternbereich:</strong> frei zugänglich, ohne Anmeldung. Wir erheben dort keine
-          personenbezogenen Daten über Sie oder Ihr Kind und setzen keine Cookies.
+          personenbezogenen Daten über Sie oder Ihr Kind und setzen keine Cookies. Die Website
+          ist eine statische Seite: Sie speichert selbst nichts auf einem eigenen Server.
         </li>
         <li>
           <strong>Profi-Bereich – Ihr Konto:</strong> Für die Kontodaten der registrierten
@@ -51,14 +52,22 @@ export default function DatenschutzDe() {
         </li>
       </ul>
 
-      <h2>3. Aufruf der Website (Server-Protokolle)</h2>
+      <h2>3. Aufruf der Website (Hosting über GitHub Pages)</h2>
       <p>
-        Beim Aufruf der Website verarbeitet unser Hoster <Placeholder>[HOSTER]</Placeholder>{" "}
-        technisch notwendige Verbindungsdaten (IP-Adresse, Zeitpunkt, aufgerufene Seite,
-        Browsertyp), um die Website auszuliefern und vor Angriffen zu schützen.
-        Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1
-        lit. f DSGVO). Diese Protokolle werden nach <Placeholder>[ANZAHL]</Placeholder> Tagen
-        gelöscht. Wir verwenden keine Analyse- oder Statistikdienste.
+        Die Website wird als statische Seite über <strong>GitHub Pages</strong> ausgeliefert,
+        einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107,
+        USA. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten (insbesondere
+        Ihre IP-Adresse, Zeitpunkt, aufgerufene Seite und Browsertyp), um die Seite
+        auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes
+        Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f
+        DSGVO). Dabei können Daten in die USA übermittelt werden; GitHub stützt dies nach
+        eigenen Angaben auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln
+        (Art. 46 Abs. 2 lit. c DSGVO). Einzelheiten:{" "}
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">
+          GitHub General Privacy Statement
+        </a>
+        . Die statische Website selbst speichert keine Daten; wir verwenden keine Analyse- oder
+        Statistikdienste.
       </p>
 
       <h2>4. Registrierung und Anmeldung im Profi-Bereich</h2>
@@ -94,8 +103,8 @@ export default function DatenschutzDe() {
           ist ausschließlich ein Kürzel vorgesehen.
         </li>
         <li>
-          <strong>Automatischer Filter:</strong> Vor jeder KI-Anfrage entfernt unser Server
-          automatisch erkennbare E-Mail-Adressen, Telefonnummern, Datumsangaben,
+          <strong>Automatischer Filter:</strong> Vor jeder KI-Anfrage entfernt unsere
+          Server-Funktion in Frankfurt automatisch erkennbare E-Mail-Adressen, Telefonnummern, Datumsangaben,
           luxemburgische Matrikelnummern, IBAN und typische Namensangaben und informiert Sie
           darüber.
         </li>
@@ -104,7 +113,7 @@ export default function DatenschutzDe() {
           von KI-Modellen verwendet.
         </li>
         <li>
-          <strong>Keine Protokollierung:</strong> Wir speichern Eingaben nicht in Server-Logs.
+          <strong>Keine Protokollierung:</strong> Wir speichern Eingaben nicht in Protokollen.
           Gespeichert werden Ergebnisse nur in Ihrem Verlauf, den nur Sie einsehen können.
         </li>
         <li>
@@ -120,7 +129,9 @@ export default function DatenschutzDe() {
         Abs. 3 DSGVO, Verarbeitung durch Personen, die dem Berufsgeheimnis unterliegen).
       </p>
       <p>
-        Die KI-Verarbeitung erfolgt in dieser Installation über:{" "}
+        KI-Anfragen werden über eine Server-Funktion von Supabase (Edge Function) in der Region
+        Frankfurt (eu-central-1) abgewickelt; nur dort liegen die Zugangsschlüssel zum
+        KI-Modell. Das KI-Modell (Claude) wird in dieser Installation genutzt über:{" "}
         <Placeholder>[AWS BEDROCK, REGION EU-CENTRAL-1 (FRANKFURT) – ODER – ANTHROPIC API]</Placeholder>
         . KI-Ergebnisse können fehlerhaft sein und müssen fachlich geprüft werden; sie sind
         keine Diagnose.
@@ -133,8 +144,9 @@ export default function DatenschutzDe() {
       </p>
       <ul>
         <li>
-          <strong>Supabase</strong> (Supabase Inc., USA) – Datenbank und Anmeldung. Speicherort
-          der Daten: Rechenzentrum in der EU (Frankfurt am Main, Region eu-central-1).
+          <strong>Supabase</strong> (Supabase Inc., USA) – Datenbank, Anmeldung und
+          Server-Funktion für KI-Anfragen. Speicher- und Verarbeitungsort: Rechenzentrum in der EU
+          (Frankfurt am Main, Region eu-central-1).
         </li>
         <li>
           <strong>KI-Verarbeitung</strong> – je nach Einrichtung eine der folgenden Varianten:
@@ -147,8 +159,8 @@ export default function DatenschutzDe() {
           </ul>
         </li>
         <li>
-          <strong>Hosting:</strong> <Placeholder>[HOSTER]</Placeholder>, Region{" "}
-          <Placeholder>[REGION]</Placeholder>.
+          <strong>Hosting der statischen Website:</strong> GitHub Inc., USA (GitHub Pages),
+          siehe Abschnitt 3.
         </li>
         <li>
           <strong>E-Mail-Versand</strong> für Bestätigungs- und Anmeldelinks:{" "}
@@ -160,7 +172,7 @@ export default function DatenschutzDe() {
       <h2>7. Übermittlung in Drittländer</h2>
       <p>
         Wir speichern Ihre Daten in der EU. Einige Dienstleister haben ihren Sitz in den USA
-        (z. B. Supabase Inc., Anthropic PBC). Soweit dabei eine Übermittlung oder ein Zugriff
+        (z. B. GitHub Inc. für die Auslieferung der Website, Supabase Inc., Anthropic PBC). Soweit dabei eine Übermittlung oder ein Zugriff
         aus einem Drittland möglich ist, stützen wir diese auf einen Angemessenheitsbeschluss
         der EU-Kommission (EU-US Data Privacy Framework, sofern der Anbieter zertifiziert ist)
         oder auf Standardvertragsklauseln nach Art. 46 Abs. 2 lit. c DSGVO. Bei Nutzung von
@@ -189,19 +201,21 @@ export default function DatenschutzDe() {
         </li>
       </ul>
 
-      <h2>9. Cookies</h2>
+      <h2>9. Cookies und lokaler Speicher</h2>
       <p>
-        Wir setzen ausschließlich ein technisch notwendiges Cookie für die Anmeldung im
-        Profi-Bereich (Sitzungs-Cookie von Supabase Auth). Es ist für die Bereitstellung des
-        von Ihnen ausdrücklich gewünschten Dienstes unbedingt erforderlich und daher nach
+        Wir setzen <strong>keine Cookies</strong>. Wenn Sie sich im Profi-Bereich anmelden,
+        speichert die Anmeldung (Supabase Auth) Ihr Sitzungstoken im lokalen Speicher Ihres
+        Browsers (localStorage), damit Sie angemeldet bleiben. Das ist für die Bereitstellung
+        des von Ihnen ausdrücklich gewünschten Dienstes unbedingt erforderlich und daher nach
         Art. 4 Abs. 3 lit. e des luxemburgischen Gesetzes vom 30. Mai 2005 ohne Einwilligung
-        zulässig. Wir verwenden keine Analyse-, Werbe- oder Tracking-Cookies und keine
-        Dienste von Drittanbietern im Browser. Im Elternbereich werden keine Cookies gesetzt.
+        zulässig; beim Abmelden wird es entfernt. Wir verwenden keine Analyse-, Werbe- oder
+        Tracking-Dienste und keine Dienste von Drittanbietern im Browser. Im Elternbereich wird
+        nichts gespeichert.
       </p>
 
       <h2>10. Schriftarten</h2>
       <p>
-        Alle Schriftarten werden von unserem eigenen Server ausgeliefert. Beim Aufruf der
+        Alle Schriftarten sind Teil der Website und werden zusammen mit ihr ausgeliefert. Beim Aufruf der
         Website wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern
         hergestellt.
       </p>

@@ -1,29 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { ShieldCheck } from "lucide-react";
 import { RegisterForm } from "@/components/auth/auth-forms";
-import { Alert } from "@/components/ui/alert";
+import { DemoNotice } from "@/components/auth/demo-notice";
 import { Card, CardBody } from "@/components/ui/card";
-import { isSupabaseConfigured } from "@/lib/env";
 import { t } from "@/lib/i18n";
 
 export const metadata: Metadata = { title: t.auth.registerTitle, robots: { index: false } };
 
-export default async function RegisterPage() {
-  await connection();
-  const configured = isSupabaseConfigured();
+export default function RegisterPage() {
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-12 sm:py-16">
       <h1 className="text-3xl font-bold">{t.auth.registerTitle}</h1>
       <p className="mt-2 text-muted">{t.auth.registerText}</p>
 
       <div className="mt-6 space-y-4">
-        {!configured ? (
-          <Alert tone="warning" title={t.auth.notConfiguredTitle}>
-            {t.auth.notConfiguredText}
-          </Alert>
-        ) : null}
+        <DemoNotice />
         <Card>
           <CardBody>
             <RegisterForm />
@@ -35,7 +27,7 @@ export default async function RegisterPage() {
         </div>
         <p className="text-center text-sm text-muted">
           {t.auth.haveAccount}{" "}
-          <Link href="/login" className="font-semibold text-primary underline underline-offset-4">
+          <Link href="/login/" className="font-semibold text-primary underline underline-offset-4">
             {t.auth.toLogin}
           </Link>
         </p>

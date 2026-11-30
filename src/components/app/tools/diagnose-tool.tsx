@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import type { DiagnoseInput } from "@/lib/ai/inputs";
 import type { DiagnoseOutput } from "@/lib/ai/schemas";
 import { Alert } from "@/components/ui/alert";
@@ -98,7 +99,7 @@ export function DiagnoseTool({
                 </Select>
               </Field>
             </div>
-            {!aiEnabled ? <Alert tone="warning">{t.app.aiNotConfigured}</Alert> : null}
+            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage()}</Alert> : null}
             <Button type="submit" size="lg" disabled={!canSubmit}>
               <Sparkles aria-hidden className="size-4" />
               {state.status === "loading" ? t.common.generating : T.submit}

@@ -1,15 +1,26 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { Lock } from "lucide-react";
-import { getAppContext } from "@/lib/auth";
+import { LoaderCircle, Lock } from "lucide-react";
 import { hasProAccess, startCheckoutUrl } from "@/lib/billing";
+import { PRO_GATE_ENABLED } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
+import { useSession } from "./session-provider";
 
-/** Zeigt den Inhalt nur mit Profi-Zugang (PRO_GATE_ENABLED + profiles.plan). */
-export async function RequirePro({ children }: { children: ReactNode }) {
-  const ctx = await getAppContext();
-  if (ctx.mode !== "user" || hasProAccess(ctx.profile)) return <>{children}</>;
+/** Zeigt den Inhalt nur mit Profi-Zugang (Anzeige; geprüft wird in der Edge Function). */
+export function RequirePro({ children }: { children: ReactNode }) {
+  const { state } = useSession();
+  if (!PRO_GATE_ENABLED || state.mode !== "user") return <>{children}</>;
+  if (!state.profileLoaded) {
+    return (
+      <div className="flex justify-center p-10" role="status">
+        <LoaderCircle aria-hidden className="size-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+  if (hasProAccess(state.profile)) return <>{children}</>;
 
   const checkout = startCheckoutUrl();
   return (
@@ -31,5 +42,15 @@ export async function RequirePro({ children }: { children: ReactNode }) {
         </div>
       </CardBody>
     </Card>
+  );
+}
+
+/** Platzhalter, während ein Werkzeug seine URL-Parameter liest. */
+export function ToolLoading() {
+  return (
+    <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-6" role="status">
+      <LoaderCircle aria-hidden className="size-5 animate-spin text-primary" />
+      <span className="text-muted">{t.app.loadingSession}</span>
+    </div>
   );
 }

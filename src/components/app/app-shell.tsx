@@ -1,12 +1,16 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { FlaskConical, LogOut } from "lucide-react";
-import { logoutAction } from "@/lib/auth-actions";
+import { getSupabase } from "@/lib/supabase/client";
 import { t } from "@/lib/i18n";
 import { Logo } from "@/components/site/logo";
 import { AppNav } from "./app-nav";
 import { MobileNav } from "./mobile-nav";
 
 function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
+  const router = useRouter();
   if (demo) {
     return (
       <p className="flex items-center gap-2 px-3 text-sm text-muted">
@@ -17,16 +21,22 @@ function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
   }
   return (
     <div className="space-y-2 px-1">
-      {email ? <p className="truncate px-2 text-sm text-muted" title={email}>{email}</p> : null}
-      <form action={logoutAction}>
-        <button
-          type="submit"
-          className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-[0.95rem] font-medium text-ink hover:bg-bg"
-        >
-          <LogOut aria-hidden className="size-5 text-muted" />
-          {t.auth.logout}
-        </button>
-      </form>
+      {email ? (
+        <p className="truncate px-2 text-sm text-muted" title={email}>
+          {email}
+        </p>
+      ) : null}
+      <button
+        type="button"
+        onClick={async () => {
+          await getSupabase()?.auth.signOut();
+          router.replace("/");
+        }}
+        className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-[0.95rem] font-medium text-ink hover:bg-bg"
+      >
+        <LogOut aria-hidden className="size-5 text-muted" />
+        {t.auth.logout}
+      </button>
     </div>
   );
 }
@@ -46,7 +56,7 @@ export function AppShell({
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur no-print">
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <Logo href="/app" />
+            <Logo href="/app/" />
             <span className="hidden rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary-hover sm:inline">
               {t.app.areaName}
             </span>
@@ -55,7 +65,7 @@ export function AppShell({
         </div>
       </header>
       {demo ? (
-        <div className="border-b border-[#f3d99a] bg-accent-soft px-4 py-2 text-center text-sm no-print">
+        <div role="status" className="border-b border-[#f3d99a] bg-accent-soft px-4 py-2 text-center text-sm font-medium no-print">
           {t.app.demoBanner}
         </div>
       ) : null}

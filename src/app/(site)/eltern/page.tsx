@@ -6,15 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { getExercises } from "@/lib/exercises";
 import { t } from "@/lib/i18n";
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = {
   title: t.eltern.title,
   description: t.eltern.intro,
 };
 
-export default async function ElternPage() {
-  const { exercises, source } = await getExercises();
+export default function ElternPage() {
+  const exercises = getExercises();
 
   return (
     <>
@@ -25,9 +23,6 @@ export default async function ElternPage() {
           </Badge>
           <h1 className="mt-3 text-3xl font-bold sm:text-5xl">{t.eltern.title}</h1>
           <p className="mt-3 max-w-2xl text-base text-ink/80 sm:text-lg">{t.eltern.intro}</p>
-          {source === "fallback" ? (
-            <p className="mt-3 text-xs text-muted">{t.eltern.fallbackNotice}</p>
-          ) : null}
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IS_DEMO } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { LogoMark } from "./logo";
 
@@ -22,8 +23,8 @@ export function SiteFooter() {
           <Link href="/#profi" className="inline-flex min-h-11 items-center hover:text-primary">
             {t.nav.profi}
           </Link>
-          <Link href="/login" className="inline-flex min-h-11 items-center hover:text-primary">
-            {t.nav.login}
+          <Link href={IS_DEMO ? "/app/" : "/login/"} className="inline-flex min-h-11 items-center hover:text-primary">
+            {IS_DEMO ? t.nav.demo : t.nav.login}
           </Link>
         </nav>
         <nav aria-label={t.nav.footerNav} className="flex flex-col text-sm">

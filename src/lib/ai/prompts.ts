@@ -1,5 +1,3 @@
-import "server-only";
-import { t } from "@/lib/i18n";
 import type {
   ArbeitsblattInput,
   BerichtInput,
@@ -13,10 +11,53 @@ import { MOTIF_KEYS } from "@/lib/motifs";
 import { WORKSHEET_TYPES } from "@/lib/worksheets/types";
 import { MATERIAL_TYPES } from "@/lib/material/types";
 
-const LANGUAGE = t.meta.aiLanguage;
+// Diese Datei wird unverändert auch in der Supabase Edge Function verwendet
+// (npm run edge:sync → supabase/functions/_shared/prompts.ts). Keine
+// Browser- oder Next-spezifischen Importe!
+
+/** Antwortsprache je UI-Sprache (Mehrsprachigkeit als Erweiterung vorbereitet). */
+export const AI_LANGUAGES = {
+  de: "Deutsch",
+  fr: "Französisch",
+  lb: "Luxemburgisch",
+  en: "Englisch",
+} as const;
+export type AILocale = keyof typeof AI_LANGUAGES;
+
+export function isAILocale(v: unknown): v is AILocale {
+  return typeof v === "string" && v in AI_LANGUAGES;
+}
+
+/** Bezeichnungen der Arbeitsblatt-Arten für den Prompt. */
+export const WORKSHEET_PROMPT_LABELS: Record<(typeof WORKSHEET_TYPES)[number], string> = {
+  schwung: "Schwungübungen",
+  nachfahren: "Linien nachfahren",
+  labyrinth: "Labyrinth",
+  punkte: "Punkt-zu-Punkt",
+  muster: "Muster fortsetzen",
+  spiegel: "Spiegelbilder",
+  schneiden: "Schneideübungen",
+  wahrnehmung: "Visuelle Wahrnehmung",
+  konzentration: "Konzentrationsblatt",
+};
+
+/** Bezeichnungen der Materialarten für den Prompt. */
+export const MATERIAL_PROMPT_LABELS: Record<(typeof MATERIAL_TYPES)[number], string> = {
+  wuerfel: "Bewegungswürfel",
+  stationen: "Stationskarten",
+  urkunde: "Urkunde",
+  belohnung: "Belohnungskarten",
+  wochenplan: "Wochenplan",
+  memory: "Memory",
+  bildkarten: "Bildkarten",
+  domino: "Domino",
+  wuerfelspiel: "Würfelspiel",
+};
 
 /** Gemeinsamer Systemprompt – stabil gehalten (Prompt-Caching-freundlich). */
-export const SYSTEM_PROMPT = `Du bist eine erfahrene Fachkraft für Psychomotorik und Ergotherapie mit langjähriger Praxis in Grundschulen, Maisons Relais und Förderzentren in Luxemburg. Du unterstützt Kolleginnen und Kollegen bei der Vorbereitung.
+export function systemPrompt(locale: AILocale = "de"): string {
+  const LANGUAGE = AI_LANGUAGES[locale];
+  return `Du bist eine erfahrene Fachkraft für Psychomotorik und Ergotherapie mit langjähriger Praxis in Grundschulen, Maisons Relais und Förderzentren in Luxemburg. Du unterstützt Kolleginnen und Kollegen bei der Vorbereitung.
 
 Arbeitsweise:
 - Antworte ausschließlich auf ${LANGUAGE}, fachlich präzise, praxisnah und in klarer, freundlicher Sprache. Verwende geschlechtergerechte Formen sparsam (z. B. „Fachkraft“, „das Kind“).
@@ -27,6 +68,7 @@ Arbeitsweise:
 - Personenbezogene Daten: Verwende nie Namen. Sprich von „dem Kind“ oder nutze das angegebene Kürzel. Erfinde keine persönlichen Details.
 - Literatur: Erfinde NIEMALS bibliografische Angaben (keine Autor-Jahr-Titel-Zitate, keine DOIs, keine Seitenzahlen). Nenne höchstens allgemein bekannte Ansätze und Rahmenmodelle (z. B. Sensorische Integrationstherapie nach Ayres, CO-OP-Ansatz, Motopädagogik/Psychomotorik nach Kiphard, kindzentrierte und kompetenzorientierte Psychomotorik, ICF-CY, Bobath-Konzept, Affolter-Modell, motorisches Lernen) und kennzeichne Unsicherheiten offen, etwa: „Die Evidenzlage ist uneinheitlich“.
 - Halte dich exakt an das vorgegebene JSON-Schema. Leere Listen sind erlaubt, wenn etwas nicht passt.`;
+}
 
 function ageText(age: number | null | undefined): string {
   return age ? `${age} Jahre` : "nicht angegeben (Grundschulalter annehmen)";
@@ -118,7 +160,8 @@ ${i.query}
 Beantworte die Anfrage praxisnah. Gliedere in 2–6 Abschnitte mit kurzer Erklärung ("text") und konkreten Punkten ("punkte"), z. B. Übungen mit kurzer Anleitung. "hinweis": kurzer Sicherheits- oder Anpassungshinweis.`;
 }
 
-export function arbeitsblattPrompt(i: ArbeitsblattInput, typeLabel: string, typeGoal: string): string {
+export function arbeitsblattPrompt(i: ArbeitsblattInput, typeGoal: string): string {
+  const typeLabel = WORKSHEET_PROMPT_LABELS[i.type];
   return `Gestalte die Texte für ein Arbeitsblatt. Die Linien und Formen werden automatisch gezeichnet – du lieferst nur Texte und ein Motiv.
 
 - Art: ${typeLabel} (typisches Förderziel: ${typeGoal})
@@ -155,7 +198,8 @@ const MATERIAL_SPECS: Record<(typeof MATERIAL_TYPES)[number], string> = {
     'Würfelspiel: genau 20 Felder in "fields" mit kurzem Bewegungsauftrag (max. 28 Zeichen) oder leerem Text für Ruhefelder; "rules": 3–4 kurze Spielregeln.',
 };
 
-export function materialPrompt(i: MaterialInput, typeLabel: string): string {
+export function materialPrompt(i: MaterialInput): string {
+  const typeLabel = MATERIAL_PROMPT_LABELS[i.type];
   return `Erstelle die Inhalte für druckbares Material. Das Layout wird automatisch gestaltet – du lieferst nur die Inhalte.
 
 - Material: ${typeLabel}

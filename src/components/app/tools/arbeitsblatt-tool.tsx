@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Shuffle, Sparkles } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import { WorksheetSheet } from "@/components/worksheet/worksheet-sheet";
 import { defaultWorksheetText } from "@/lib/worksheets/defaults";
 import {
@@ -194,7 +195,7 @@ export function ArbeitsblattTool({
         </Card>
 
         <ResultStatus status={state.status} error={state.error} warning={state.warning} />
-        {!aiEnabled ? <Alert tone="info">{t.app.aiNotConfigured}</Alert> : null}
+        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage()}</Alert> : null}
 
         <details className="rounded-[var(--radius-card)] border border-line bg-surface p-4">
           <summary className="cursor-pointer text-sm font-semibold">{T.editTexts}</summary>

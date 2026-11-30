@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Sparkles } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import type { BerichtInput } from "@/lib/ai/inputs";
 import type { BerichtOutput } from "@/lib/ai/schemas";
 import { Alert } from "@/components/ui/alert";
@@ -125,7 +126,7 @@ export function BerichtTool({
                 onChange={(e) => set("notes", e.target.value)}
               />
             </Field>
-            {!aiEnabled ? <Alert tone="warning">{t.app.aiNotConfigured}</Alert> : null}
+            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage()}</Alert> : null}
             <Button type="submit" size="lg" disabled={!canSubmit}>
               <Sparkles aria-hidden className="size-4" />
               {state.status === "loading" ? t.common.generating : T.submit}

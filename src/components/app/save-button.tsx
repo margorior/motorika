@@ -2,11 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { Check, Save } from "lucide-react";
-import { saveGeneration } from "@/app/app/actions";
+import { saveGeneration } from "@/lib/data/account";
 import { t } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 
-/** Speichert den aktuellen Stand (Arbeitsblatt/Material) im Verlauf. */
+/** Speichert den aktuellen Stand (Arbeitsblatt/Material) im Verlauf (RLS). */
 export function SaveButton({
   label,
   getPayload,

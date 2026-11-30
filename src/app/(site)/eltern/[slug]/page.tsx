@@ -9,24 +9,25 @@ import { Badge } from "@/components/ui/badge";
 import { getExercise, getExercises } from "@/lib/exercises";
 import { t } from "@/lib/i18n";
 
-export const revalidate = 3600;
+// Alle Übungsseiten werden beim Build aus src/data/exercises.json erzeugt.
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  const { exercises } = await getExercises();
-  return exercises.map((e) => ({ slug: e.slug }));
+export function generateStaticParams() {
+  return getExercises().map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/eltern/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const exercise = await getExercise(slug);
+  const exercise = getExercise(slug);
   if (!exercise) return { title: t.common.notFoundTitle };
   return { title: exercise.title, description: exercise.summary };
 }
 
 export default async function ExercisePage({ params }: PageProps<"/eltern/[slug]">) {
   const { slug } = await params;
-  const [exercise, { exercises }] = await Promise.all([getExercise(slug), getExercises()]);
+  const exercise = getExercise(slug);
   if (!exercise) notFound();
+  const exercises = getExercises();
 
   const related = exercises
     .filter(

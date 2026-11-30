@@ -1,25 +1,23 @@
-// Kleine Helfer zum Auslesen von searchParams (Vorbelegung der Formulare).
+// Helfer zum Auslesen von URL-Parametern (Vorbelegung der Formulare im Browser).
 
-export type SP = Record<string, string | string[] | undefined>;
+type Params = { get(name: string): string | null };
 
-export function spString(sp: SP, key: string, max = 400): string {
-  const v = sp[key];
-  const s = Array.isArray(v) ? v[0] : v;
-  return (s ?? "").slice(0, max);
+export function spString(sp: Params, key: string, max = 400): string {
+  return (sp.get(key) ?? "").slice(0, max);
 }
 
-export function spInt(sp: SP, key: string, min: number, max: number, fallback: number): number {
+export function spInt(sp: Params, key: string, min: number, max: number, fallback: number): number {
   const n = Number.parseInt(spString(sp, key, 10), 10);
   if (!Number.isFinite(n)) return fallback;
   return Math.min(max, Math.max(min, n));
 }
 
-export function spIntOrNull(sp: SP, key: string, min: number, max: number): number | null {
+export function spIntOrNull(sp: Params, key: string, min: number, max: number): number | null {
   const n = Number.parseInt(spString(sp, key, 10), 10);
   if (!Number.isFinite(n)) return null;
   return Math.min(max, Math.max(min, n));
 }
 
-export function spFlag(sp: SP, key: string): boolean {
+export function spFlag(sp: Params, key: string): boolean {
   return spString(sp, key, 5) === "1";
 }

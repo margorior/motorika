@@ -1,40 +1,80 @@
 "use client";
 
+import { useState, useTransition } from "react";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Mail } from "lucide-react";
-import {
-  loginAction,
-  magicLinkAction,
-  registerAction,
-  type AuthState,
-} from "@/lib/auth-actions";
+import { z } from "zod";
+import { absoluteUrl, IS_DEMO } from "@/lib/config";
+import { CONSENT_VERSIONS } from "@/lib/consent";
 import { t } from "@/lib/i18n";
+import { getSupabase } from "@/lib/supabase/client";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select } from "@/components/ui/form";
 
-const initial: AuthState = {};
+const emailSchema = z.email();
 
-export function LoginForm({ next }: { next: string }) {
-  const [state, action, pending] = useActionState(loginAction, initial);
+type Msg = { tone: "error" | "success"; text: string } | null;
+
+function mapAuthError(error: { message?: string; code?: string; status?: number }): string {
+  const m = (error.message ?? "").toLowerCase();
+  const code = error.code;
+  if (code === "invalid_credentials" || m.includes("invalid login")) return t.auth.errors.invalidCredentials;
+  if (code === "email_not_confirmed" || m.includes("not confirmed")) return t.auth.errors.emailNotConfirmed;
+  if (code === "weak_password") return t.auth.errors.weakPassword;
+  if (code === "user_already_exists" || m.includes("already registered")) return t.auth.errors.userExists;
+  if (code?.startsWith("over_") || error.status === 429 || m.includes("rate limit")) return t.auth.errors.rateLimited;
+  return t.auth.errors.generic;
+}
+
+/** Nur interne Ziele unter /app zulassen (kein Open Redirect). */
+function useNext(): string {
+  const sp = useSearchParams();
+  const next = sp.get("next") ?? "/app/";
+  return next.startsWith("/app") && !next.startsWith("//") ? next : "/app/";
+}
+
+function MessageBox({ msg }: { msg: Msg }) {
+  if (!msg) return null;
   return (
-    <form action={action} className="space-y-4" noValidate>
-      <input type="hidden" name="next" value={next} />
-      {state.error ? (
-        <Alert tone="error" role="alert">
-          {state.error}
-        </Alert>
-      ) : null}
+    <Alert tone={msg.tone} role={msg.tone === "error" ? "alert" : "status"}>
+      {msg.text}
+    </Alert>
+  );
+}
+
+export function LoginForm() {
+  const router = useRouter();
+  const next = useNext();
+  const [msg, setMsg] = useState<Msg>(null);
+  const [pending, startTransition] = useTransition();
+
+  return (
+    <form
+      className="space-y-4"
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        const form = new FormData(e.currentTarget);
+        const email = String(form.get("email") ?? "").trim();
+        const password = String(form.get("password") ?? "");
+        if (!emailSchema.safeParse(email).success) {
+          setMsg({ tone: "error", text: t.auth.errors.invalidEmail });
+          return;
+        }
+        startTransition(async () => {
+          const supabase = getSupabase();
+          if (!supabase) return;
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) setMsg({ tone: "error", text: mapAuthError(error) });
+          else router.replace(next);
+        });
+      }}
+    >
+      <MessageBox msg={msg} />
       <Field label={t.auth.email} htmlFor="login-email">
-        <Input
-          id="login-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          defaultValue={state.email}
-        />
+        <Input id="login-email" name="email" type="email" autoComplete="email" required disabled={IS_DEMO} />
       </Field>
       <Field label={t.auth.password} htmlFor="login-password">
         <Input
@@ -43,34 +83,52 @@ export function LoginForm({ next }: { next: string }) {
           type="password"
           autoComplete="current-password"
           required
+          disabled={IS_DEMO}
         />
       </Field>
-      <Button type="submit" className="w-full" size="lg" disabled={pending}>
+      <Button type="submit" className="w-full" size="lg" disabled={IS_DEMO || pending}>
         {pending ? t.common.loading : t.auth.submitLogin}
       </Button>
     </form>
   );
 }
 
-export function MagicLinkForm({ next }: { next: string }) {
-  const [state, action, pending] = useActionState(magicLinkAction, initial);
+export function MagicLinkForm() {
+  const [msg, setMsg] = useState<Msg>(null);
+  const [pending, startTransition] = useTransition();
+
   return (
-    <form action={action} className="space-y-3" noValidate>
-      <input type="hidden" name="next" value={next} />
+    <form
+      className="space-y-3"
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
+        if (!emailSchema.safeParse(email).success) {
+          setMsg({ tone: "error", text: t.auth.errors.invalidEmail });
+          return;
+        }
+        startTransition(async () => {
+          const supabase = getSupabase();
+          if (!supabase) return;
+          const { error } = await supabase.auth.signInWithOtp({
+            email,
+            options: { shouldCreateUser: false, emailRedirectTo: absoluteUrl("/app/") },
+          });
+          // Aus Datenschutzgründen nicht verraten, ob ein Konto existiert.
+          if (error && (error.status === 429 || error.code?.startsWith("over_"))) {
+            setMsg({ tone: "error", text: t.auth.errors.rateLimited });
+          } else {
+            setMsg({ tone: "success", text: t.auth.magicLinkSent });
+          }
+        });
+      }}
+    >
       <div>
         <p className="font-semibold">{t.auth.magicLinkTitle}</p>
         <p className="text-sm text-muted">{t.auth.magicLinkText}</p>
       </div>
-      {state.error ? (
-        <Alert tone="error" role="alert">
-          {state.error}
-        </Alert>
-      ) : null}
-      {state.success ? (
-        <Alert tone="success" role="status">
-          {state.success}
-        </Alert>
-      ) : null}
+      <MessageBox msg={msg} />
       <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor="magic-email" className="sr-only">
           {t.auth.email}
@@ -82,9 +140,9 @@ export function MagicLinkForm({ next }: { next: string }) {
           autoComplete="email"
           placeholder={t.auth.email}
           required
-          defaultValue={state.email}
+          disabled={IS_DEMO}
         />
-        <Button type="submit" variant="secondary" disabled={pending} className="shrink-0">
+        <Button type="submit" variant="secondary" disabled={IS_DEMO || pending} className="shrink-0">
           <Mail aria-hidden className="size-4" />
           {t.auth.submitMagicLink}
         </Button>
@@ -94,32 +152,65 @@ export function MagicLinkForm({ next }: { next: string }) {
 }
 
 export function RegisterForm() {
-  const [state, action, pending] = useActionState(registerAction, initial);
+  const router = useRouter();
+  const [msg, setMsg] = useState<Msg>(null);
+  const [done, setDone] = useState(false);
+  const [pending, startTransition] = useTransition();
 
-  if (state.success) {
+  if (done) {
     return (
       <Alert tone="success" role="status" title={t.auth.registerTitle}>
-        {state.success}
+        {t.auth.registerSuccess}
       </Alert>
     );
   }
 
   return (
-    <form action={action} className="space-y-4" noValidate>
-      {state.error ? (
-        <Alert tone="error" role="alert">
-          {state.error}
-        </Alert>
-      ) : null}
+    <form
+      className="space-y-4"
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        const form = new FormData(e.currentTarget);
+        const email = String(form.get("email") ?? "").trim();
+        const password = String(form.get("password") ?? "");
+        const displayName = String(form.get("display_name") ?? "").trim().slice(0, 80);
+        const professionRaw = String(form.get("profession") ?? "andere");
+        const profession = ["psychomotorik", "ergotherapie", "andere"].includes(professionRaw)
+          ? professionRaw
+          : "andere";
+        if (!emailSchema.safeParse(email).success) return setMsg({ tone: "error", text: t.auth.errors.invalidEmail });
+        if (password.length < 10) return setMsg({ tone: "error", text: t.auth.errors.weakPassword });
+        if (form.get("consent_privacy") !== "on" || form.get("consent_no_names") !== "on") {
+          return setMsg({ tone: "error", text: t.auth.consentRequired });
+        }
+        startTransition(async () => {
+          const supabase = getSupabase();
+          if (!supabase) return;
+          const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: absoluteUrl("/app/"),
+              // Der Datenbank-Trigger legt daraus Profil und consent_events
+              // (mit Server-Zeitstempel) an.
+              data: {
+                display_name: displayName,
+                profession,
+                consent_privacy_version: CONSENT_VERSIONS.privacy_policy,
+                consent_no_child_identifiers_version: CONSENT_VERSIONS.no_child_identifiers,
+              },
+            },
+          });
+          if (error) setMsg({ tone: "error", text: mapAuthError(error) });
+          else if (data.session) router.replace("/app/");
+          else setDone(true);
+        });
+      }}
+    >
+      <MessageBox msg={msg} />
       <Field label={t.auth.email} htmlFor="reg-email">
-        <Input
-          id="reg-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          defaultValue={state.email}
-        />
+        <Input id="reg-email" name="email" type="email" autoComplete="email" required disabled={IS_DEMO} />
       </Field>
       <Field label={t.auth.password} htmlFor="reg-password" hint={t.auth.passwordHint}>
         <Input
@@ -129,19 +220,15 @@ export function RegisterForm() {
           autoComplete="new-password"
           minLength={10}
           required
+          disabled={IS_DEMO}
         />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field
-          label={t.auth.displayName}
-          htmlFor="reg-name"
-          optional={t.common.optional}
-          hint={t.auth.displayNameHint}
-        >
-          <Input id="reg-name" name="display_name" autoComplete="nickname" maxLength={80} />
+        <Field label={t.auth.displayName} htmlFor="reg-name" optional={t.common.optional} hint={t.auth.displayNameHint}>
+          <Input id="reg-name" name="display_name" autoComplete="nickname" maxLength={80} disabled={IS_DEMO} />
         </Field>
         <Field label={t.auth.profession} htmlFor="reg-profession">
-          <Select id="reg-profession" name="profession" defaultValue="psychomotorik">
+          <Select id="reg-profession" name="profession" defaultValue="psychomotorik" disabled={IS_DEMO}>
             {Object.entries(t.auth.professions).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -154,19 +241,20 @@ export function RegisterForm() {
         <Checkbox
           name="consent_privacy"
           required
+          disabled={IS_DEMO}
           label={
             <>
               {t.auth.consentPrivacyPrefix}
-              <Link href="/datenschutz" target="_blank" className="font-semibold text-primary underline">
+              <Link href="/datenschutz/" target="_blank" className="font-semibold text-primary underline">
                 {t.auth.consentPrivacyLink}
               </Link>
               {t.auth.consentPrivacySuffix}
             </>
           }
         />
-        <Checkbox name="consent_no_names" required label={t.auth.consentNoNames} />
+        <Checkbox name="consent_no_names" required disabled={IS_DEMO} label={t.auth.consentNoNames} />
       </div>
-      <Button type="submit" className="w-full" size="lg" disabled={pending}>
+      <Button type="submit" className="w-full" size="lg" disabled={IS_DEMO || pending}>
         {pending ? t.common.loading : t.auth.submitRegister}
       </Button>
       <p className="text-xs text-muted">{t.auth.secureNote}</p>

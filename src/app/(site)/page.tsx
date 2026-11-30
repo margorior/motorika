@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
+import { IS_DEMO } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -35,6 +36,9 @@ const TRUST_ICONS = [Server, UserRound, Lock, Trash2];
 
 export default function LandingPage() {
   const L = t.landing;
+  // Ohne Supabase (Demo-Build): direkt in den Profi-Bereich statt zur Registrierung
+  const proHref = IS_DEMO ? "/app/" : "/registrieren/";
+  const proLabel = IS_DEMO ? L.heroCtaDemo : L.heroCtaPro;
   return (
     <>
       {/* Hero */}
@@ -45,8 +49,8 @@ export default function LandingPage() {
             <h1 className="mt-3 text-4xl font-bold leading-[1.05] sm:text-6xl">{L.heroTitle}</h1>
             <p className="mt-5 max-w-xl text-lg text-muted">{L.heroText}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/registrieren" size="lg">
-                {L.heroCtaPro}
+              <ButtonLink href={proHref} size="lg">
+                {proLabel}
                 <ArrowRight aria-hidden className="size-4" />
               </ButtonLink>
               <ButtonLink href="/eltern" variant="accent" size="lg">
@@ -143,7 +147,7 @@ export default function LandingPage() {
                 ))}
               </ul>
               <div className="mt-auto pt-6">
-                <ButtonLink href="/registrieren" variant="accent">
+                <ButtonLink href={proHref} variant="accent">
                   {L.proSpaceCta}
                   <ArrowRight aria-hidden className="size-4" />
                 </ButtonLink>
@@ -251,7 +255,7 @@ export default function LandingPage() {
                 </ul>
                 <div className="mt-auto pt-6">
                   <ButtonLink
-                    href={plan.href}
+                    href={plan.href === "/registrieren" ? proHref : plan.href}
                     variant={plan.key === "eltern" ? "accent" : highlight ? "primary" : "secondary"}
                     className="w-full"
                   >
@@ -272,8 +276,8 @@ export default function LandingPage() {
             <h2 className="text-2xl font-bold sm:text-3xl">{L.finalTitle}</h2>
             <p className="mt-2 text-white/80">{L.finalText}</p>
           </div>
-          <ButtonLink href="/registrieren" variant="accent" size="lg" className="shrink-0">
-            {L.heroCtaPro}
+          <ButtonLink href={proHref} variant="accent" size="lg" className="shrink-0">
+            {proLabel}
             <ArrowRight aria-hidden className="size-4" />
           </ButtonLink>
         </div>

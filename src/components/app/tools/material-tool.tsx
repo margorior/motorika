@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { t } from "@/lib/i18n";
+import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import { MaterialSheets } from "@/components/material/material-sheets";
 import { defaultMaterial } from "@/lib/material/defaults";
 import { MATERIAL_TYPES, type MaterialDoc, type MaterialType } from "@/lib/material/types";
@@ -145,7 +146,7 @@ export function MaterialTool({
           </CardBody>
         </Card>
         <ResultStatus status={state.status} error={state.error} warning={state.warning} />
-        {!aiEnabled ? <Alert tone="info">{t.app.aiNotConfigured}</Alert> : null}
+        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage()}</Alert> : null}
       </div>
 
       <div className="min-w-0 space-y-3">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { IS_DEMO } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { ButtonLink } from "@/components/ui/button";
 import { Logo } from "./logo";
@@ -34,12 +35,20 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
-          <ButtonLink href="/login" variant="ghost" size="sm">
-            {t.nav.login}
-          </ButtonLink>
-          <ButtonLink href="/registrieren" size="sm">
-            {t.nav.register}
-          </ButtonLink>
+          {IS_DEMO ? (
+            <ButtonLink href="/app/" size="sm">
+              {t.nav.demo}
+            </ButtonLink>
+          ) : (
+            <>
+              <ButtonLink href="/login/" variant="ghost" size="sm">
+                {t.nav.login}
+              </ButtonLink>
+              <ButtonLink href="/registrieren/" size="sm">
+                {t.nav.register}
+              </ButtonLink>
+            </>
+          )}
         </div>
         <details className="group relative md:hidden">
           <summary
@@ -61,12 +70,20 @@ export function SiteHeader() {
               ))}
             </nav>
             <div className="mt-2 grid gap-2 border-t border-line pt-2">
-              <ButtonLink href="/login" variant="secondary" size="sm">
-                {t.nav.login}
-              </ButtonLink>
-              <ButtonLink href="/registrieren" size="sm">
-                {t.nav.register}
-              </ButtonLink>
+              {IS_DEMO ? (
+                <ButtonLink href="/app/" size="sm">
+                  {t.nav.demo}
+                </ButtonLink>
+              ) : (
+                <>
+                  <ButtonLink href="/login/" variant="secondary" size="sm">
+                    {t.nav.login}
+                  </ButtonLink>
+                  <ButtonLink href="/registrieren/" size="sm">
+                    {t.nav.register}
+                  </ButtonLink>
+                </>
+              )}
             </div>
           </div>
         </details>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { t } from "@/lib/i18n";
+import { invokeAI, piiWarning } from "@/lib/ai/invoke";
+import type { PiiFinding } from "@/lib/privacy/pii";
 
 export type GenerateState<T> = {
   status: "idle" | "loading" | "done" | "error";
@@ -12,12 +13,19 @@ export type GenerateState<T> = {
   generationId: string | null;
 };
 
-type ApiResponse<T> =
-  | { ok: true; output: T; title: string; warning: string | null; generationId: string | null }
-  | { ok: false; error: string; message?: string };
+type GenerateResponse<T> = {
+  ok: true;
+  output: T;
+  title: string;
+  generationId: string | null;
+  findings: PiiFinding[];
+};
 
-/** Ruft /api/ai/generate auf und verwaltet Lade-, Fehler- und Ergebniszustand. */
-export function useGenerate<T>(kind: string, initial?: { output: T; title: string; generationId?: string | null }) {
+/** Ruft die Edge Function „ai“ (Aktion generate) auf und verwaltet den Zustand. */
+export function useGenerate<T>(
+  kind: string,
+  initial?: { output: T; title: string; generationId?: string | null },
+) {
   const [state, setState] = useState<GenerateState<T>>({
     status: initial ? "done" : "idle",
     output: initial?.output ?? null,
@@ -30,31 +38,20 @@ export function useGenerate<T>(kind: string, initial?: { output: T; title: strin
   const run = useCallback(
     async (input: unknown) => {
       setState((s) => ({ ...s, status: "loading", error: null, warning: null }));
-      try {
-        const res = await fetch("/api/ai/generate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind, input }),
-        });
-        const data = (await res.json().catch(() => null)) as ApiResponse<T> | null;
-        if (!data || !data.ok) {
-          const message = data && !data.ok && data.message ? data.message : t.app.aiError;
-          setState((s) => ({ ...s, status: "error", error: message }));
-          return null;
-        }
-        setState({
-          status: "done",
-          output: data.output,
-          title: data.title,
-          warning: data.warning,
-          error: null,
-          generationId: data.generationId,
-        });
-        return data.output;
-      } catch {
-        setState((s) => ({ ...s, status: "error", error: t.app.aiError }));
+      const res = await invokeAI<GenerateResponse<T>>({ action: "generate", kind, input });
+      if (!res.ok) {
+        setState((s) => ({ ...s, status: "error", error: res.message }));
         return null;
       }
+      setState({
+        status: "done",
+        output: res.output,
+        title: res.title,
+        warning: piiWarning(res.findings),
+        error: null,
+        generationId: res.generationId,
+      });
+      return res.output;
     },
     [kind],
   );
