@@ -1,11 +1,12 @@
 import { TriangleAlert } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useT } from "@/lib/i18n/client";
 import type { DiagnoseOutput } from "@/lib/ai/schemas";
 import { BulletList, ResultDocument, ResultSection } from "./section";
 
-const S = t.app.diagnosen.sections;
-
 export function DiagnoseView({ data }: { data: DiagnoseOutput }) {
+  const t = useT();
+  const S = t.app.diagnosen.sections;
   return (
     <ResultDocument title={data.diagnose}>
       <p className="flex gap-2 rounded-xl bg-accent-soft p-4 text-sm">

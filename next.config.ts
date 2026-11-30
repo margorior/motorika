@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Globale 404-Seite (src/app/global-not-found.tsx), da die Root-Layouts
+  // unter /[lang] bzw. (root) liegen und es kein gemeinsames Layout gibt.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

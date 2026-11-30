@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { fitFontSize, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
 import { CutRect, MARGIN, Page, Scissors, TextLines, gridCells, type Ctx } from "../shared";
@@ -7,7 +6,7 @@ import { CutRect, MARGIN, Page, Scissors, TextLines, gridCells, type Ctx } from 
 type Content = MaterialContentMap["belohnung"];
 
 export function BelohnungLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const area = { x: MARGIN, y: 27, w: 210 - 2 * MARGIN, h: 256 };
   const cells = gridCells(2, 4, area, 5);
   return (

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useT } from "@/lib/i18n/client";
 import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import type { FoerderzielInput } from "@/lib/ai/inputs";
 import type { FoerderzielOutput } from "@/lib/ai/schemas";
@@ -15,7 +16,6 @@ import { PrintButton } from "../print-button";
 import { AIDisclaimer, ResultStatus } from "../result-status";
 import { useAutoStart, useGenerate } from "../use-generate";
 
-const T = t.app.foerderziele;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export function FoerderzielTool({
@@ -29,6 +29,8 @@ export function FoerderzielTool({
   autoStart: boolean;
   aiEnabled: boolean;
 }) {
+  const t = useT();
+  const T = t.app.foerderziele;
   const [input, setInput] = useState<FoerderzielInput>(initialInput);
   const { state, run } = useGenerate<FoerderzielOutput>("foerderziel", initialOutput ?? undefined);
   const canSubmit = aiEnabled && input.goal.trim().length >= 3 && state.status !== "loading";
@@ -85,7 +87,7 @@ export function FoerderzielTool({
                 </button>
               ))}
             </div>
-            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage()}</Alert> : null}
+            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage(t)}</Alert> : null}
             <Button type="submit" size="lg" disabled={!canSubmit}>
               <Sparkles aria-hidden className="size-4" />
               {state.status === "loading" ? t.common.generating : T.submit}

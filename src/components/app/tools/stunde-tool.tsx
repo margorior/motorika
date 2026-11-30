@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useT } from "@/lib/i18n/client";
 import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import type { StundeInput } from "@/lib/ai/inputs";
 import type { StundeOutput } from "@/lib/ai/schemas";
@@ -15,7 +16,6 @@ import { PrintButton } from "../print-button";
 import { AIDisclaimer, ResultStatus } from "../result-status";
 import { useAutoStart, useGenerate } from "../use-generate";
 
-const T = t.app.stunde;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const DURATIONS = [30, 45, 60, 90];
 
@@ -30,6 +30,8 @@ export function StundeTool({
   autoStart: boolean;
   aiEnabled: boolean;
 }) {
+  const t = useT();
+  const T = t.app.stunde;
   const [input, setInput] = useState<StundeInput>(initialInput);
   const { state, run } = useGenerate<StundeOutput>("stunde", initialOutput ?? undefined);
   const set = <K extends keyof StundeInput>(key: K, value: StundeInput[K]) =>
@@ -139,7 +141,7 @@ export function StundeTool({
                 onChange={(e) => set("goals", e.target.value)}
               />
             </Field>
-            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage()}</Alert> : null}
+            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage(t)}</Alert> : null}
             <Button type="submit" size="lg" disabled={!aiEnabled || state.status === "loading"}>
               <Sparkles aria-hidden className="size-4" />
               {state.status === "loading" ? t.common.generating : T.submit}

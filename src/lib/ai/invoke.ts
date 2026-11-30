@@ -1,6 +1,6 @@
 import { FunctionRegion, FunctionsHttpError } from "@supabase/supabase-js";
 import { AI_ENABLED, IS_DEMO } from "@/lib/config";
-import { t } from "@/lib/i18n";
+import { getDictionary, type Dictionary, type Locale } from "@/lib/i18n";
 import type { PiiFinding } from "@/lib/privacy/pii";
 import { getSupabase } from "@/lib/supabase/client";
 
@@ -9,7 +9,7 @@ import { getSupabase } from "@/lib/supabase/client";
 export type AIErrorResult = { ok: false; error: string; message: string };
 
 /** Fehlercodes der Edge Function → verständliche Meldung. */
-export function aiErrorMessage(code: string, extra?: { limit?: number }): string {
+export function aiErrorMessage(t: Dictionary, code: string, extra?: { limit?: number }): string {
   switch (code) {
     case "unauthorized":
       return t.app.unauthorized;
@@ -31,7 +31,7 @@ export function aiErrorMessage(code: string, extra?: { limit?: number }): string
 }
 
 /** Hinweis, welche Daten vor der KI-Anfrage entfernt wurden. */
-export function piiWarning(findings: PiiFinding[] | undefined | null): string | null {
+export function piiWarning(t: Dictionary, findings: PiiFinding[] | undefined | null): string | null {
   if (!findings || findings.length === 0) return null;
   const items = findings.map((f) => `${f.count}× ${t.app.piiTypes[f.type]}`).join(", ");
   return t.app.piiRemoved(items);
@@ -39,14 +39,17 @@ export function piiWarning(findings: PiiFinding[] | undefined | null): string | 
 
 export async function invokeAI<T extends { ok: true }>(
   body: Record<string, unknown>,
+  lang: Locale,
 ): Promise<T | AIErrorResult> {
+  const t = getDictionary(lang);
   const supabase = getSupabase();
   if (IS_DEMO || !AI_ENABLED || !supabase) {
-    return { ok: false, error: "demo", message: aiErrorMessage("demo") };
+    return { ok: false, error: "demo", message: aiErrorMessage(t, "demo") };
   }
   try {
     const { data, error } = await supabase.functions.invoke("ai", {
-      body: { ...body, locale: t.meta.htmlLang },
+      // Sprache der Oberfläche → Antwortsprache der KI
+      body: { ...body, locale: lang },
       region: FunctionRegion.EuCentral1,
     });
     if (error) {
@@ -60,7 +63,7 @@ export async function invokeAI<T extends { ok: true }>(
         code = payload?.error ?? code;
         limit = payload?.limit;
       }
-      return { ok: false, error: code, message: aiErrorMessage(code, { limit }) };
+      return { ok: false, error: code, message: aiErrorMessage(t, code, { limit }) };
     }
     if (!data || (data as { ok?: boolean }).ok !== true) {
       return { ok: false, error: "api", message: t.app.aiError };
@@ -72,6 +75,6 @@ export async function invokeAI<T extends { ok: true }>(
 }
 
 /** Hinweis, wenn KI-Werkzeuge nicht verfügbar sind (Demo bzw. nicht eingerichtet). */
-export function aiUnavailableMessage(): string {
+export function aiUnavailableMessage(t: Dictionary): string {
   return IS_DEMO ? t.app.aiDisabledDemo : t.app.aiNotConfigured;
 }

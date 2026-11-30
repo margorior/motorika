@@ -4,13 +4,15 @@ import type { ReactNode } from "react";
 import { LoaderCircle, Lock } from "lucide-react";
 import { hasProAccess, startCheckoutUrl } from "@/lib/billing";
 import { PRO_GATE_ENABLED } from "@/lib/config";
-import { t } from "@/lib/i18n";
+
+import { useT } from "@/lib/i18n/client";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { useSession } from "./session-provider";
 
 /** Zeigt den Inhalt nur mit Profi-Zugang (Anzeige; geprüft wird in der Edge Function). */
 export function RequirePro({ children }: { children: ReactNode }) {
+  const t = useT();
   const { state } = useSession();
   if (!PRO_GATE_ENABLED || state.mode !== "user") return <>{children}</>;
   if (!state.profileLoaded) {
@@ -47,6 +49,7 @@ export function RequirePro({ children }: { children: ReactNode }) {
 
 /** Platzhalter, während ein Werkzeug seine URL-Parameter liest. */
 export function ToolLoading() {
+  const t = useT();
   return (
     <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-6" role="status">
       <LoaderCircle aria-hidden className="size-5 animate-spin text-primary" />

@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { fitFontSize, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
 import { Page, TextLines, type Ctx } from "../shared";
@@ -10,7 +9,7 @@ const W = 297;
 const H = 210;
 
 export function UrkundeLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const cx = W / 2;
   const title = fitFontSize(content.title, 200, 1, 22, 12, 0.6);
   const achievement = fitFontSize(content.achievement, 210, 2, 11, 6.5);

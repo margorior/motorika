@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { Clock } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { getDictionary, lp, type Locale } from "@/lib/i18n";
 import type { Exercise } from "@/lib/taxonomy";
 import { Badge } from "@/components/ui/badge";
 import { CategoryIcon } from "./category-icon";
 
-export function ExerciseCard({ exercise }: { exercise: Exercise }) {
+export function ExerciseCard({ exercise, lang }: { exercise: Exercise; lang: Locale }) {
+  const t = getDictionary(lang);
   return (
     <Link
-      href={`/eltern/${exercise.slug}`}
+      href={lp(lang, `/eltern/${exercise.slug}/`)}
       className="group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-surface p-5 transition-colors hover:border-[#e2c47a]"
     >
       <div className="flex items-start justify-between gap-3">

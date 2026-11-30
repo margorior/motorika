@@ -3,10 +3,9 @@
 import { useTransition } from "react";
 import { Bookmark, BookmarkCheck, Trash2 } from "lucide-react";
 import { deleteGeneration, setTemplate } from "@/lib/data/account";
-import { t } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
 
-const V = t.app.verlauf;
+import { useT } from "@/lib/i18n/client";
+import { Button } from "@/components/ui/button";
 
 export function GenerationActions({
   id,
@@ -19,6 +18,8 @@ export function GenerationActions({
   onChanged: () => void;
   onDeleted: () => void;
 }) {
+  const t = useT();
+  const V = t.app.verlauf;
   const [pending, startTransition] = useTransition();
 
   return (
@@ -30,7 +31,7 @@ export function GenerationActions({
         aria-pressed={isTemplate}
         onClick={() =>
           startTransition(async () => {
-            await setTemplate(id, !isTemplate);
+            await setTemplate(id, !isTemplate, t);
             onChanged();
           })
         }
@@ -50,7 +51,7 @@ export function GenerationActions({
         onClick={() => {
           if (!window.confirm(V.deleteConfirm)) return;
           startTransition(async () => {
-            const res = await deleteGeneration(id);
+            const res = await deleteGeneration(id, t);
             if (res.ok) onDeleted();
           });
         }}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { t } from "@/lib/i18n";
+import { getDictionary, lp, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
 export function LogoMark({ className }: { className?: string }) {
@@ -19,10 +19,11 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ href = "/", className }: { href?: string; className?: string }) {
+export function Logo({ lang, href, className }: { lang: Locale; href?: string; className?: string }) {
+  const t = getDictionary(lang);
   return (
     <Link
-      href={href}
+      href={href ?? lp(lang, "/")}
       aria-label={t.brand.logoAlt}
       className={cn("inline-flex min-h-11 items-center gap-2.5", className)}
     >

@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { charsFor, fitFontSize, fitText, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
 import { CutRect, MARGIN, Page, Scissors, TextLines, chunk, gridCells, type Ctx } from "../shared";
@@ -18,7 +17,7 @@ function StationCard({
   cell: { x: number; y: number; w: number; h: number };
   ctx: Ctx;
 }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const { x, y, w, h } = cell;
   const title = fitFontSize(station.title, w - 34, 2, 6.2, 4.4);
   const instruction = fitFontSize(station.instruction, w - 14, 6, 4.6, 3.6);

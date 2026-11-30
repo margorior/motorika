@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { t } from "@/lib/i18n";
+import { getDictionary, type Dictionary } from "@/lib/i18n";
 import { sanitizeInput } from "@/lib/privacy/pii";
 import { getSupabase } from "@/lib/supabase/client";
 import { GENERATION_KINDS, type GenerationKind, type GenerationRow } from "@/lib/supabase/types";
@@ -18,7 +18,7 @@ function db() {
   return supabase;
 }
 
-export async function listGenerations(opts: { limit?: number; templatesOnly?: boolean } = {}): Promise<
+export async function listGenerations(opts: { limit?: number; templatesOnly?: boolean } = {}, t: Dictionary = getDictionary()): Promise<
   Result<GenerationListItem[]>
 > {
   try {
@@ -54,7 +54,7 @@ const saveSchema = z.object({
 });
 
 /** Speichert ein Ergebnis (z. B. Arbeitsblatt oder Material) im Verlauf. */
-export async function saveGeneration(payload: unknown): Promise<Result<{ id: string }>> {
+export async function saveGeneration(payload: unknown, t: Dictionary = getDictionary()): Promise<Result<{ id: string }>> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: t.app.verlauf.demoEmpty };
   const parsed = saveSchema.safeParse(payload);
@@ -76,21 +76,21 @@ export async function saveGeneration(payload: unknown): Promise<Result<{ id: str
   return { ok: true, data: { id: data.id as string } };
 }
 
-export async function deleteGeneration(id: string): Promise<Result> {
+export async function deleteGeneration(id: string, t: Dictionary = getDictionary()): Promise<Result> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: t.app.verlauf.demoEmpty };
   const { error } = await supabase.from("generations").delete().eq("id", id);
   return error ? { ok: false, error: t.common.unknownError } : { ok: true, data: undefined };
 }
 
-export async function setTemplate(id: string, isTemplate: boolean): Promise<Result> {
+export async function setTemplate(id: string, isTemplate: boolean, t: Dictionary = getDictionary()): Promise<Result> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: t.app.verlauf.demoEmpty };
   const { error } = await supabase.from("generations").update({ is_template: isTemplate }).eq("id", id);
   return error ? { ok: false, error: t.common.unknownError } : { ok: true, data: undefined };
 }
 
-export async function updateRetention(userId: string, days: 30 | 90 | 365): Promise<Result> {
+export async function updateRetention(userId: string, days: 30 | 90 | 365, t: Dictionary = getDictionary()): Promise<Result> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: t.app.datenschutz.demoDisabled };
   const { error } = await supabase.from("profiles").update({ retention_days: days }).eq("id", userId);
@@ -98,7 +98,7 @@ export async function updateRetention(userId: string, days: 30 | 90 | 365): Prom
 }
 
 /** Art. 20 DSGVO: alle Daten des Kontos als JSON-Datei (im Browser erzeugt). */
-export async function exportAccountData(): Promise<Result<Blob>> {
+export async function exportAccountData(t: Dictionary = getDictionary()): Promise<Result<Blob>> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: t.app.datenschutz.demoDisabled };
   const { data: auth } = await supabase.auth.getUser();
@@ -135,7 +135,7 @@ export async function exportAccountData(): Promise<Result<Blob>> {
 }
 
 /** Art. 17 DSGVO: Konto und alle Daten endgültig löschen (RPC delete_my_account). */
-export async function deleteAccount(): Promise<Result> {
+export async function deleteAccount(t: Dictionary = getDictionary()): Promise<Result> {
   const supabase = getSupabase();
   if (!supabase) return { ok: false, error: t.app.datenschutz.demoDisabled };
   const { error } = await supabase.rpc("delete_my_account");

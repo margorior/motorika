@@ -1,10 +1,10 @@
-import { t } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/client";
 import type { StundeOutput } from "@/lib/ai/schemas";
 import { BulletList, ResultDocument, ResultSection } from "./section";
 
-const S = t.app.stunde.sections;
-
 export function StundeView({ data, meta }: { data: StundeOutput; meta?: string }) {
+  const t = useT();
+  const S = t.app.stunde.sections;
   const phases = [
     { key: "einstieg", label: S.einstieg, phase: data.ablauf.einstieg },
     { key: "hauptteil", label: S.hauptteil, phase: data.ablauf.hauptteil },

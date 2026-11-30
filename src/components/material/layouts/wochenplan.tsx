@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { charsFor, fitText, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
 import { Page, TextLines, type Ctx } from "../shared";
@@ -7,7 +6,7 @@ import { Page, TextLines, type Ctx } from "../shared";
 type Content = MaterialContentMap["wochenplan"];
 
 export function WochenplanLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const X = 12;
   const W = 186;
   const COL0 = 78;

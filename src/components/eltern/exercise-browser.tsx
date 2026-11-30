@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import {
   AGE_GROUPS,
   CATEGORIES,
@@ -51,6 +51,8 @@ function Chip({
 }
 
 export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
+  const t = useT();
+  const lang = useLang();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -81,7 +83,7 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
       );
       return q.split(/\s+/).every((w) => hay.includes(w));
     });
-  }, [exercises, age, focus, category, query]);
+  }, [exercises, age, focus, category, query, t]);
 
   const activeCount = [age, focus, category].filter(Boolean).length;
 
@@ -203,7 +205,7 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((e) => (
                 <li key={e.slug}>
-                  <ExerciseCard exercise={e} />
+                  <ExerciseCard exercise={e} lang={lang} />
                 </li>
               ))}
             </ul>

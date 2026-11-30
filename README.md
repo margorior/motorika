@@ -2,10 +2,10 @@
 
 KI-gestützte Web-App für **Psychomotorik und Ergotherapie** (Arbeitstitel) – mit kostenlosem **Elternbereich** und einem **Profi-Bereich** für Fachkräfte. Entwickelt mit Blick auf die Praxis an Schulen in Luxemburg.
 
-**Live (GitHub Pages):** https://margorior.github.io/motorika/
+**Live (GitHub Pages):** https://margorior.github.io/motorika/ – zweisprachig **Deutsch / Français** (`/de/…`, `/fr/…`)
 
-- **Elternbereich** (`/eltern/`): Übungskatalog für Kinder von 3 bis 8 Jahren, filterbar nach Alter, Förderbereich und Kategorie – ohne Anmeldung, ohne personenbezogene Daten, vollständig statisch.
-- **Profi-Bereich** (`/app/`): Stundenplaner, Arbeitsblattgenerator, Materialgenerator, Förderziel-Suche, Diagnose-Suche, Dokumentation, Verlauf & Vorlagen, Datenschutz-Center.
+- **Elternbereich** (`/<lang>/eltern/`): Übungskatalog für Kinder von 3 bis 8 Jahren, filterbar nach Alter, Förderbereich und Kategorie – ohne Anmeldung, ohne personenbezogene Daten, vollständig statisch.
+- **Profi-Bereich** (`/<lang>/app/`): Stundenplaner, Arbeitsblattgenerator, Materialgenerator, Förderziel-Suche, Diagnose-Suche, Dokumentation, Verlauf & Vorlagen, Datenschutz-Center.
 
 Konzept: [`docs/KONZEPT.md`](docs/KONZEPT.md) · Datenschutz-Checkliste: [`docs/DSGVO.md`](docs/DSGVO.md)
 
@@ -65,10 +65,20 @@ Der erste Deploy auf GitHub Pages läuft genau so – solange keine Repository-V
 
 ---
 
+## Sprachen (DE / FR)
+
+- **URLs je Sprache:** `/de/…` und `/fr/…` (Segment `src/app/[lang]`, `generateStaticParams`), `<html lang>` passend. Deutsch ist Standard.
+- **Startadresse `/`:** leitet im Browser auf die gespeicherte Sprache (localStorage `motorika-lang`), sonst auf die Browsersprache (Französisch → `/fr/`, sonst `/de/`). Ohne JavaScript bleiben zwei Links sichtbar. Alte Links ohne Sprachpräfix werden über die 404-Seite umgeleitet.
+- **Umschalter DE | FR** in Kopfzeile, Fußzeile und Navigation des Profi-Bereichs: gleiche Seite in der anderen Sprache, Wahl wird gemerkt.
+- **Texte:** `src/lib/i18n/de.ts` und `fr.ts` (Typ `Dictionary` erzwingt identische Schlüssel). Übungen: `src/data/exercises.json` / `exercises.fr.json` (gleiche Slugs). Rechtstexte: `src/content/legal/{de,fr}/`. Standardtexte von Arbeitsblättern und Material: `src/lib/worksheets/defaults.ts`, `src/lib/material/defaults.ts`.
+- **KI:** Der Browser sendet `locale` an die Edge Function, die Prompts verlangen ausdrücklich die Antwort auf Deutsch bzw. Französisch. Die Stichwort-Weiterleitung im Demo-Modus versteht beide Sprachen.
+- **Konto:** Bei der Registrierung wird die Sprache in den Metadaten und (Migration `0002_profile_locale.sql`) in `profiles.locale` gespeichert; danach folgt das Profil der gewählten Oberflächensprache.
+- **Weitere Sprache** (z. B. LB/EN): Wörterbuch mit Typ `Dictionary` anlegen, in `src/lib/i18n/index.ts` (`locales`) eintragen, Übungen/Rechtstexte ergänzen.
+
 ## Supabase einrichten
 
 1. Projekt auf [supabase.com](https://supabase.com) anlegen – **Region: Central EU (Frankfurt) / eu-central-1**.
-2. Schema anlegen: im **SQL Editor** den Inhalt von `supabase/migrations/0001_init.sql` ausführen, danach `supabase/seed.sql` (Übungskatalog für später; die Website nutzt aktuell die JSON-Datei).
+2. Schema anlegen: im **SQL Editor** den Inhalt von `supabase/migrations/0001_init.sql` und `0002_profile_locale.sql` ausführen, danach `supabase/seed.sql` (Übungskatalog für später; die Website nutzt aktuell die JSON-Datei).
    Alternativ mit der CLI:
    ```bash
    supabase link --project-ref <PROJECT_REF>
@@ -77,8 +87,8 @@ Der erste Deploy auf GitHub Pages läuft genau so – solange keine Repository-V
 3. **pg_cron** aktivieren (Database → Extensions) und den Block am Ende der Migration erneut ausführen → tägliche Löschung abgelaufener Ergebnisse.
 4. **Authentication → URL Configuration**
    - *Site URL*: `https://margorior.github.io/motorika/`
-   - *Redirect URLs*: `https://margorior.github.io/motorika/app/` (lokal zusätzlich `http://localhost:3000/app/` und `http://localhost:4173/motorika/app/`)
-5. **Authentication → Emails**: eigenen SMTP-Dienst (möglichst EU) hinterlegen, Vorlagen auf Deutsch anpassen. Bestätigungs- und Magic-Links landen auf `/app/` und werden dort im Browser verarbeitet.
+   - *Redirect URLs*: `https://margorior.github.io/motorika/de/app/` und `https://margorior.github.io/motorika/fr/app/` (oder `https://margorior.github.io/motorika/**`; lokal zusätzlich `http://localhost:3000/**` und `http://localhost:4173/motorika/**`)
+5. **Authentication → Emails**: eigenen SMTP-Dienst (möglichst EU) hinterlegen, Vorlagen anpassen (zweisprachig DE/FR, z. B. über `{{ .Data.locale }}`). Bestätigungs- und Magic-Links landen auf `/<lang>/app/` und werden dort im Browser verarbeitet.
 6. **Project Settings → API**: „Project URL“ und „anon public“ (bzw. „publishable“) Key notieren – beide sind öffentlich, geschützt wird über RLS.
 
 ---
@@ -168,18 +178,19 @@ src/
   data/exercises.json          Übungskatalog des Elternbereichs
 ```
 
-### Routen (mit `trailingSlash`)
+### Routen (mit `trailingSlash`, `<lang>` = `de` oder `fr`)
 
 | Pfad | Inhalt |
 |---|---|
-| `/` | Startseite |
-| `/eltern/`, `/eltern/<slug>/` | Übungskatalog und Übungsseiten (statisch erzeugt) |
-| `/login/`, `/registrieren/` | Anmeldung (Passwort + Magic Link), Registrierung mit Einwilligungen |
-| `/app/` | Dashboard mit freier KI-Anfrage |
-| `/app/stunde/`, `/app/arbeitsblatt/`, `/app/material/`, `/app/foerderziele/`, `/app/diagnosen/`, `/app/dokumentation/` | Werkzeuge (Vorbelegung per URL-Parameter, `?from=<id>` lädt einen Verlaufseintrag) |
-| `/app/verlauf/`, `/app/verlauf/eintrag/?id=<uuid>` | Verlauf, Vorlagen, Detailansicht |
-| `/app/datenschutz/` | Datenschutz-Center: JSON-Export (Art. 20), Aufbewahrungsdauer, Kontolöschung (Art. 17) |
-| `/datenschutz/`, `/impressum/` | Rechtstexte (Vorlagen mit Platzhaltern) |
+| `/` | Sprachweiche → `/de/` oder `/fr/` |
+| `/<lang>/` | Startseite |
+| `/<lang>/eltern/`, `/<lang>/eltern/<slug>/` | Übungskatalog und Übungsseiten (statisch erzeugt) |
+| `/<lang>/login/`, `/<lang>/registrieren/` | Anmeldung (Passwort + Magic Link), Registrierung mit Einwilligungen |
+| `/<lang>/app/` | Dashboard mit freier KI-Anfrage |
+| `/<lang>/app/stunde/`, `…/arbeitsblatt/`, `…/material/`, `…/foerderziele/`, `…/diagnosen/`, `…/dokumentation/` | Werkzeuge (Vorbelegung per URL-Parameter, `?from=<id>` lädt einen Verlaufseintrag) |
+| `/<lang>/app/verlauf/`, `/<lang>/app/verlauf/eintrag/?id=<uuid>` | Verlauf, Vorlagen, Detailansicht |
+| `/<lang>/app/datenschutz/` | Datenschutz-Center: JSON-Export (Art. 20), Aufbewahrungsdauer, Kontolöschung (Art. 17) |
+| `/<lang>/datenschutz/`, `/<lang>/impressum/` | Rechtstexte (Vorlagen mit Platzhaltern) |
 
 ### Erweiterungspunkte
 
@@ -208,5 +219,6 @@ src/
 - **Données :** le navigateur parle directement à **Supabase (Francfort)** avec la clé anon publique ; la sécurité repose sur la **RLS**. Historique, modèles, export JSON (Art. 20), durée de conservation et suppression du compte (Art. 17) se font côté client.
 - **IA :** **Supabase Edge Function `ai`** (Deno) appelée en région `eu-central-1`. Elle vérifie le JWT, applique la limite quotidienne, le filtre de données personnelles et appelle Claude via **AWS Bedrock Francfort** (recommandé) ou l'API Anthropic. Les clés sont uniquement des **secrets Supabase** : `supabase secrets set …`, puis `supabase functions deploy ai --no-verify-jwt`.
 - **Variables du dépôt GitHub** (*Settings → Secrets and variables → Actions → Variables*) : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (+ optionnel `NEXT_PUBLIC_PRO_GATE_ENABLED`, `NEXT_PUBLIC_AI_ENABLED`). Sans elles, le site est construit en **mode démo** : espace pro consultable sans login, rien n'est sauvegardé, IA désactivée ; fiches et matériel fonctionnent.
-- **Supabase :** projet en région Frankfurt, exécuter `0001_init.sql` puis `seed.sql`, activer `pg_cron`, Site URL `https://margorior.github.io/motorika/` et Redirect URL `https://margorior.github.io/motorika/app/`.
+- **Langues :** site bilingue **DE / FR** (`/de/…`, `/fr/…`), redirection de la racine selon le choix mémorisé ou la langue du navigateur, sélecteur DE | FR (en-tête, pied de page, navigation de l’espace pro), textes dans `src/lib/i18n/{de,fr}.ts`, exercices `exercises.fr.json`, pages légales `src/content/legal/fr/`. L’IA répond dans la langue de l’interface.
+- **Supabase :** projet en région Frankfurt, exécuter `0001_init.sql`, `0002_profile_locale.sql` puis `seed.sql`, activer `pg_cron`, Site URL `https://margorior.github.io/motorika/` et Redirect URLs `https://margorior.github.io/motorika/de/app/` et `…/fr/app/`.
 - **RGPD :** voir `docs/DSGVO.md` (pas un avis juridique). GitHub Pages (GitHub Inc., USA) traite les adresses IP des visiteurs. Les données restent dans Supabase UE et l'IA passe par Francfort.

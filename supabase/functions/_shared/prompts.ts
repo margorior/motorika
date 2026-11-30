@@ -57,13 +57,28 @@ export const MATERIAL_PROMPT_LABELS: Record<(typeof MATERIAL_TYPES)[number], str
   wuerfelspiel: "Würfelspiel",
 };
 
+/** Sprachspezifische Hinweise für die Antwort. */
+const LANGUAGE_NOTES: Record<AILocale, string> = {
+  de: "Verwende die in Luxemburg und im deutschsprachigen Raum üblichen Fachbegriffe. Kinder werden geduzt, Erwachsene gesiezt.",
+  fr: "Verwende die in Luxemburg, Frankreich und Belgien üblichen französischen Fachbegriffe (z. B. psychomotricité, ergothérapie, séance, objectifs thérapeutiques, graphomotricité, motricité fine / globale, tenue du crayon, TDC/dyspraxie, TDAH, TSA). Kinder werden geduzt (tu), Erwachsene gesiezt (vous). Keine wörtlichen Übersetzungen aus dem Deutschen.",
+  lb: "Kinder werden geduzt, Erwachsene gesiezt.",
+  en: "Use international professional terminology. Address children informally.",
+};
+
+/** Ausdrückliche Vorgabe der Antwortsprache – wird an jeden Prompt angehängt. */
+export function answerLanguageInstruction(locale: AILocale = "de"): string {
+  const LANGUAGE = AI_LANGUAGES[locale];
+  return `Antwortsprache: ${LANGUAGE}. Schreibe ALLE Texte im JSON (Titel, Beschreibungen, Listen, Hinweise) auf ${LANGUAGE} – auch wenn die Anfrage oder diese Anweisungen in einer anderen Sprache formuliert sind. Die JSON-Schlüssel und festen Werte (z. B. Motiv- oder Typ-Kennungen) bleiben unverändert.`;
+}
+
 /** Gemeinsamer Systemprompt – stabil gehalten (Prompt-Caching-freundlich). */
 export function systemPrompt(locale: AILocale = "de"): string {
   const LANGUAGE = AI_LANGUAGES[locale];
+  const NOTE = LANGUAGE_NOTES[locale];
   return `Du bist eine erfahrene Fachkraft für Psychomotorik und Ergotherapie mit langjähriger Praxis in Grundschulen, Maisons Relais und Förderzentren in Luxemburg. Du unterstützt Kolleginnen und Kollegen bei der Vorbereitung.
 
 Arbeitsweise:
-- Antworte ausschließlich auf ${LANGUAGE}, fachlich präzise, praxisnah und in klarer, freundlicher Sprache. Verwende geschlechtergerechte Formen sparsam (z. B. „Fachkraft“, „das Kind“).
+- Antworte ausschließlich auf ${LANGUAGE}, fachlich präzise, praxisnah und in klarer, freundlicher Sprache. ${NOTE} Verwende geschlechtergerechte Formen sparsam (z. B. „Fachkraft“, „das Kind“).
 - Verbinde psychomotorische und ergotherapeutische Sichtweisen. Plane mit Material, das in Schule und Turnhalle üblich ist (Bänke, Matten, Reifen, Seile, Sandsäckchen, Bälle, Pylonen, Therapiekreisel, Alltagsmaterial).
 - Achte auf Sicherheit (Abstände, Matten, Hilfestellung) und auf Freude, Selbstwirksamkeit und Erfolgserlebnisse.
 - Formuliere Beobachtungskriterien konkret und beobachtbar (Verhalten, nicht Bewertung).
@@ -216,7 +231,7 @@ Kindgerechte Du-Form, sichere Bewegungen ohne Spezialmaterial.`;
 }
 
 export function routerPrompt(query: string): string {
-  return `Ordne die Anfrage einer Fachkraft dem passenden Werkzeug zu und extrahiere Felder.
+  return `Ordne die Anfrage einer Fachkraft dem passenden Werkzeug zu und extrahiere Felder. Die Anfrage kann auf Deutsch oder Französisch formuliert sein; übernimm Thema und Förderziel in der Sprache der Anfrage.
 
 Werkzeuge:
 - "stunde": vollständige Stunde/Einheit/Sitzung/Parcours planen (auch „Stunde passend zu einem Buch“, „Motorikparcours für eine Gruppe“).

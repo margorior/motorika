@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import type { FoerderzielOutput } from "@/lib/ai/schemas";
 import { BulletList, ResultDocument, ResultSection } from "./section";
 
-const S = t.app.foerderziele.sections;
-
 export function FoerderzielView({ data, age }: { data: FoerderzielOutput; age?: number | null }) {
+  const t = useT();
+  const lang = useLang();
+  const S = t.app.foerderziele.sections;
   return (
     <ResultDocument title={data.ziel} subtitle={data.kurzbeschreibung}>
       <ResultSection title={S.aktivitaeten}>
@@ -44,7 +46,7 @@ export function FoerderzielView({ data, age }: { data: FoerderzielOutput; age?: 
                 </p>
                 <p className="mt-1 text-sm text-ink/85">{w.beschreibung}</p>
                 <Link
-                  href={`/app/arbeitsblatt?${params.toString()}`}
+                  href={lp(lang, `/app/arbeitsblatt/?${params.toString()}`)}
                   className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary no-print"
                 >
                   {t.app.foerderziele.openGenerator}

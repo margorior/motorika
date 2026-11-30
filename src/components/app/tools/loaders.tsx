@@ -16,6 +16,8 @@ import {
   worksheetTextSchema,
 } from "@/lib/ai/schemas";
 import { AI_ENABLED } from "@/lib/config";
+import type { Locale } from "@/lib/i18n";
+import { useLang } from "@/lib/i18n/client";
 import { normalizeMaterial } from "@/lib/material/defaults";
 import { isMaterialType, materialSchemas, type MaterialDoc } from "@/lib/material/types";
 import { spFlag, spInt, spIntOrNull, spString } from "@/lib/search-params";
@@ -175,16 +177,17 @@ export function ArbeitsblattLoader() {
   );
 }
 
-function parseSavedDoc(output: Record<string, unknown> | undefined): MaterialDoc | null {
+function parseSavedDoc(output: Record<string, unknown> | undefined, lang: Locale): MaterialDoc | null {
   const doc = output?.doc as { type?: unknown; content?: unknown } | undefined;
   if (!doc || !isMaterialType(doc.type)) return null;
   const content = materialSchemas[doc.type].safeParse(doc.content);
   if (!content.success) return null;
-  return normalizeMaterial({ type: doc.type, content: content.data } as MaterialDoc);
+  return normalizeMaterial({ type: doc.type, content: content.data } as MaterialDoc, lang);
 }
 
 export function MaterialLoader() {
   const sp = useSearchParams();
+  const lang = useLang();
   const { state } = useSession();
   const from = spString(sp, "from", 40);
   const saved = useSavedGeneration(from, "material");
@@ -207,7 +210,7 @@ export function MaterialLoader() {
     <MaterialTool
       key={`${from}-${sp.toString()}`}
       initial={initial}
-      initialDoc={saved.row ? parseSavedDoc(saved.row.output) : null}
+      initialDoc={saved.row ? parseSavedDoc(saved.row.output, lang) : null}
       autoStart={spFlag(sp, "auto")}
       aiEnabled={AI_ENABLED}
       canSave={state.mode === "user"}

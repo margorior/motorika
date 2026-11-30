@@ -94,7 +94,7 @@ export default function ImpressumDe() {
       <h2>Datenschutz</h2>
       <p>
         Informationen zur Verarbeitung personenbezogener Daten finden Sie in unserer{" "}
-        <Link href="/datenschutz">Datenschutzerklärung</Link>.
+        <Link href="/de/datenschutz/">Datenschutzerklärung</Link>.
       </p>
     </Prose>
   );

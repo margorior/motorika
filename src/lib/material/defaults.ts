@@ -1,7 +1,9 @@
+import type { Locale } from "@/lib/i18n";
 import { guessMotif, isMotifKey, type MotifKey } from "@/lib/motifs";
 import type { MaterialContentMap, MaterialDoc, MaterialType } from "./types";
 
-// Standardinhalte (ohne KI) und Normalisierung, damit kein Layout bricht.
+// Standardinhalte (ohne KI) auf Deutsch und Französisch und Normalisierung,
+// damit kein Layout bricht.
 
 /** Empfohlene Anzahl Elemente je Materialart (für Prompt und Layout). */
 export const MATERIAL_COUNTS: Record<MaterialType, number> = {
@@ -36,7 +38,7 @@ function withTopic(base: string, topic?: string): string {
 
 type Builders = { [K in MaterialType]: (topic?: string) => MaterialContentMap[K] };
 
-const builders: Builders = {
+const BUILDERS_DE: Builders = {
   wuerfel: (topic) => ({
     title: withTopic("Bewegungswürfel", topic),
     faces: [
@@ -218,9 +220,202 @@ const builders: Builders = {
   }),
 };
 
-/** Vollständiger Standardinhalt (Deutsch) für eine Materialart. */
-export function defaultMaterial(type: MaterialType, topic?: string): MaterialDoc {
-  return { type, content: builders[type](topic) } as MaterialDoc;
+/** Französische Typografie: geschütztes Leerzeichen vor dem Doppelpunkt. */
+function withTopicFr(base: string, topic?: string): string {
+  const t = topic?.trim();
+  return t ? `${base} : ${t}` : base;
+}
+
+/** Contenus par défaut en français (sans IA). */
+const BUILDERS_FR: Builders = {
+  wuerfel: (topic) => ({
+    title: withTopicFr("Dé moteur", topic),
+    faces: [
+      { text: "Saute 5 fois comme un lapin", motif: "rabbit" },
+      { text: "Tiens 10 secondes sur un pied", motif: "bird" },
+      { text: "Marche à quatre pattes comme une tortue", motif: "turtle" },
+      { text: "Étire-toi très grand comme un arbre", motif: "tree" },
+      { text: "Avance tout doucement comme un chat", motif: "cat" },
+      { text: "Lance le ballon en l’air et rattrape-le 5 fois", motif: "ball" },
+    ],
+  }),
+
+  stationen: (topic) => ({
+    title: withTopicFr("Parcours moteur", topic),
+    stations: [
+      {
+        title: "Chemin d’équilibre",
+        instruction:
+          "Avance en équilibre sur la corde, les bras écartés comme un funambule. Reviens en marchant à reculons.",
+        material: "Corde à sauter ou ruban adhésif au sol",
+        motif: "feather",
+      },
+      {
+        title: "Tunnel",
+        instruction:
+          "Passe dans le tunnel sans toucher les parois. Ressors ensuite à reculons, à quatre pattes.",
+        material: "Tunnel ou table recouverte d’une couverture",
+        motif: "snail",
+      },
+      {
+        title: "Lancer de précision",
+        instruction:
+          "Lance 5 sacs lestés dans le cerceau, en alternant main droite et main gauche. Chaque réussite rapporte un point.",
+        material: "5 sacs lestés, 1 cerceau",
+        motif: "ball",
+      },
+      {
+        title: "Sauts de grenouille",
+        instruction:
+          "Saute à pieds joints de cerceau en cerceau. Atterris en douceur, sans bruit, comme une grenouille.",
+        material: "4 à 5 cerceaux ou dalles de moquette",
+        motif: "footprints",
+      },
+    ],
+  }),
+
+  urkunde: (topic) => ({
+    title: "Diplôme",
+    achievement: topic?.trim() ? `Champion·ne : ${topic.trim()}` : "As du mouvement",
+    text: "a participé avec enthousiasme, a gardé l’équilibre, a osé essayer de nouvelles choses et n’a jamais abandonné.",
+    motif: guessMotif(topic, "star"),
+  }),
+
+  belohnung: () => ({
+    title: "Cartes de récompense",
+    cards: [
+      { text: "Bravo, super travail !", motif: "star" },
+      { text: "Tu n’as pas abandonné !", motif: "mountain" },
+      { text: "Bravo, quel bel équilibre !", motif: "feather" },
+      { text: "Quelle belle performance !", motif: "rocket" },
+      { text: "Très bien concentré·e !", motif: "puzzle" },
+      { text: "Belle coopération !", motif: "heart" },
+      { text: "Tu as osé essayer !", motif: "crown" },
+      { text: "Bien détendu·e !", motif: "moon" },
+    ],
+  }),
+
+  wochenplan: (topic) => ({
+    title: withTopicFr("Mon planning de mouvement", topic),
+    intro:
+      "Coche chaque jour l’exercice que tu as fait. À la fin de la semaine, nous regarderons ton planning ensemble.",
+    rows: [
+      {
+        exercise: "Tenir sur un pied",
+        detail: "3 fois par jambe, aussi longtemps que possible. Compte à voix haute.",
+        motif: "bird",
+      },
+      {
+        exercise: "Jeu des pinces à linge",
+        detail: "Accroche 10 pinces au bord d’une boîte, avec le pouce et l’index.",
+        motif: "puzzle",
+      },
+      {
+        exercise: "Promenade des animaux",
+        detail: "Traverse l’appartement en ours, en lapin, puis en crabe.",
+        motif: "rabbit",
+      },
+      {
+        exercise: "Boules de pâte à modeler",
+        detail: "Roule 5 petites boules de pâte à modeler du bout des doigts.",
+        motif: "egg",
+      },
+      {
+        exercise: "Pause calme",
+        detail: "Allongé·e sur le dos 2 minutes, observe ton ventre qui respire.",
+        motif: "moon",
+      },
+    ],
+  }),
+
+  memory: (topic) => ({
+    title: withTopicFr("Memory des animaux en mouvement", topic),
+    rule: "Quand tu trouves une paire, imite le mouvement de l’animal.",
+    pairs: [
+      { label: "Lapin : sauter", motif: "rabbit" },
+      { label: "Chat : se faufiler", motif: "cat" },
+      { label: "Chien : courir", motif: "dog" },
+      { label: "Poisson : nager", motif: "fish" },
+      { label: "Oiseau : voler", motif: "bird" },
+      { label: "Tortue : ramper", motif: "turtle" },
+      { label: "Escargot : glisser", motif: "snail" },
+      { label: "Écureuil : grimper", motif: "squirrel" },
+    ],
+  }),
+
+  bildkarten: (topic) => ({
+    title: withTopicFr("Cartes-images du mouvement", topic),
+    cards: [
+      { word: "sauter", motif: "rabbit" },
+      { word: "se faufiler", motif: "cat" },
+      { word: "ramper", motif: "snail" },
+      { word: "voler", motif: "bird" },
+      { word: "nager", motif: "fish" },
+      { word: "à quatre pattes", motif: "turtle" },
+      { word: "s’étirer", motif: "tree" },
+      { word: "rouler", motif: "ball" },
+      { word: "garder l’équilibre", motif: "feather" },
+      { word: "taper des pieds", motif: "panda" },
+      { word: "tourner", motif: "sun" },
+      { word: "bondir", motif: "rocket" },
+    ],
+  }),
+
+  domino: (topic) => ({
+    title: withTopicFr("Domino des images", topic),
+    items: [
+      { word: "Soleil", motif: "sun" },
+      { word: "Lune", motif: "moon" },
+      { word: "Étoile", motif: "star" },
+      { word: "Nuage", motif: "cloud" },
+      { word: "Arbre", motif: "tree" },
+      { word: "Fleur", motif: "flower" },
+      { word: "Pomme", motif: "apple" },
+      { word: "Poisson", motif: "fish" },
+      { word: "Maison", motif: "house" },
+      { word: "Ballon", motif: "ball" },
+    ],
+  }),
+
+  wuerfelspiel: (topic) => ({
+    title: withTopicFr("Jeu de dé moteur", topic),
+    rules: [
+      "Lancez le dé à tour de rôle et avancez votre pion.",
+      "Celui qui arrive sur une case fait le mouvement – les autres peuvent le faire aussi.",
+      "Le premier arrivé choisit le prochain mouvement pour tout le monde.",
+    ],
+    fields: [
+      { text: "Sauter 3 fois", motif: "rabbit" },
+      { text: "Sur un pied jusqu’à 5", motif: "bird" },
+      { text: "Continue comme ça !", motif: "star" },
+      { text: "Marcher comme un ours", motif: "panda" },
+      { text: "Avance de 2 cases", motif: "rocket" },
+      { text: "5 sauts en étoile", motif: "sun" },
+      { text: "Marcher tout doucement", motif: "cat" },
+      { text: "Passe un tour", motif: "moon" },
+      { text: "Grands cercles de bras", motif: "ball" },
+      { text: "Sauter comme une grenouille", motif: "footprints" },
+      { text: "Continue comme ça !", motif: "star" },
+      { text: "Pointe des pieds jusqu’à 10", motif: "feather" },
+      { text: "Recule d’une case", motif: "snail" },
+      { text: "Gigoter comme un scarabée", motif: "bug" },
+      { text: "Respirer profondément", motif: "cloud" },
+      { text: "Continue comme ça !", motif: "star" },
+      { text: "S’étirer comme un arbre", motif: "tree" },
+      { text: "Relance le dé", motif: "gift" },
+      { text: "Taper 3 fois des mains", motif: "music" },
+      { text: "3 pas en arrière", motif: "footprints" },
+    ],
+  }),
+};
+
+function buildersFor(lang: Locale): Builders {
+  return lang === "fr" ? BUILDERS_FR : BUILDERS_DE;
+}
+
+/** Vollständiger Standardinhalt für eine Materialart in der gewählten Sprache. */
+export function defaultMaterial(type: MaterialType, topic?: string, lang: Locale = "de"): MaterialDoc {
+  return { type, content: buildersFor(lang)[type](topic) } as MaterialDoc;
 }
 
 // --- Normalisierung --------------------------------------------------------
@@ -268,8 +463,9 @@ function fitList<T>(
  * Macht KI- oder Nutzerinhalte layoutsicher: leere Texte ersetzen, Motive
  * prüfen, Anzahl auf die erlaubte Spanne bringen (z. B. genau 6 Würfelseiten).
  */
-export function normalizeMaterial(doc: MaterialDoc): MaterialDoc {
+export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): MaterialDoc {
   const lim = LIMITS[doc.type];
+  const builders = buildersFor(lang);
   switch (doc.type) {
     case "wuerfel": {
       const d = builders.wuerfel();

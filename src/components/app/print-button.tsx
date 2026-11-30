@@ -1,20 +1,15 @@
 "use client";
 
 import { Printer } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/client";
 import { Button, type ButtonVariant } from "@/components/ui/button";
 
-export function PrintButton({
-  variant = "secondary",
-  label = t.common.print,
-}: {
-  variant?: ButtonVariant;
-  label?: string;
-}) {
+export function PrintButton({ variant = "secondary", label }: { variant?: ButtonVariant; label?: string }) {
+  const t = useT();
   return (
     <Button variant={variant} onClick={() => window.print()}>
       <Printer aria-hidden className="size-4" />
-      {label}
+      {label ?? t.common.print}
     </Button>
   );
 }

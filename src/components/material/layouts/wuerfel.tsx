@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { fitFontSize, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
 import { A4, Page, Scissors, TextLines, cutStroke, foldStroke, type Ctx } from "../shared";
@@ -55,7 +54,7 @@ function tabPath(a: Pt, b: Pt, n: Pt): string {
 }
 
 export function WuerfelLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const x0 = (A4.w - 3 * S) / 2; // 22.5
   const y0 = 34;
   const faces = content.faces.slice(0, 6);

@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { Check, Download, Trash2 } from "lucide-react";
 import { PRO_GATE_ENABLED } from "@/lib/config";
 import { deleteAccount, exportAccountData, updateRetention } from "@/lib/data/account";
-import { formatDate, t } from "@/lib/i18n";
+import { formatDate, lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import { getSupabase } from "@/lib/supabase/client";
 import type { ConsentEvent } from "@/lib/supabase/types";
 import { Alert } from "@/components/ui/alert";
@@ -15,10 +16,11 @@ import { Card, CardBody } from "@/components/ui/card";
 import { Input, Segmented } from "@/components/ui/form";
 import { useSession } from "./session-provider";
 
-const D = t.app.datenschutz;
 type Days = 30 | 90 | 365;
 
 function RetentionForm({ userId, current, onSaved }: { userId: string | null; current: Days; onSaved: () => void }) {
+  const t = useT();
+  const D = t.app.datenschutz;
   const [value, setValue] = useState<Days>(current);
   const [pending, startTransition] = useTransition();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -36,7 +38,7 @@ function RetentionForm({ userId, current, onSaved }: { userId: string | null; cu
         onClick={() =>
           startTransition(async () => {
             if (!userId) return;
-            const res = await updateRetention(userId, value);
+            const res = await updateRetention(userId, value, t);
             setMsg(res.ok ? { ok: true, text: D.retentionSaved } : { ok: false, text: res.error });
             if (res.ok) onSaved();
           })
@@ -54,6 +56,8 @@ function RetentionForm({ userId, current, onSaved }: { userId: string | null; cu
 }
 
 function ExportButton({ disabled }: { disabled: boolean }) {
+  const t = useT();
+  const D = t.app.datenschutz;
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   return (
@@ -63,7 +67,7 @@ function ExportButton({ disabled }: { disabled: boolean }) {
         disabled={disabled || pending}
         onClick={() =>
           startTransition(async () => {
-            const res = await exportAccountData();
+            const res = await exportAccountData(t);
             if (!res.ok) {
               setError(res.error);
               return;
@@ -89,6 +93,9 @@ function ExportButton({ disabled }: { disabled: boolean }) {
 }
 
 function DeleteAccountForm({ disabled }: { disabled: boolean }) {
+  const t = useT();
+  const lang = useLang();
+  const D = t.app.datenschutz;
   const router = useRouter();
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -105,9 +112,9 @@ function DeleteAccountForm({ disabled }: { disabled: boolean }) {
           return;
         }
         startTransition(async () => {
-          const res = await deleteAccount();
+          const res = await deleteAccount(t);
           if (!res.ok) setError(res.error);
-          else router.replace("/konto-geloescht/");
+          else router.replace(lp(lang, "/konto-geloescht/"));
         });
       }}
     >
@@ -136,6 +143,9 @@ function DeleteAccountForm({ disabled }: { disabled: boolean }) {
 }
 
 function Consents({ userId }: { userId: string | null }) {
+  const lang = useLang();
+  const t = useT();
+  const D = t.app.datenschutz;
   const [data, setData] = useState<{ userId: string; list: ConsentEvent[] } | null>(null);
   useEffect(() => {
     const supabase = getSupabase();
@@ -165,7 +175,7 @@ function Consents({ userId }: { userId: string | null }) {
             </span>
           </span>
           <time dateTime={c.created_at} className="text-muted">
-            {formatDate(c.created_at)}
+            {formatDate(c.created_at, lang)}
           </time>
         </li>
       ))}
@@ -176,6 +186,9 @@ function Consents({ userId }: { userId: string | null }) {
 }
 
 export function PrivacyCenter() {
+  const t = useT();
+  const lang = useLang();
+  const D = t.app.datenschutz;
   const { state, refreshProfile } = useSession();
   const isUser = state.mode === "user";
   const userId = isUser ? state.userId : null;
@@ -210,7 +223,7 @@ export function PrivacyCenter() {
             </div>
           </dl>
           <Link
-            href="/datenschutz/"
+            href={lp(lang, "/datenschutz/")}
             className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
           >
             {t.nav.datenschutz}

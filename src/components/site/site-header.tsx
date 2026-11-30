@@ -1,18 +1,35 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { IS_DEMO } from "@/lib/config";
-import { t } from "@/lib/i18n";
+import { getDictionary, lp, type Locale } from "@/lib/i18n";
 import { ButtonLink } from "@/components/ui/button";
+import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
-const links = [
-  { href: "/eltern", label: t.nav.eltern },
-  { href: "/#profi", label: t.nav.profi },
-  { href: "/#datenschutz", label: t.nav.trust },
-  { href: "/#preise", label: t.nav.pricing },
-];
+export function SiteHeader({ lang }: { lang: Locale }) {
+  const t = getDictionary(lang);
+  const links = [
+    { href: lp(lang, "/eltern/"), label: t.nav.eltern },
+    { href: lp(lang, "/#profi"), label: t.nav.profi },
+    { href: lp(lang, "/#datenschutz"), label: t.nav.trust },
+    { href: lp(lang, "/#preise"), label: t.nav.pricing },
+  ];
+  const authButtons = (variantLogin: "ghost" | "secondary") =>
+    IS_DEMO ? (
+      <ButtonLink href={lp(lang, "/app/")} size="sm">
+        {t.nav.demo}
+      </ButtonLink>
+    ) : (
+      <>
+        <ButtonLink href={lp(lang, "/login/")} variant={variantLogin} size="sm">
+          {t.nav.login}
+        </ButtonLink>
+        <ButtonLink href={lp(lang, "/registrieren/")} size="sm">
+          {t.nav.register}
+        </ButtonLink>
+      </>
+    );
 
-export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur no-print">
       <a
@@ -21,9 +38,9 @@ export function SiteHeader() {
       >
         {t.common.skipToContent}
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo />
-        <nav aria-label={t.nav.mainNav} className="hidden items-center gap-1 md:flex">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Logo lang={lang} />
+        <nav aria-label={t.nav.mainNav} className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -34,59 +51,32 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
-          {IS_DEMO ? (
-            <ButtonLink href="/app/" size="sm">
-              {t.nav.demo}
-            </ButtonLink>
-          ) : (
-            <>
-              <ButtonLink href="/login/" variant="ghost" size="sm">
-                {t.nav.login}
-              </ButtonLink>
-              <ButtonLink href="/registrieren/" size="sm">
-                {t.nav.register}
-              </ButtonLink>
-            </>
-          )}
-        </div>
-        <details className="group relative md:hidden">
-          <summary
-            className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden"
-            aria-label={t.common.menu}
-          >
-            <Menu aria-hidden className="size-5" />
-          </summary>
-          <div className="absolute right-0 top-13 w-64 rounded-2xl border border-line bg-surface p-2 shadow-lg">
-            <nav aria-label={t.nav.mainNav} className="flex flex-col">
-              {links.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="flex min-h-11 items-center rounded-xl px-3 text-[0.95rem] font-medium hover:bg-primary-soft"
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="mt-2 grid gap-2 border-t border-line pt-2">
-              {IS_DEMO ? (
-                <ButtonLink href="/app/" size="sm">
-                  {t.nav.demo}
-                </ButtonLink>
-              ) : (
-                <>
-                  <ButtonLink href="/login/" variant="secondary" size="sm">
-                    {t.nav.login}
-                  </ButtonLink>
-                  <ButtonLink href="/registrieren/" size="sm">
-                    {t.nav.register}
-                  </ButtonLink>
-                </>
-              )}
+        <div className="flex items-center gap-1 sm:gap-2">
+          <LanguageSwitcher />
+          <div className="hidden items-center gap-2 lg:flex">{authButtons("ghost")}</div>
+          <details className="group relative lg:hidden">
+            <summary
+              className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden"
+              aria-label={t.common.menu}
+            >
+              <Menu aria-hidden className="size-5" />
+            </summary>
+            <div className="absolute right-0 top-13 w-64 rounded-2xl border border-line bg-surface p-2 shadow-lg">
+              <nav aria-label={t.nav.mainNav} className="flex flex-col">
+                {links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="flex min-h-11 items-center rounded-xl px-3 text-[0.95rem] font-medium hover:bg-primary-soft"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="mt-2 grid gap-2 border-t border-line pt-2">{authButtons("secondary")}</div>
             </div>
-          </div>
-        </details>
+          </details>
+        </div>
       </div>
     </header>
   );

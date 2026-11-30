@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { charsFor, fitFontSize, wrapText, r } from "@/lib/material/text";
 import type { MotifKey } from "@/lib/motifs";
 import type { MaterialContentMap } from "@/lib/material/types";
@@ -13,7 +12,7 @@ const GAP = 5;
 type Cell = { kind: "start" | "field" | "goal"; text: string; motif: MotifKey; number: number };
 
 export function WuerfelspielLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const fields = content.fields.slice(0, 24);
 
   // Spielregeln (unten) – Höhe zuerst bestimmen

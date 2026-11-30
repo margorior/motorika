@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useLang, useT } from "@/lib/i18n/client";
 import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import { MaterialSheets } from "@/components/material/material-sheets";
 import { defaultMaterial } from "@/lib/material/defaults";
@@ -17,7 +18,6 @@ import { ResultStatus } from "../result-status";
 import { SaveButton } from "../save-button";
 import { useAutoStart, useGenerate } from "../use-generate";
 
-const T = t.app.material;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export type MaterialState = {
@@ -42,6 +42,9 @@ export function MaterialTool({
   aiEnabled: boolean;
   canSave: boolean;
 }) {
+  const t = useT();
+  const lang = useLang();
+  const T = t.app.material;
   const [form, setForm] = useState<MaterialState>(initial);
   const [aiDoc, setAiDoc] = useState<MaterialDoc | null>(initialDoc);
   const { state, run } = useGenerate<{ doc: MaterialDoc }>("material");
@@ -50,7 +53,7 @@ export function MaterialTool({
     setForm((s) => ({ ...s, [key]: value }));
 
   // KI-Inhalt nur anzeigen, wenn er zur gewählten Materialart passt.
-  const doc = aiDoc && aiDoc.type === form.type ? aiDoc : defaultMaterial(form.type, form.topic);
+  const doc = aiDoc && aiDoc.type === form.type ? aiDoc : defaultMaterial(form.type, form.topic, lang);
   const options = { color: form.color, font: form.font };
 
   async function generate() {
@@ -146,7 +149,7 @@ export function MaterialTool({
           </CardBody>
         </Card>
         <ResultStatus status={state.status} error={state.error} warning={state.warning} />
-        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage()}</Alert> : null}
+        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage(t)}</Alert> : null}
       </div>
 
       <div className="min-w-0 space-y-3">
@@ -171,7 +174,7 @@ export function MaterialTool({
           </div>
         </div>
         <div className="mx-auto w-full max-w-[720px]">
-          <MaterialSheets doc={doc} options={options} />
+          <MaterialSheets doc={doc} options={options} lang={lang} />
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { IS_DEMO } from "@/lib/config";
+import { useLang } from "@/lib/i18n/client";
 import { getSupabase } from "@/lib/supabase/client";
 import type { Profile } from "@/lib/supabase/types";
 
@@ -64,6 +65,15 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       active = false;
     };
   }, [userId, profileVersion]);
+
+  // Sprache der Oberfläche im Profil merken (Spaltenrecht UPDATE(locale), RLS: eigenes Profil).
+  const lang = useLang();
+  useEffect(() => {
+    const supabase = getSupabase();
+    const data = profile?.data;
+    if (!supabase || !data || data.locale === lang) return;
+    void supabase.from("profiles").update({ locale: lang }).eq("id", data.id);
+  }, [profile, lang]);
 
   const refreshProfile = useCallback(() => setProfileVersion((v) => v + 1), []);
 

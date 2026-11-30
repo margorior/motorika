@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Check, Copy, Sparkles } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useT } from "@/lib/i18n/client";
 import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import type { BerichtInput } from "@/lib/ai/inputs";
 import type { BerichtOutput } from "@/lib/ai/schemas";
@@ -15,7 +16,6 @@ import { PrintButton } from "../print-button";
 import { AIDisclaimer, ResultStatus } from "../result-status";
 import { useGenerate } from "../use-generate";
 
-const T = t.app.dokumentation;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
 // Gleiche Regel wie serverseitig (src/lib/privacy/pii.ts → isValidKuerzel)
@@ -34,6 +34,8 @@ export function BerichtTool({
   initialOutput?: { output: BerichtOutput; title: string; generationId: string } | null;
   aiEnabled: boolean;
 }) {
+  const t = useT();
+  const T = t.app.dokumentation;
   const [input, setInput] = useState<BerichtInput>(initialInput);
   const [copied, setCopied] = useState(false);
   const { state, run } = useGenerate<BerichtOutput>("bericht", initialOutput ?? undefined);
@@ -47,7 +49,7 @@ export function BerichtTool({
   async function copy() {
     if (!state.output) return;
     try {
-      await navigator.clipboard.writeText(berichtToText(state.output));
+      await navigator.clipboard.writeText(berichtToText(state.output, t));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -126,7 +128,7 @@ export function BerichtTool({
                 onChange={(e) => set("notes", e.target.value)}
               />
             </Field>
-            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage()}</Alert> : null}
+            {!aiEnabled ? <Alert tone="warning">{aiUnavailableMessage(t)}</Alert> : null}
             <Button type="submit" size="lg" disabled={!canSubmit}>
               <Sparkles aria-hidden className="size-4" />
               {state.status === "loading" ? t.common.generating : T.submit}

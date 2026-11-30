@@ -1,5 +1,5 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import { fontFamilyFor, makePalette, renderEngine } from "@/lib/worksheets/engines";
 import { createRng, hashSeed } from "@/lib/worksheets/rng";
 import { wrapText } from "@/lib/worksheets/text";
@@ -14,7 +14,16 @@ const M = 12;
 const CONTENT_BOTTOM = 273;
 const UI_FONT = "var(--font-sans)";
 
-export function WorksheetSheet({ options, text }: { options: WorksheetOptions; text: WorksheetText }) {
+export function WorksheetSheet({
+  options,
+  text,
+  lang = "de",
+}: {
+  options: WorksheetOptions;
+  text: WorksheetText;
+  lang?: Locale;
+}) {
+  const t = getDictionary(lang);
   const palette = makePalette(options.color);
   const fontFamily = fontFamilyFor(options.font);
   const rng = createRng(hashSeed(options.seed, options.type, options.difficulty));

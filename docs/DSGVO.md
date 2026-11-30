@@ -17,6 +17,7 @@ Zuständige Aufsichtsbehörde in Luxemburg: **CNPD – Commission nationale pour
 | Eingaben & Ergebnisse | Alter, Förderziele, Diagnosen/Themen, Beobachtungen, Berichte – pseudonymisiert über Kürzel | **potenziell Gesundheitsdaten von Kindern, Art. 9 DSGVO** |
 | Nutzungszähler (`ai_usage`) | Nutzer-ID, Zeitpunkt, Werkzeug (ohne Inhalte) | Missbrauchs- und Kostenschutz |
 | Anmeldesitzung | Zugriffstoken im **localStorage** des Browsers (kein Cookie) | technisch notwendig |
+| Sprachwahl | `motorika-lang` = `de`/`fr` im **localStorage** (nur wenn die Person die Sprache wählt) | von der Person gewünschte Funktion, kein Personenbezug |
 
 **Architektur (Stand: statische Version):** Die Webseite ist ein reiner statischer Export (HTML/JS) auf GitHub Pages und verarbeitet selbst keine Daten auf einem Server. Der Browser spricht direkt mit **Supabase in Frankfurt** (Datenbank + Auth, abgesichert durch RLS). KI-Anfragen laufen über die **Supabase Edge Function `ai`**, die gezielt in **eu-central-1 (Frankfurt)** aufgerufen wird; nur dort liegen die KI-Schlüssel.
 
@@ -124,7 +125,7 @@ Organisatorisch noch zu erledigen:
 
 ## 9. Cookies und Tracking
 
-- [x] Es werden **keine Cookies** gesetzt. Für die Anmeldung speichert Supabase Auth die Sitzung im **localStorage** des Browsers. Auch das ist ein Zugriff auf das Endgerät im Sinne der ePrivacy-Regeln, aber **technisch unbedingt erforderlich** für den ausdrücklich gewünschten Dienst (Art. 4 Abs. 3 lit. e der luxemburgischen Loi du 30 mai 2005) → **keine Einwilligung, kein Banner**. Im Elternbereich und ohne Anmeldung wird nichts gespeichert.
+- [x] Es werden **keine Cookies** gesetzt. Für die Anmeldung speichert Supabase Auth die Sitzung im **localStorage** des Browsers. Auch das ist ein Zugriff auf das Endgerät im Sinne der ePrivacy-Regeln, aber **technisch unbedingt erforderlich** für den ausdrücklich gewünschten Dienst (Art. 4 Abs. 3 lit. e der luxemburgischen Loi du 30 mai 2005) → **keine Einwilligung, kein Banner**. Die **Sprachwahl** (`de`/`fr`) wird ebenfalls im localStorage gemerkt, sobald jemand die Sprache umschaltet – eine ausdrücklich gewünschte Funktion ohne Personenbezug, kein Cookie. Darüber hinaus wird im Elternbereich und ohne Anmeldung nichts gespeichert.
 - [x] Keine Analyse-, Werbe- oder Social-Media-Dienste, keine Einbettungen von Drittanbietern.
 - [ ] Bei jeder künftigen Erweiterung (z. B. Bezahldienst Stripe, Support-Chat, Statistik) neu bewerten: Einwilligung erforderlich? Datenschutzerklärung und AVV anpassen.
 
@@ -132,8 +133,8 @@ Organisatorisch noch zu erledigen:
 
 ## 10. Transparenz und Texte
 
-- [ ] **Datenschutzerklärung** (`/datenschutz`) vervollständigen: Platzhalter `[NAME]`, `[ADRESSE]`, `[E-MAIL]`, `[RCS-NUMMER]`, `[DATUM]` ersetzen; tatsächlich genutzten KI-Anbieter eintragen (Bedrock oder Anthropic).
-- [ ] **Impressum** (`/impressum`) vervollständigen.
+- [ ] **Datenschutzerklärung** (`/de/datenschutz/` und `/fr/datenschutz/`, Inhalte in `src/content/legal/{de,fr}/`) in **beiden Sprachen** vervollständigen: Platzhalter `[NAME]`, `[ADRESSE]`, `[E-MAIL]`, `[RCS-NUMMER]`, `[DATUM]` ersetzen; tatsächlich genutzten KI-Anbieter eintragen (Bedrock oder Anthropic).
+- [ ] **Impressum / Mentions légales** (`/de/impressum/`, `/fr/impressum/`) vervollständigen; bei Änderungen beide Sprachfassungen gleich halten.
 - [ ] **Nutzungsbedingungen + AVV** für Fachkräfte erstellen (inkl. Hinweis: keine Namen, keine identifizierenden Daten, fachliche Prüfung der KI-Ergebnisse).
 - [ ] Hinweise zur **KI-Nutzung** (Transparenz; KI-Verordnung der EU beachten, insbesondere Transparenzpflichten für KI-generierte Inhalte).
 - [ ] Einwilligungstexte versionieren; bei Änderung der Datenschutzerklärung Version in `consent_events` erhöhen und ggf. erneut bestätigen lassen.

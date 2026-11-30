@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Scissors as ScissorsIcon } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { getDictionary, type Dictionary, type Locale } from "@/lib/i18n";
 import { fontFamilyFor, r } from "@/lib/material/text";
 import type { MaterialOptions } from "@/lib/material/types";
 
@@ -59,15 +59,23 @@ export function palette(color: boolean): Palette {
       };
 }
 
-/** Kontext für alle Layouts. */
+/** Kontext für alle Layouts (inkl. Wörterbuch der gewählten Sprache). */
 export type Ctx = {
   p: Palette;
   font: string;
   color: boolean;
+  lang: Locale;
+  t: Dictionary;
 };
 
-export function makeCtx(options: MaterialOptions): Ctx {
-  return { p: palette(options.color), font: fontFamilyFor(options.font), color: options.color };
+export function makeCtx(options: MaterialOptions, lang: Locale = "de"): Ctx {
+  return {
+    p: palette(options.color),
+    font: fontFamilyFor(options.font),
+    color: options.color,
+    lang,
+    t: getDictionary(lang),
+  };
 }
 
 /** Eine A4-Seite (hoch oder quer) mit optionalem Titel und Fußzeile. */
@@ -117,7 +125,7 @@ export function Page({
           fill={ctx.p.footer}
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          {t.print.footer}
+          {ctx.t.print.footer}
         </text>
       </svg>
     </div>

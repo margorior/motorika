@@ -209,8 +209,10 @@ export default function DatenschutzDe() {
         des von Ihnen ausdrücklich gewünschten Dienstes unbedingt erforderlich und daher nach
         Art. 4 Abs. 3 lit. e des luxemburgischen Gesetzes vom 30. Mai 2005 ohne Einwilligung
         zulässig; beim Abmelden wird es entfernt. Wir verwenden keine Analyse-, Werbe- oder
-        Tracking-Dienste und keine Dienste von Drittanbietern im Browser. Im Elternbereich wird
-        nichts gespeichert.
+        Tracking-Dienste und keine Dienste von Drittanbietern im Browser. Wählen Sie eine
+        Sprache, speichern wir diese Wahl ebenfalls im lokalen Speicher Ihres Browsers, damit die
+        Website beim nächsten Besuch in Ihrer Sprache erscheint; Cookies werden dafür nicht
+        verwendet. Darüber hinaus wird im Elternbereich nichts gespeichert.
       </p>
 
       <h2>10. Schriftarten</h2>
@@ -277,7 +279,7 @@ export default function DatenschutzDe() {
         Wir passen diese Datenschutzerklärung an, wenn sich die Website, unsere Dienstleister
         oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte Fassung. Über
         wesentliche Änderungen informieren wir registrierte Nutzer:innen. Siehe auch unser{" "}
-        <Link href="/impressum">Impressum</Link>.
+        <Link href="/de/impressum/">Impressum</Link>.
       </p>
     </Prose>
   );

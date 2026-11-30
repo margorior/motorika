@@ -7,7 +7,8 @@ import { Mail } from "lucide-react";
 import { z } from "zod";
 import { absoluteUrl, IS_DEMO } from "@/lib/config";
 import { CONSENT_VERSIONS } from "@/lib/consent";
-import { t } from "@/lib/i18n";
+import { lp, type Dictionary } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import { getSupabase } from "@/lib/supabase/client";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ const emailSchema = z.email();
 
 type Msg = { tone: "error" | "success"; text: string } | null;
 
-function mapAuthError(error: { message?: string; code?: string; status?: number }): string {
+function mapAuthError(t: Dictionary, error: { message?: string; code?: string; status?: number }): string {
   const m = (error.message ?? "").toLowerCase();
   const code = error.code;
   if (code === "invalid_credentials" || m.includes("invalid login")) return t.auth.errors.invalidCredentials;
@@ -31,8 +32,10 @@ function mapAuthError(error: { message?: string; code?: string; status?: number 
 /** Nur interne Ziele unter /app zulassen (kein Open Redirect). */
 function useNext(): string {
   const sp = useSearchParams();
-  const next = sp.get("next") ?? "/app/";
-  return next.startsWith("/app") && !next.startsWith("//") ? next : "/app/";
+  const lang = useLang();
+  const fallback = lp(lang, "/app/");
+  const next = sp.get("next") ?? fallback;
+  return /^\/(de|fr)\/app(\/|$)/.test(next) ? next : fallback;
 }
 
 function MessageBox({ msg }: { msg: Msg }) {
@@ -45,6 +48,7 @@ function MessageBox({ msg }: { msg: Msg }) {
 }
 
 export function LoginForm() {
+  const t = useT();
   const router = useRouter();
   const next = useNext();
   const [msg, setMsg] = useState<Msg>(null);
@@ -67,7 +71,7 @@ export function LoginForm() {
           const supabase = getSupabase();
           if (!supabase) return;
           const { error } = await supabase.auth.signInWithPassword({ email, password });
-          if (error) setMsg({ tone: "error", text: mapAuthError(error) });
+          if (error) setMsg({ tone: "error", text: mapAuthError(t, error) });
           else router.replace(next);
         });
       }}
@@ -94,6 +98,8 @@ export function LoginForm() {
 }
 
 export function MagicLinkForm() {
+  const t = useT();
+  const lang = useLang();
   const [msg, setMsg] = useState<Msg>(null);
   const [pending, startTransition] = useTransition();
 
@@ -113,7 +119,7 @@ export function MagicLinkForm() {
           if (!supabase) return;
           const { error } = await supabase.auth.signInWithOtp({
             email,
-            options: { shouldCreateUser: false, emailRedirectTo: absoluteUrl("/app/") },
+            options: { shouldCreateUser: false, emailRedirectTo: absoluteUrl(lp(lang, "/app/")) },
           });
           // Aus Datenschutzgründen nicht verraten, ob ein Konto existiert.
           if (error && (error.status === 429 || error.code?.startsWith("over_"))) {
@@ -152,6 +158,8 @@ export function MagicLinkForm() {
 }
 
 export function RegisterForm() {
+  const t = useT();
+  const lang = useLang();
   const router = useRouter();
   const [msg, setMsg] = useState<Msg>(null);
   const [done, setDone] = useState(false);
@@ -191,19 +199,20 @@ export function RegisterForm() {
             email,
             password,
             options: {
-              emailRedirectTo: absoluteUrl("/app/"),
+              emailRedirectTo: absoluteUrl(lp(lang, "/app/")),
               // Der Datenbank-Trigger legt daraus Profil und consent_events
               // (mit Server-Zeitstempel) an.
               data: {
                 display_name: displayName,
                 profession,
+                locale: lang,
                 consent_privacy_version: CONSENT_VERSIONS.privacy_policy,
                 consent_no_child_identifiers_version: CONSENT_VERSIONS.no_child_identifiers,
               },
             },
           });
-          if (error) setMsg({ tone: "error", text: mapAuthError(error) });
-          else if (data.session) router.replace("/app/");
+          if (error) setMsg({ tone: "error", text: mapAuthError(t, error) });
+          else if (data.session) router.replace(lp(lang, "/app/"));
           else setDone(true);
         });
       }}
@@ -245,7 +254,7 @@ export function RegisterForm() {
           label={
             <>
               {t.auth.consentPrivacyPrefix}
-              <Link href="/datenschutz/" target="_blank" className="font-semibold text-primary underline">
+              <Link href={lp(lang, "/datenschutz/")} target="_blank" className="font-semibold text-primary underline">
                 {t.auth.consentPrivacyLink}
               </Link>
               {t.auth.consentPrivacySuffix}

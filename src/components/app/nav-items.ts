@@ -10,23 +10,24 @@ import {
   Target,
   type LucideIcon,
 } from "lucide-react";
-import { t } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 
-const N = t.app.nav;
+// Navigation des Profi-Bereichs. `path` ohne Sprachpräfix, Bezeichnung aus t.app.nav.
+type NavKey = keyof Dictionary["app"]["nav"];
 
-export type NavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean };
+export type NavItem = { path: string; key: NavKey; icon: LucideIcon; exact?: boolean };
 
 export const TOOL_ITEMS: NavItem[] = [
-  { href: "/app", label: N.dashboard, icon: LayoutDashboard, exact: true },
-  { href: "/app/stunde", label: N.stunde, icon: ClipboardList },
-  { href: "/app/arbeitsblatt", label: N.arbeitsblatt, icon: PenLine },
-  { href: "/app/material", label: N.material, icon: Dices },
-  { href: "/app/foerderziele", label: N.foerderziele, icon: Target },
-  { href: "/app/diagnosen", label: N.diagnosen, icon: Stethoscope },
-  { href: "/app/dokumentation", label: N.dokumentation, icon: FileText },
+  { path: "/app", key: "dashboard", icon: LayoutDashboard, exact: true },
+  { path: "/app/stunde", key: "stunde", icon: ClipboardList },
+  { path: "/app/arbeitsblatt", key: "arbeitsblatt", icon: PenLine },
+  { path: "/app/material", key: "material", icon: Dices },
+  { path: "/app/foerderziele", key: "foerderziele", icon: Target },
+  { path: "/app/diagnosen", key: "diagnosen", icon: Stethoscope },
+  { path: "/app/dokumentation", key: "dokumentation", icon: FileText },
 ];
 
 export const ACCOUNT_ITEMS: NavItem[] = [
-  { href: "/app/verlauf", label: N.verlauf, icon: History },
-  { href: "/app/datenschutz", label: N.datenschutz, icon: ShieldCheck },
+  { path: "/app/verlauf", key: "verlauf", icon: History },
+  { path: "/app/datenschutz", key: "datenschutz", icon: ShieldCheck },
 ];

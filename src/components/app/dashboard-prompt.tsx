@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LoaderCircle, Sparkles } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import type { FreiOutput, RouterTool } from "@/lib/ai/schemas";
 import { aiUnavailableMessage, invokeAI, piiWarning } from "@/lib/ai/invoke";
 import { heuristicRoute, routeToHref } from "@/lib/ai/router";
@@ -15,8 +16,6 @@ import { FreiView } from "@/components/results/frei-view";
 import { PrintButton } from "./print-button";
 import { AIDisclaimer, ResultStatus } from "./result-status";
 import { useGenerate } from "./use-generate";
-
-const D = t.app.dashboard;
 
 type RouteResponse = {
   ok: true;
@@ -34,6 +33,9 @@ function localRoute(text: string): RouteResponse {
 }
 
 export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
+  const t = useT();
+  const lang = useLang();
+  const D = t.app.dashboard;
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [routing, setRouting] = useState(false);
@@ -52,16 +54,16 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
     try {
       let data: RouteResponse;
       if (aiEnabled) {
-        const res = await invokeAI<RouteResponse>({ action: "route", query: text });
+        const res = await invokeAI<RouteResponse>({ action: "route", query: text }, lang);
         // Bei Fehlern der Edge Function trotzdem weiterleiten (Heuristik).
         data = res.ok ? res : localRoute(text);
       } else {
         data = localRoute(text);
       }
-      setWarning(piiWarning(data.findings));
+      setWarning(piiWarning(t, data.findings));
       setRouteInfo(D.routedTo(t.app.tools[data.tool]));
       if (data.href) {
-        router.push(data.href);
+        router.push(lp(lang, data.href));
         return;
       }
       if (aiEnabled) await frei.run({ query: data.query });
@@ -142,7 +144,7 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
           </Alert>
         ) : null}
         {warning ? <Alert tone="privacy">{warning}</Alert> : null}
-        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage()}</Alert> : null}
+        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage(t)}</Alert> : null}
       </div>
 
       <ResultStatus

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { invokeAI, piiWarning } from "@/lib/ai/invoke";
+import { useLang, useT } from "@/lib/i18n/client";
 import type { PiiFinding } from "@/lib/privacy/pii";
 
 export type GenerateState<T> = {
@@ -26,6 +27,8 @@ export function useGenerate<T>(
   kind: string,
   initial?: { output: T; title: string; generationId?: string | null },
 ) {
+  const lang = useLang();
+  const dict = useT();
   const [state, setState] = useState<GenerateState<T>>({
     status: initial ? "done" : "idle",
     output: initial?.output ?? null,
@@ -38,7 +41,7 @@ export function useGenerate<T>(
   const run = useCallback(
     async (input: unknown) => {
       setState((s) => ({ ...s, status: "loading", error: null, warning: null }));
-      const res = await invokeAI<GenerateResponse<T>>({ action: "generate", kind, input });
+      const res = await invokeAI<GenerateResponse<T>>({ action: "generate", kind, input }, lang);
       if (!res.ok) {
         setState((s) => ({ ...s, status: "error", error: res.message }));
         return null;
@@ -47,13 +50,13 @@ export function useGenerate<T>(
         status: "done",
         output: res.output,
         title: res.title,
-        warning: piiWarning(res.findings),
+        warning: piiWarning(dict, res.findings),
         error: null,
         generationId: res.generationId,
       });
       return res.output;
     },
-    [kind],
+    [kind, lang, dict],
   );
 
   return { state, run, setState };

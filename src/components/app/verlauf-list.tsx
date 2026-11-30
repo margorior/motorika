@@ -5,14 +5,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BookmarkCheck } from "lucide-react";
 import { listGenerations, type GenerationListItem } from "@/lib/data/account";
-import { formatDate, t } from "@/lib/i18n";
+import { formatDate, lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/cn";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { GenerationActions } from "./generation-actions";
 import { useSession } from "./session-provider";
-
-const V = t.app.verlauf;
 
 function Empty({ text }: { text: string }) {
   return (
@@ -23,6 +22,9 @@ function Empty({ text }: { text: string }) {
 }
 
 export function VerlaufList() {
+  const t = useT();
+  const lang = useLang();
+  const V = t.app.verlauf;
   const { state } = useSession();
   const sp = useSearchParams();
   const templatesOnly = sp.get("filter") === "vorlagen";
@@ -36,20 +38,20 @@ export function VerlaufList() {
   useEffect(() => {
     if (!userId) return;
     let active = true;
-    listGenerations({ templatesOnly, limit: 200 }).then((res) => {
+    listGenerations({ templatesOnly, limit: 200 }, t).then((res) => {
       if (!active) return;
       setData(res.ok ? { key, list: res.data, error: null } : { key, list: [], error: res.error });
     });
     return () => {
       active = false;
     };
-  }, [userId, templatesOnly, key, version]);
+  }, [userId, templatesOnly, key, version, t]);
 
   const tabs = (
     <div className="mb-4 flex gap-2" role="tablist">
       {[
-        { href: "/app/verlauf/", label: V.filterAll, active: !templatesOnly },
-        { href: "/app/verlauf/?filter=vorlagen", label: V.filterTemplates, active: templatesOnly },
+        { href: lp(lang, "/app/verlauf/"), label: V.filterAll, active: !templatesOnly },
+        { href: lp(lang, "/app/verlauf/?filter=vorlagen"), label: V.filterTemplates, active: templatesOnly },
       ].map((tab) => (
         <Link
           key={tab.href}
@@ -104,14 +106,14 @@ export function VerlaufList() {
                   ) : null}
                 </div>
                 <Link
-                  href={`/app/verlauf/eintrag/?id=${g.id}`}
+                  href={lp(lang, `/app/verlauf/eintrag/?id=${g.id}`)}
                   className="mt-1.5 block truncate text-base font-semibold hover:text-primary"
                 >
                   {g.title || t.app.tools[g.kind]}
                 </Link>
                 <p className="text-xs text-muted">
-                  {V.created(formatDate(g.created_at))} ·{" "}
-                  {g.expires_at ? V.expires(formatDate(g.expires_at)) : V.neverExpires}
+                  {V.created(formatDate(g.created_at, lang))} ·{" "}
+                  {g.expires_at ? V.expires(formatDate(g.expires_at, lang)) : V.neverExpires}
                 </p>
               </div>
               <GenerationActions id={g.id} isTemplate={g.is_template} onChanged={reload} onDeleted={reload} />

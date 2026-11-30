@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { t } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/client";
 import { AppNav } from "./app-nav";
 
 export function MobileNav({ footer }: { footer?: React.ReactNode }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   return (
     <div className="lg:hidden">

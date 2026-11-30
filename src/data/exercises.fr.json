@@ -1,0 +1,678 @@
+[
+  {
+    "slug": "sockenball-zielwurf",
+    "title": "Tir sur cible avec des balles-chaussettes",
+    "summary": "Des chaussettes roulées en boule deviennent des balles toutes douces à lancer dans un panier à linge ou un seau. Le jeu entraîne la visée, le dosage de la force et l’attention visuelle.",
+    "category": "bewegungsspiele",
+    "age_groups": ["3-4", "5-6"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "4 à 6 paires de chaussettes roulées en boule",
+      "Un panier à linge, un seau ou un carton",
+      "Du ruban adhésif ou une ficelle pour la ligne de lancer"
+    ],
+    "steps": [
+      "Roulez les chaussettes en boule avec votre enfant.",
+      "Posez le panier et marquez une ligne de lancer avec du ruban adhésif, d’abord à environ deux grands pas.",
+      "Votre enfant se place derrière la ligne et lance les balles une à une dans le panier.",
+      "Comptez ensemble les paniers réussis, puis ramassez toutes les balles.",
+      "Après chaque manche, la ligne peut reculer d’un petit pas.",
+      "Changez de main de temps en temps."
+    ],
+    "variations": [
+      "Plus facile : prendre un panier plus grand et se rapprocher.",
+      "Plus difficile : lancer par en dessous, lancer debout sur un pied ou installer plusieurs cibles qui rapportent des points différents.",
+      "À deux : un enfant lance la balle-chaussette à l’autre, qui l’attrape puis vise le panier."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "kissen-parcours",
+    "title": "Parcours de coussins dans le salon",
+    "summary": "Coussins de canapé, couvertures et chaises se transforment en petit parcours d’obstacles. En grimpant, en marchant en équilibre et en rampant, votre enfant découvre son corps et travaille l’équilibre et la force.",
+    "category": "bewegungsspiele",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["balance", "kraft"],
+    "material": [
+      "Des coussins de canapé et des oreillers",
+      "Une grande couverture",
+      "Deux chaises pour le tunnel",
+      "En option : une peluche comme objectif"
+    ],
+    "steps": [
+      "Dégagez un espace sans angles vifs ni tapis glissants.",
+      "Disposez les coussins en ligne avec de petits écarts, comme des « pierres dans la rivière ».",
+      "Posez la couverture sur deux chaises : voilà un tunnel à traverser à quatre pattes.",
+      "Placez à l’arrivée une peluche qu’il faut « sauver ».",
+      "Votre enfant parcourt d’abord le chemin lentement ; montrez-lui le trajet une fois si nécessaire.",
+      "Laissez ensuite votre enfant réorganiser le parcours et inventer un nouveau trajet."
+    ],
+    "variations": [
+      "Plus facile : rapprocher les coussins et proposer une main pour se tenir.",
+      "Plus difficile : porter un sachet ou une peluche sur la tête ou faire le parcours à reculons.",
+      "À deux : un enfant construit, l’autre parcourt – puis on échange les rôles."
+    ],
+    "duration_min": 15,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "ampelspiel",
+    "title": "Jeu du feu tricolore",
+    "summary": "Rouge, orange, vert : à chaque couleur correspond un mouvement. Votre enfant apprend en jouant à bien écouter, à réagir vite et à arrêter volontairement un mouvement.",
+    "category": "bewegungsspiele",
+    "age_groups": ["3-4", "5-6"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "Trois feuilles de papier ou foulards rouge, orange et vert (ou simplement la voix)"
+    ],
+    "steps": [
+      "Fixez les règles : vert, on court ou on danse ; orange, on s’accroupit ; rouge, on s’immobilise comme une statue.",
+      "Essayez chaque couleur une fois ensemble.",
+      "Montrez ou annoncez maintenant une couleur : votre enfant réagit avec le mouvement correspondant.",
+      "Changez de couleur lentement au début, puis de plus en plus vite.",
+      "Félicitez particulièrement l’arrêt bien immobile au rouge.",
+      "Pour finir, votre enfant devient le feu tricolore et vous annonce les couleurs."
+    ],
+    "variations": [
+      "Plus facile : n’utiliser que deux couleurs (vert et rouge).",
+      "Plus difficile : ajouter une quatrième couleur, par exemple bleu pour « tenir sur un pied », ou montrer les couleurs sans les dire.",
+      "En musique : tant que la musique joue, on danse ; au silence, c’est le rouge."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "koffer-packen-mit-bewegungen",
+    "title": "Dans ma valise il y a… des mouvements",
+    "summary": "Au lieu d’objets, on met des mouvements dans la valise : à chaque tour, un nouveau mouvement s’ajoute et tous les précédents sont répétés dans l’ordre. Le jeu entraîne la mémoire, les séquences et la coordination.",
+    "category": "bewegungsspiele",
+    "age_groups": ["7-8"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [],
+    "steps": [
+      "Placez-vous face à votre enfant en laissant assez de place pour bouger.",
+      "Commencez : « Dans ma valise, je mets : un saut » – et sautez en même temps.",
+      "Votre enfant répète le mouvement et en ajoute un, par exemple « deux claquements de mains ».",
+      "À vous de nouveau : tous les mouvements précédents dans le bon ordre, puis un nouveau.",
+      "Jouez jusqu’à ce que quelqu’un oublie l’ordre – on prépare alors une nouvelle valise.",
+      "Pour finir, récitez ensemble à voix haute tous les mouvements."
+    ],
+    "variations": [
+      "Plus facile : retenir au maximum quatre mouvements et les énumérer ensemble en les répétant.",
+      "Plus difficile : répéter la séquence à l’envers ou combiner mouvements, nombres et côtés (« trois sauts sur la jambe gauche »).",
+      "En groupe : jouer en cercle avec les frères et sœurs ou des amis."
+    ],
+    "duration_min": 15,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "tierbewegungen-zoo",
+    "title": "Le zoo du salon : bouger comme les animaux",
+    "summary": "Comment se déplacent une grenouille, un ours ou une cigogne ? En imitant les animaux, votre enfant mobilise de nombreux muscles et travaille la force, l’équilibre et le gainage.",
+    "category": "bewegungsspiele",
+    "age_groups": ["3-4", "5-6"],
+    "focus_areas": ["kraft", "balance"],
+    "material": [
+      "En option : des images d’animaux ou un dé"
+    ],
+    "steps": [
+      "Choisissez ensemble cinq ou six animaux et leurs mouvements : ours (marcher sur les mains et les pieds), grenouille (sauter depuis la position accroupie), cigogne (tenir sur un pied), serpent (ramper sur le ventre), crabe (se déplacer de côté).",
+      "Définissez un trajet, par exemple du canapé jusqu’à la porte.",
+      "Annoncez un animal : votre enfant parcourt le trajet en l’imitant.",
+      "Participez vous aussi : les enfants apprennent beaucoup par imitation.",
+      "Si vous le souhaitez, lancez le dé pour choisir l’animal suivant – chaque chiffre correspond à un animal.",
+      "Terminez le jeu par un animal calme, par exemple un chat endormi."
+    ],
+    "variations": [
+      "Plus facile : choisir moins d’animaux et des trajets plus courts.",
+      "Plus difficile : combiner deux animaux (« l’ours à reculons ») ou faire le cri de l’animal en gardant le mouvement.",
+      "Devinette : un enfant mime un animal, les autres devinent."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "waescheklammer-monster",
+    "title": "Le monstre aux pinces à linge",
+    "summary": "Un monstre dessiné reçoit des cheveux, des piquants ou des pattes en pinces à linge. Ouvrir les pinces renforce les petits muscles de la main et entraîne la pince pouce-index, utile plus tard pour la tenue du crayon.",
+    "category": "feinmotorik",
+    "age_groups": ["3-4", "5-6"],
+    "focus_areas": ["stifthaltung", "kraft"],
+    "material": [
+      "Des pinces à linge (plutôt souples pour commencer)",
+      "Un morceau de carton ou une assiette en carton",
+      "Des crayons pour dessiner"
+    ],
+    "steps": [
+      "Dessinez ensemble un monstre ou un animal sur le carton ou l’assiette.",
+      "Montrez comment ouvrir une pince avec le pouce et l’index – ou avec le pouce, l’index et le majeur.",
+      "Votre enfant accroche les pinces tout autour du bord pour faire des cheveux, des piquants ou des pattes.",
+      "Veillez à ce que la pince soit pressée du bout des doigts et non avec tout le poing.",
+      "Pour finir, on retire toutes les pinces et on les compte en les rangeant dans une boîte.",
+      "Changez de main de temps en temps."
+    ],
+    "variations": [
+      "Plus facile : utiliser de grandes pinces souples ou commencer seulement par les retirer.",
+      "Plus difficile : accrocher les pinces selon les couleurs (« seulement des piquants rouges en haut ») ou utiliser de petites pinces en bois.",
+      "À deux : qui accroche le plus de pinces en une minute ? Ensuite, on compte ensemble."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "nudelketten-faedeln",
+    "title": "Enfiler un collier de pâtes",
+    "summary": "On enfile des pâtes tubes sur un fil et voilà un collier. Les deux mains travaillent ensemble pendant l’enfilage, et votre enfant exerce sa persévérance et sa précision visuelle.",
+    "category": "feinmotorik",
+    "age_groups": ["3-4", "5-6"],
+    "focus_areas": ["stifthaltung", "aufmerksamkeit"],
+    "material": [
+      "Des pâtes tubes, par exemple des penne ou des rigatoni",
+      "Un fil de laine, un lacet ou un cure-pipe",
+      "Du ruban adhésif",
+      "En option : des feutres pour colorier les pâtes"
+    ],
+    "steps": [
+      "Enroulez du ruban adhésif autour d’une extrémité du fil pour obtenir une pointe rigide. À l’autre extrémité, nouez une pâte qui servira de butée.",
+      "Votre enfant tient le fil d’une main et la pâte de l’autre.",
+      "Les pâtes sont enfilées une à une puis glissées vers le bas.",
+      "Si vous le souhaitez, définissez d’abord un motif de couleurs, par exemple rouge – jaune – rouge – jaune.",
+      "Quand le collier est assez long, nouez les deux extrémités.",
+      "Admirez ensemble le résultat – le collier peut bien sûr être porté."
+    ],
+    "variations": [
+      "Plus facile : utiliser un cure-pipe ou une pique en bois à bout rond au lieu du fil et choisir de gros rigatoni.",
+      "Plus difficile : enfiler des pâtes plus petites ou reproduire un motif imposé de trois couleurs.",
+      "À deux : un enfant annonce le motif, l’autre enfile."
+    ],
+    "duration_min": 15,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "knete-schlangen",
+    "title": "Serpents et escargots en pâte à modeler",
+    "summary": "On roule de longs serpents en pâte à modeler, on les enroule en escargots et on façonne de petites boules. Malaxer renforce les mains et les doigts et prépare à une tenue du crayon détendue.",
+    "category": "feinmotorik",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["kraft", "stifthaltung"],
+    "material": [
+      "De la pâte à modeler ou de la pâte à sel maison",
+      "Un support lavable",
+      "En option : des cure-dents ou un couteau en plastique"
+    ],
+    "steps": [
+      "Votre enfant commence par assouplir un morceau de pâte : presser, étirer et écraser avec les deux mains.",
+      "Roulez ensemble un long serpent sur la table, mains à plat.",
+      "Le serpent est enroulé en escargot ou posé pour former une figure.",
+      "Avec de petits morceaux, votre enfant forme des boules du bout des doigts : des petits pois, des perles ou des yeux.",
+      "Avec le cure-dent, on peut imprimer des motifs dans le serpent.",
+      "Pour finir, on réunit tout en une grosse boule."
+    ],
+    "variations": [
+      "Plus facile : utiliser une pâte très souple et rouler de gros serpents.",
+      "Plus difficile : rouler les boules uniquement avec le pouce, l’index et le majeur ou former l’initiale de son prénom.",
+      "Chasse au trésor : cacher de petits objets dans la pâte et les faire retrouver (seulement pour les enfants qui ne portent plus rien à la bouche)."
+    ],
+    "duration_min": 15,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "pompon-rettung",
+    "title": "Le sauvetage des pompons avec la pince",
+    "summary": "De petits pompons ou boules de coton sont « sauvés » d’un bol à l’aide d’une pince de cuisine. Le jeu entraîne la préhension précise et le dosage de la force des doigts.",
+    "category": "feinmotorik",
+    "age_groups": ["3-4", "5-6"],
+    "focus_areas": ["stifthaltung"],
+    "material": [
+      "Des pompons, des boules de coton ou des boulettes de papier",
+      "Une pince de cuisine, une pince à salade ou une pince à linge",
+      "Deux bols ou une boîte à œufs"
+    ],
+    "steps": [
+      "Versez les pompons dans un bol : c’est le « lac ».",
+      "Placez le deuxième bol ou une boîte à œufs à côté : c’est le « bateau de sauvetage ».",
+      "Montrez comment ouvrir et fermer la pince avec le pouce et les doigts.",
+      "Votre enfant sauve les pompons un à un en les déposant dans le bateau.",
+      "Dans la boîte à œufs, on met exactement un pompon par alvéole.",
+      "Restez à côté des plus jeunes pour que rien ne finisse à la bouche."
+    ],
+    "variations": [
+      "Plus facile : utiliser de gros pompons et une large pince à salade.",
+      "Plus difficile : travailler avec une pince à linge ou une pince à épiler à bouts ronds et trier par couleur.",
+      "Avec un dé : votre enfant lance le dé et sauve autant de pompons que de points."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "rasierschaum-malen",
+    "title": "Dessiner dans la mousse à raser",
+    "summary": "On étale de la mousse à raser sur un plateau, et votre enfant y trace du doigt des lignes, des cercles et des formes. La grande surface invite à des gestes amples qui préparent l’écriture.",
+    "category": "feinmotorik",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["stifthaltung"],
+    "material": [
+      "De la mousse à raser sans parfum, ou de la crème chantilly comme alternative comestible",
+      "Un plateau, une plaque de cuisson ou une table lavable",
+      "Une serviette"
+    ],
+    "steps": [
+      "Mettez un peu de mousse sur le plateau et laissez votre enfant l’étaler avec toute la main.",
+      "Dessinez une forme en exemple, par exemple un grand cercle, une vague ou un zigzag.",
+      "Votre enfant reproduit la forme avec l’index.",
+      "D’un geste de la main à plat, on « efface » tout, et la forme suivante peut commencer.",
+      "Essayez de grands huit couchés, des boucles ou des spirales.",
+      "Pour finir, lavez-vous bien les mains et veillez à ce que la mousse n’aille pas dans les yeux."
+    ],
+    "variations": [
+      "Plus facile : tracer des lignes droites et de grands cercles.",
+      "Plus difficile : écrire des lettres, des chiffres ou son prénom.",
+      "Devinette : vous dessinez une forme, votre enfant devine puis la reproduit."
+    ],
+    "duration_min": 15,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "flamingo-stand",
+    "title": "Le flamant rose et sa peluche",
+    "summary": "Comme un flamant rose, votre enfant tient sur un pied – tout en gardant une peluche en équilibre. L’exercice sollicite l’équilibre et le gainage.",
+    "category": "grobmotorik",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["balance"],
+    "material": [
+      "Une petite peluche ou un sachet",
+      "En option : un minuteur ou un chronomètre"
+    ],
+    "steps": [
+      "Votre enfant se tient pieds nus sur un sol stable et antidérapant.",
+      "Il lève une jambe et tend les bras sur les côtés comme des ailes.",
+      "Comptez ensemble à voix haute combien de temps le flamant tient.",
+      "Posez maintenant la peluche sur sa tête ou sur le dos de sa main.",
+      "Changez de jambe d’appui et comparez les deux côtés – sans jugement.",
+      "Pour finir, le flamant s’envole une fois à travers la pièce sur la pointe des pieds."
+    ],
+    "variations": [
+      "Plus facile : se tenir d’une main au mur ou au dossier d’une chaise.",
+      "Plus difficile : fermer brièvement les yeux, se tenir sur un coussin ou passer la peluche d’une main à l’autre.",
+      "À deux : deux flamants se lancent doucement une peluche."
+    ],
+    "duration_min": 5,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "seiltaenzer-klebeband-linie",
+    "title": "Le funambule sur la ligne de ruban adhésif",
+    "summary": "Une ligne de ruban adhésif collée au sol devient un fil de funambule. En marchant en équilibre, les enfants exercent l’équilibre, la concentration et la perception de leurs pieds.",
+    "category": "grobmotorik",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["balance", "aufmerksamkeit"],
+    "material": [
+      "Du ruban de masquage ou un autre adhésif facile à décoller",
+      "En option : une cuillère en bois comme « balancier »"
+    ],
+    "steps": [
+      "Collez au sol une ligne d’environ trois mètres – droite au début, puis avec des courbes ou des zigzags.",
+      "Votre enfant marche pieds nus sur la ligne, un pied devant l’autre.",
+      "Les bras tendus sur les côtés l’aident à garder l’équilibre.",
+      "Au bout de la ligne, il fait demi-tour et revient.",
+      "Pour varier, il peut marcher sur la pointe des pieds, comme une cigogne ou à reculons.",
+      "Après le jeu, décollez ensemble le ruban adhésif – c’est aussi un bon exercice pour les doigts."
+    ],
+    "variations": [
+      "Plus facile : utiliser un ruban large ou deux lignes parallèles comme un « pont ».",
+      "Plus difficile : porter un objet sur la tête ou poser le talon contre la pointe du pied à chaque pas.",
+      "Avec une mission : s’arrêter au milieu, s’accroupir et ramasser une peluche."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "schubkarre",
+    "title": "La brouette",
+    "summary": "Votre enfant avance sur les mains pendant que vous lui tenez les jambes : un grand classique qui renforce les bras, les épaules et le tronc. Une épaule stable est une base importante pour les gestes fins de la main.",
+    "category": "grobmotorik",
+    "age_groups": ["5-6", "7-8"],
+    "focus_areas": ["kraft"],
+    "material": [
+      "Une surface souple, par exemple un tapis ou une couverture"
+    ],
+    "steps": [
+      "Votre enfant se met à quatre pattes, les mains au sol à largeur d’épaules.",
+      "Tenez ses jambes le plus près possible des genoux ou des cuisses : c’est plus facile pour lui.",
+      "Votre enfant avance lentement sur les mains en gardant le ventre gainé.",
+      "Commencez par de courtes distances de deux à trois mètres et faites des pauses.",
+      "N’allongez le trajet que lorsque votre enfant se sent à l’aise.",
+      "Pour finir, votre enfant peut s’étirer comme un chat."
+    ],
+    "variations": [
+      "Plus facile : tenir au niveau du bassin plutôt que des jambes, ou simplement « rebondir » sur les mains sur place.",
+      "Plus difficile : tenir les jambes au niveau des tibias ou pousser un sachet d’une main en avançant.",
+      "Avec une mission : la brouette « livre » des cubes d’une caisse à l’autre."
+    ],
+    "duration_min": 5,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "krebsgang-fussball",
+    "title": "Le football du crabe",
+    "summary": "En marche du crabe – sur les mains et les pieds, ventre vers le haut – on pousse un ballon jusque dans le but. Le jeu renforce les bras, le ventre et les jambes et sollicite la coordination.",
+    "category": "grobmotorik",
+    "age_groups": ["5-6", "7-8"],
+    "focus_areas": ["kraft", "balance"],
+    "material": [
+      "Un ballon léger ou un ballon de baudruche",
+      "Deux coussins ou deux chaussures pour faire le but"
+    ],
+    "steps": [
+      "Installez un but avec deux coussins.",
+      "Montrez la marche du crabe : s’asseoir, poser les mains derrière soi, soulever les fesses.",
+      "Votre enfant se déplace en crabe vers l’avant, sur le côté et vers l’arrière.",
+      "Il pousse ou tire ensuite le ballon avec les pieds jusque dans le but.",
+      "Jouez par courtes manches d’environ une minute et faites des pauses.",
+      "Si votre enfant le souhaite, il joue contre vous – vous vous déplacez bien sûr aussi en crabe."
+    ],
+    "variations": [
+      "Plus facile : utiliser un ballon de baudruche et pouvoir reposer les fesses de temps en temps.",
+      "Plus difficile : transporter le ballon sur le ventre sans le faire tomber.",
+      "À deux : course de relais des crabes avec les frères et sœurs."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "loeffel-lauf-kartoffel",
+    "title": "La course à la cuillère avec une pomme de terre",
+    "summary": "On transporte une pomme de terre sur une cuillère à travers la maison sans la faire tomber. Marcher lentement, rester calme, bien regarder : le jeu entraîne l’équilibre et la concentration.",
+    "category": "grobmotorik",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["balance", "aufmerksamkeit"],
+    "material": [
+      "Une cuillère à soupe ou une cuillère en bois",
+      "Une petite pomme de terre, une balle de ping-pong ou un œuf dur",
+      "En option : des coussins comme obstacles"
+    ],
+    "steps": [
+      "Définissez le départ et l’arrivée, par exemple du couloir jusqu’au canapé.",
+      "Votre enfant pose la pomme de terre sur la cuillère et tient la cuillère par le bout du manche.",
+      "Il avance lentement du départ à l’arrivée, sans retenir la pomme de terre avec l’autre main.",
+      "Si elle tombe, on la ramasse et on repart du même endroit.",
+      "Lors des manches suivantes, placez des coussins comme obstacles sur le chemin.",
+      "Changez de main et découvrez ensemble avec quelle main c’est plus facile."
+    ],
+    "variations": [
+      "Plus facile : prendre une grande cuillère en bois et une pomme de terre plate.",
+      "Plus difficile : utiliser une balle de ping-pong ou une cuillère à café et passer par le parcours de coussins.",
+      "À deux : relais – la pomme de terre passe d’une cuillère à l’autre."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "kim-spiel-was-fehlt",
+    "title": "Jeu de Kim : qu’est-ce qui manque ?",
+    "summary": "Plusieurs objets sont posés sur un plateau et votre enfant les mémorise. Puis l’un d’eux disparaît en secret : qu’est-ce qui manque ? Le jeu entraîne l’attention et la mémoire.",
+    "category": "konzentration",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "Un plateau",
+      "5 à 10 petits objets du quotidien (cuillère, clé, gomme, chaussette, cube…)",
+      "Un torchon pour couvrir"
+    ],
+    "steps": [
+      "Commencez par poser quatre ou cinq objets sur le plateau et nommez-les ensemble.",
+      "Votre enfant les observe attentivement pendant environ 30 secondes.",
+      "Couvrez le plateau avec le torchon ; votre enfant se retourne ou ferme les yeux.",
+      "Retirez un objet, puis découvrez à nouveau le plateau.",
+      "Votre enfant réfléchit à ce qui manque. Donnez-lui de petits indices si nécessaire.",
+      "Échangez les rôles : c’est maintenant votre enfant qui cache un objet."
+    ],
+    "variations": [
+      "Plus facile : moins d’objets et plus de temps pour observer.",
+      "Plus difficile : plus d’objets, retirer deux objets à la fois ou seulement changer leur ordre.",
+      "Kim du toucher : reconnaître et nommer des objets au toucher dans un sac en tissu."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "geraeusche-detektiv",
+    "title": "Le détective des bruits",
+    "summary": "Les yeux fermés, votre enfant écoute des bruits du quotidien : qu’est-ce qui cliquette, froisse ou résonne ? Le jeu affine l’écoute et aide à retrouver le calme.",
+    "category": "konzentration",
+    "age_groups": ["3-4"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "Des objets du quotidien qui font du bruit : trousseau de clés, papier, cuillère et tasse, fermeture éclair",
+      "En option : une écharpe comme bandeau"
+    ],
+    "steps": [
+      "Votre enfant s’installe confortablement et ferme les yeux, ou porte un bandeau s’il le souhaite.",
+      "Faites un bruit, par exemple en froissant du papier.",
+      "Votre enfant devine ce qu’il a entendu, puis peut regarder.",
+      "Faites d’abord des bruits bien nets, puis de plus en plus discrets.",
+      "Demandez aussi de quelle direction venait le bruit et laissez votre enfant la montrer du doigt.",
+      "Pour finir, écoutez ensemble une minute en silence : quels bruits entend-on dans la maison ou dehors ?"
+    ],
+    "variations": [
+      "Plus facile : regarder et essayer les objets ensemble avant de commencer.",
+      "Plus difficile : faire deux bruits l’un après l’autre et demander l’ordre.",
+      "Échange des rôles : votre enfant fait les bruits, vous devinez."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "murmeln-sortieren-fingerspitzen",
+    "title": "Trier des billes du bout des doigts",
+    "summary": "Des billes ou de gros boutons de couleur sont triés par couleur dans les alvéoles d’une boîte à œufs – uniquement avec le pouce et l’index. Le jeu favorise l’attention visuelle et une pince fine.",
+    "category": "konzentration",
+    "age_groups": ["5-6", "7-8"],
+    "focus_areas": ["stifthaltung", "aufmerksamkeit"],
+    "material": [
+      "Des billes ou de gros boutons de différentes couleurs",
+      "Une boîte à œufs ou un moule à muffins",
+      "Un récipient plat"
+    ],
+    "steps": [
+      "Au préalable : ne proposer billes et boutons qu’aux enfants qui ne portent plus de petits objets à la bouche.",
+      "Versez les billes dans le récipient plat.",
+      "Décidez ensemble quelle couleur va dans quelle alvéole de la boîte à œufs.",
+      "Votre enfant saisit chaque bille entre le pouce et l’index et la dépose dans la bonne alvéole.",
+      "Proposez de temps en temps de garder deux billes dans la main avant de les déposer.",
+      "Pour finir, comptez ensemble : de quelle couleur y en a-t-il le plus ?"
+    ],
+    "variations": [
+      "Plus facile : trier seulement deux couleurs et utiliser de plus gros boutons.",
+      "Plus difficile : travailler avec une cuillère ou une pince à épiler à bouts ronds, ou trier à la fois par taille et par couleur.",
+      "Avec un sablier : combien de billes sont triées avant que le sable ne soit écoulé ?"
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "watteball-rennen-strohhalm",
+    "title": "Course de boules de coton à la paille",
+    "summary": "Avec une paille, votre enfant souffle des boules de coton à travers la table jusqu’à l’arrivée. Le jeu entraîne le contrôle du souffle, la persévérance et la concentration.",
+    "category": "konzentration",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "Une paille par personne",
+      "Des boules de coton, des pompons ou des boulettes de papier",
+      "Du ruban adhésif pour le départ et l’arrivée"
+    ],
+    "steps": [
+      "Marquez sur la table une ligne de départ et une ligne d’arrivée avec du ruban adhésif.",
+      "Votre enfant pose une boule de coton au départ.",
+      "Avec la paille, il souffle la boule jusqu’à l’arrivée sans la toucher avec les mains.",
+      "Collez ensuite un parcours avec des virages dont la boule ne doit pas sortir.",
+      "Prévoyez des pauses pour que personne n’ait la tête qui tourne.",
+      "Pour finir : souffler très doucement sur une boule pour qu’elle n’avance que de quelques centimètres."
+    ],
+    "variations": [
+      "Plus facile : souffler directement sans paille ou utiliser une paille épaisse.",
+      "Plus difficile : construire un parcours avec des portes en cubes, ou aspirer des confettis de papier avec la paille et les déposer dans un bol.",
+      "À deux : course sur deux pistes."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "spiegel-spiel",
+    "title": "Le jeu du miroir",
+    "summary": "Vous et votre enfant êtes face à face : l’un bouge lentement, l’autre est le miroir et reproduit tout exactement. Le jeu exerce l’observation, la perception du corps et l’équilibre.",
+    "category": "konzentration",
+    "age_groups": ["5-6", "7-8"],
+    "focus_areas": ["aufmerksamkeit", "balance"],
+    "material": [],
+    "steps": [
+      "Placez-vous face à face, à environ un mètre de distance.",
+      "Vous commencez et faites des mouvements lents : lever les bras, pencher la tête, tenir sur un pied.",
+      "Votre enfant est votre reflet et bouge en même temps que vous.",
+      "Bougez assez lentement pour que votre enfant puisse bien suivre – comme au ralenti.",
+      "Après environ une minute, échangez les rôles.",
+      "Terminez le jeu par un grand étirement commun et une profonde respiration."
+    ],
+    "variations": [
+      "Plus facile : ne reproduire que les mouvements des bras et jouer assis.",
+      "Plus difficile : intégrer des mouvements qui croisent l’axe du corps (main droite sur le genou gauche) et tenir des positions sur un pied.",
+      "Miroir des visages : imiter des expressions – joyeux, étonné, fatigué."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "pizzamassage",
+    "title": "Massage pizza",
+    "summary": "Le dos de votre enfant devient une pâte à pizza que l’on pétrit, étale et garnit. Le massage apporte du calme et favorise une bonne perception du corps.",
+    "category": "entspannung",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "Une couverture ou un tapis",
+      "En option : une balle de tennis ou une balle à picots"
+    ],
+    "steps": [
+      "Votre enfant s’allonge confortablement sur le ventre, les bras à côté de la tête.",
+      "Demandez-lui au préalable si le toucher lui convient et convenez d’un signal « stop ».",
+      "Racontez en même temps : « D’abord, on pétrit la pâte » – pétrir doucement le dos.",
+      "« Maintenant, on l’étale » – glisser sur le dos avec les mains à plat ou les avant-bras.",
+      "« Voici la sauce tomate » – étaler en faisant des cercles ; « le fromage et les légumes » – tapoter du bout des doigts.",
+      "« Au four ! » – poser calmement les deux mains sur le dos et laisser sentir la chaleur.",
+      "Ensuite, votre enfant peut à son tour vous préparer une pizza."
+    ],
+    "variations": [
+      "Plus facile : seulement quelques étapes et des gestes très doux.",
+      "Plus difficile : votre enfant choisit la garniture et devine, les yeux fermés, ce que vous êtes en train d’ajouter.",
+      "Avec une balle de tennis : faire rouler lentement la balle sur le dos comme un rouleau à pâtisserie."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "luftballon-atmung",
+    "title": "La respiration du ballon",
+    "summary": "Votre enfant imagine qu’il a un ballon dans le ventre, qui se gonfle à l’inspiration et se vide à l’expiration. Cette respiration abdominale calme aide à se poser après s’être dépensé ou avant de dormir.",
+    "category": "entspannung",
+    "age_groups": ["3-4", "5-6", "7-8"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "En option : une peluche",
+      "En option : un vrai ballon de baudruche pour montrer"
+    ],
+    "steps": [
+      "Votre enfant s’allonge sur le dos ou s’assoit confortablement.",
+      "Posez une peluche sur son ventre, ou il pose ses mains dessus.",
+      "Inspirer lentement par le nez : le ballon dans le ventre grossit, la peluche se soulève.",
+      "Expirer lentement par la bouche, comme si l’air s’échappait du ballon : la peluche redescend.",
+      "Répétez cinq à huit respirations à un rythme calme, sans forcer.",
+      "Pour finir, demandez comment le corps se sent maintenant."
+    ],
+    "variations": [
+      "Plus facile : gonfler lentement un vrai ballon puis laisser l’air s’échapper pour illustrer l’image.",
+      "Plus difficile : compter jusqu’à trois à l’inspiration et jusqu’à quatre à l’expiration.",
+      "Ballon de couleur : à l’inspiration, imaginer sa couleur préférée qui remplit le ballon."
+    ],
+    "duration_min": 5,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "schildkroete-anspannen-loslassen",
+    "title": "La tortue : contracter et relâcher",
+    "summary": "Une petite histoire guide la contraction et la détente : la tortue rentre dans sa carapace puis s’étire à nouveau. Les enfants ressentent ainsi la différence entre tendu et relâché.",
+    "category": "entspannung",
+    "age_groups": ["5-6", "7-8"],
+    "focus_areas": ["kraft", "aufmerksamkeit"],
+    "material": [
+      "Une couverture ou un tapis"
+    ],
+    "steps": [
+      "Votre enfant s’allonge sur le dos ou se met à genoux, roulé en boule comme une tortue.",
+      "Racontez : « La tortue se repose au soleil. Soudain, elle entend un bruit – vite, dans la carapace ! »",
+      "Votre enfant ramène la tête, les bras et les jambes contre son corps et contracte tous ses muscles pendant environ cinq secondes.",
+      "« Le danger est passé » : allonger lentement la tête, les bras et les jambes et se relâcher complètement.",
+      "Répétez trois ou quatre fois, avec de longues pauses en position détendue.",
+      "Pour finir, la tortue reste un moment allongée tranquillement et sent le soleil sur sa carapace."
+    ],
+    "variations": [
+      "Plus facile : seulement serrer et relâcher les poings (« la tortue tient une feuille »).",
+      "Plus difficile : contracter les parties du corps l’une après l’autre – d’abord les pieds, puis les jambes, puis les bras et les épaules.",
+      "Avec une peluche : votre enfant montre l’exercice à une tortue en peluche."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  },
+  {
+    "slug": "wolkenreise",
+    "title": "Voyage sur un nuage",
+    "summary": "Un court voyage imaginaire emmène votre enfant sur un nuage tout doux. Des mots calmes et une respiration profonde aident à terminer la journée en douceur.",
+    "category": "entspannung",
+    "age_groups": ["5-6", "7-8"],
+    "focus_areas": ["aufmerksamkeit"],
+    "material": [
+      "Une couverture ou un coussin",
+      "En option : une musique douce et calme"
+    ],
+    "steps": [
+      "Tamisez un peu la lumière et laissez votre enfant s’allonger confortablement.",
+      "Parlez lentement et doucement : « Imagine que tu es allongé sur un nuage tout doux et tout chaud… »",
+      "Faites flotter le nuage au-dessus d’un pré, d’un lac et d’une forêt – avec de petites pauses entre les phrases.",
+      "Intégrez la perception du corps : « Tes bras deviennent lourds et chauds, tes jambes s’enfoncent dans le nuage. »",
+      "Après trois à cinq minutes, le nuage ramène doucement votre enfant dans la pièce.",
+      "Pour finir : s’étirer, bâiller – et raconter ensemble ce qu’il y avait à voir pendant le voyage."
+    ],
+    "variations": [
+      "Plus facile : voyager une seule minute en tenant la main de votre enfant.",
+      "Plus difficile : votre enfant raconte lui-même la suite du voyage du nuage.",
+      "Dessin : après le voyage, dessiner le voyage sur le nuage."
+    ],
+    "duration_min": 10,
+    "lang": "fr",
+    "published": true
+  }
+]

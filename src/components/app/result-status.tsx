@@ -1,5 +1,6 @@
 import { CircleCheck, Info, LoaderCircle } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useT } from "@/lib/i18n/client";
 import { Alert } from "@/components/ui/alert";
 
 /** Lade-, Fehler-, PII- und Speicher-Hinweise unter einem Formular. */
@@ -14,6 +15,7 @@ export function ResultStatus({
   warning: string | null;
   saved?: boolean;
 }) {
+  const t = useT();
   return (
     <div className="space-y-3 no-print" aria-live="polite">
       {status === "loading" ? (
@@ -39,6 +41,7 @@ export function ResultStatus({
 }
 
 export function AIDisclaimer() {
+  const t = useT();
   return (
     <p className="flex items-start gap-2 text-xs text-muted">
       <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />

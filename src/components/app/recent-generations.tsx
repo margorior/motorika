@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { listGenerations, type GenerationListItem } from "@/lib/data/account";
-import { formatDate, t } from "@/lib/i18n";
+import { formatDate, lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import { useSession } from "./session-provider";
-
-const D = t.app.dashboard;
 
 /** Begrüßung mit Anzeigename (aus dem eigenen Profil). */
 export function DashboardGreeting() {
+  const t = useT();
+  const D = t.app.dashboard;
   const { state } = useSession();
   const name = state.mode === "user" ? (state.profile?.display_name ?? "") : "";
   return <p className="text-sm font-semibold text-primary">{D.greeting(name)}</p>;
@@ -18,6 +19,9 @@ export function DashboardGreeting() {
 
 /** Die letzten Einträge im Verlauf (nur angemeldet). */
 export function RecentGenerations() {
+  const t = useT();
+  const lang = useLang();
+  const D = t.app.dashboard;
   const { state } = useSession();
   const userId = state.mode === "user" ? state.userId : null;
   const [items, setItems] = useState<{ userId: string; list: GenerationListItem[] } | null>(null);
@@ -25,13 +29,13 @@ export function RecentGenerations() {
   useEffect(() => {
     if (!userId) return;
     let active = true;
-    listGenerations({ limit: 5 }).then((res) => {
+    listGenerations({ limit: 5 }, t).then((res) => {
       if (active) setItems({ userId, list: res.ok ? res.data : [] });
     });
     return () => {
       active = false;
     };
-  }, [userId]);
+  }, [userId, t]);
 
   if (!userId) return null;
   const list = items?.userId === userId ? items.list : null;
@@ -42,7 +46,7 @@ export function RecentGenerations() {
         <h2 id="recent-title" className="text-xl font-bold">
           {D.recentTitle}
         </h2>
-        <Link href="/app/verlauf/" className="text-sm font-semibold text-primary">
+        <Link href={lp(lang, "/app/verlauf/")} className="text-sm font-semibold text-primary">
           {t.app.nav.verlauf}
         </Link>
       </div>
@@ -53,13 +57,13 @@ export function RecentGenerations() {
           {list.map((g) => (
             <li key={g.id}>
               <Link
-                href={`/app/verlauf/eintrag/?id=${g.id}`}
+                href={lp(lang, `/app/verlauf/eintrag/?id=${g.id}`)}
                 className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 hover:bg-bg"
               >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{g.title || t.app.tools[g.kind]}</span>
                   <span className="text-xs text-muted">
-                    {t.app.tools[g.kind]} · {formatDate(g.created_at)}
+                    {t.app.tools[g.kind]} · {formatDate(g.created_at, lang)}
                   </span>
                 </span>
                 <ArrowRight aria-hidden className="size-4 shrink-0 text-muted" />

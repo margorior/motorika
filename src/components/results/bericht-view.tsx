@@ -1,8 +1,9 @@
-import { t } from "@/lib/i18n";
+import { useT } from "@/lib/i18n/client";
+import type { Dictionary } from "@/lib/i18n";
 import type { BerichtOutput } from "@/lib/ai/schemas";
 import { BulletList, ResultDocument, ResultSection } from "./section";
 
-export function berichtToText(data: BerichtOutput): string {
+export function berichtToText(data: BerichtOutput, t: Dictionary): string {
   const parts = [data.titel, ""];
   for (const a of data.abschnitte) parts.push(a.ueberschrift, a.text, "");
   if (data.empfehlungen.length) {
@@ -13,6 +14,7 @@ export function berichtToText(data: BerichtOutput): string {
 }
 
 export function BerichtView({ data, meta }: { data: BerichtOutput; meta?: string }) {
+  const t = useT();
   return (
     <ResultDocument title={data.titel} subtitle={meta}>
       {data.abschnitte.map((a, i) => (

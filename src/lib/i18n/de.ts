@@ -676,7 +676,7 @@ export const de = {
         "Webseite: statisch über GitHub Pages ausgeliefert (GitHub Inc., USA). Dabei verarbeitet GitHub technisch Ihre IP-Adresse; die Webseite selbst speichert nichts.",
         "Konto und gespeicherte Ergebnisse: Supabase, Rechenzentrum Frankfurt (EU), geschützt durch Row Level Security.",
         "KI-Anfragen: laufen über eine Supabase Edge Function in Frankfurt. Vorher werden Kontaktdaten und Daten automatisch entfernt; das Modell erhält keinen Namen – je nach Einrichtung Claude über AWS Bedrock (Frankfurt) oder über die Anthropic API. Keine Nutzung zum Training, keine Protokollierung der Inhalte.",
-        "Keine Cookies: Die Anmeldung wird im lokalen Speicher Ihres Browsers gehalten (technisch notwendig). Keine Analyse, keine Werbung.",
+        "Keine Cookies: Die Anmeldung und Ihre Sprachwahl werden im lokalen Speicher Ihres Browsers gehalten (technisch notwendig bzw. von Ihnen gewünscht). Keine Analyse, keine Werbung.",
         "Als Fachkraft sind Sie Verantwortliche:r für die Daten Ihrer Klient:innen; Motorika verarbeitet sie in Ihrem Auftrag.",
       ],
       providerLabel: "KI-Verarbeitung",
@@ -719,6 +719,34 @@ export const de = {
   print: {
     footer: "Erstellt mit Motorika",
   },
+
+  legal: {
+    asOf: "Stand:",
+    datePlaceholder: "[DATUM]",
+  },
+
+  language: {
+    label: "Sprache",
+    switchTo: "Sprache wechseln",
+    names: { de: "Deutsch", fr: "Français" },
+    short: { de: "DE", fr: "FR" },
+  },
 } as const;
 
-export type Dictionary = typeof de;
+// Wörterbuch-Typ ohne Literal-Typen: Jede weitere Sprache (fr.ts, …) muss
+// exakt dieselben Schlüssel haben, darf aber andere Texte enthalten.
+type Widen<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends (...args: infer A) => infer R
+        ? (...args: A) => Widen<R>
+        : T extends ReadonlyArray<infer U>
+          ? ReadonlyArray<Widen<U>>
+          : T extends object
+            ? { readonly [K in keyof T]: Widen<T[K]> }
+            : T;
+
+export type Dictionary = Widen<typeof de>;

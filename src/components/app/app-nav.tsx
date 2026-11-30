@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { t } from "@/lib/i18n";
+import { lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/cn";
 import { ACCOUNT_ITEMS, TOOL_ITEMS, type NavItem } from "./nav-items";
-
-const N = t.app.nav;
 
 function NavList({
   items,
@@ -17,17 +16,19 @@ function NavList({
   pathname: string;
   onNavigate?: () => void;
 }) {
+  const t = useT();
+  const lang = useLang();
+  // Pfad ohne Sprachpräfix und ohne abschließenden Slash (trailingSlash: true)
+  const path = pathname.replace(/^\/(de|fr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   return (
     <ul className="space-y-0.5">
       {items.map((item) => {
-        // trailingSlash: true → Pfade enden auf „/“
-        const path = pathname.replace(/\/+$/, "") || "/";
-        const active = item.exact ? path === item.href : path === item.href || path.startsWith(`${item.href}/`);
+        const active = item.exact ? path === item.path : path === item.path || path.startsWith(`${item.path}/`);
         const Icon = item.icon;
         return (
-          <li key={item.href}>
+          <li key={item.path}>
             <Link
-              href={item.href}
+              href={lp(lang, `${item.path}/`)}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -36,7 +37,7 @@ function NavList({
               )}
             >
               <Icon aria-hidden className={cn("size-5", active ? "text-primary" : "text-muted")} />
-              {item.label}
+              {t.app.nav[item.key]}
             </Link>
           </li>
         );
@@ -46,18 +47,19 @@ function NavList({
 }
 
 export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useT();
   const pathname = usePathname();
   return (
     <nav aria-label={t.nav.mainNav} className="space-y-6">
       <div>
         <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
-          {N.groupTools}
+          {t.app.nav.groupTools}
         </p>
         <NavList items={TOOL_ITEMS} pathname={pathname} onNavigate={onNavigate} />
       </div>
       <div>
         <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
-          {N.groupAccount}
+          {t.app.nav.groupAccount}
         </p>
         <NavList items={ACCOUNT_ITEMS} pathname={pathname} onNavigate={onNavigate} />
       </div>

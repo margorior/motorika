@@ -4,12 +4,16 @@ import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { FlaskConical, LogOut } from "lucide-react";
 import { getSupabase } from "@/lib/supabase/client";
-import { t } from "@/lib/i18n";
+import { lp } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n/client";
+import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
 import { AppNav } from "./app-nav";
 import { MobileNav } from "./mobile-nav";
 
 function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
+  const t = useT();
+  const lang = useLang();
   const router = useRouter();
   if (demo) {
     return (
@@ -30,7 +34,7 @@ function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
         type="button"
         onClick={async () => {
           await getSupabase()?.auth.signOut();
-          router.replace("/");
+          router.replace(lp(lang, "/"));
         }}
         className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-[0.95rem] font-medium text-ink hover:bg-bg"
       >
@@ -50,18 +54,31 @@ export function AppShell({
   email?: string;
   demo: boolean;
 }) {
-  const account = <AccountBox email={email} demo={demo} />;
+  const t = useT();
+  const lang = useLang();
+  const account = (
+    <div className="space-y-3">
+      <div className="flex items-center gap-2 px-3 text-sm text-muted">
+        <span>{t.language.label}</span>
+        <LanguageSwitcher />
+      </div>
+      <AccountBox email={email} demo={demo} />
+    </div>
+  );
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur no-print">
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <Logo href="/app/" />
+            <Logo lang={lang} href={lp(lang, "/app/")} />
             <span className="hidden rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary-hover sm:inline">
               {t.app.areaName}
             </span>
           </div>
-          <MobileNav footer={account} />
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher className="hidden sm:flex lg:hidden" />
+            <MobileNav footer={account} />
+          </div>
         </div>
       </header>
       {demo ? (

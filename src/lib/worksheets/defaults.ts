@@ -1,9 +1,15 @@
 import { guessMotif } from "@/lib/motifs";
 import type { WorksheetText, WorksheetType } from "./types";
 
-// Standardtexte (ohne KI). Kindgerechte Arbeitsaufträge + Hinweis für die Fachkraft.
+// Standardtexte (ohne KI) – Deutsch und Französisch. Kindgerechte Arbeitsaufträge
+// (Du-Form bzw. Tutoiement) + Hinweis für die Fachkraft (Sie-Form bzw. Vouvoiement).
+// Achtung: Diese Datei wird unverändert in die Edge Function kopiert
+// (scripts/sync-edge-shared.mjs) → keine Importe aus @/lib/i18n.
 
-const BASE: Record<WorksheetType, { title: string; instruction: string; tip: string }> = {
+type Lang = "de" | "fr";
+type BaseText = { title: string; instruction: string; tip: string };
+
+const BASE_DE: Record<WorksheetType, BaseText> = {
   schwung: {
     title: "Schwungübungen",
     instruction:
@@ -53,7 +59,57 @@ const BASE: Record<WorksheetType, { title: string; instruction: string; tip: str
   },
 };
 
-/** Typisches Förderziel je Blatt-Typ (auch als Kontext für die KI). */
+const BASE_FR: Record<WorksheetType, BaseText> = {
+  schwung: {
+    title: "Exercices graphiques",
+    instruction:
+      "Repasse les lignes en pointillés avec ton crayon. Commence toujours au gros point et continue d’un geste souple.",
+    tip: "Faites d’abord le geste en grand, dans l’air ou au tableau ; mouvement souple à partir du poignet, en veillant à une tenue du crayon détendue.",
+  },
+  nachfahren: {
+    title: "Suivre les chemins",
+    instruction: "Suis chaque chemin du point jusqu’à l’arrivée, sans lever ton crayon.",
+    tip: "D’abord avec le doigt, puis au crayon. Observez la régularité du tracé et le guidage du regard ; avec les doubles lignes, l’enfant reste entre les traits.",
+  },
+  labyrinth: {
+    title: "Labyrinthe",
+    instruction: "Trouve le chemin du départ jusqu’à l’arrivée. Trace ton chemin sans toucher les murs.",
+    tip: "Laissez d’abord l’enfant chercher le chemin avec le doigt (planification de l’action). Observez l’anticipation, la gestion des impasses et le guidage du crayon dans les passages étroits.",
+  },
+  punkte: {
+    title: "Relie les points",
+    instruction: "Relie les points dans l’ordre en commençant par 1. Que vois-tu apparaître ? Colorie ensuite le dessin.",
+    tip: "Faites compter les nombres à voix haute. Observez la recherche visuelle, la suite numérique et la précision du tracé.",
+  },
+  muster: {
+    title: "Continue la suite",
+    instruction: "Regarde bien chaque ligne. Comment continue la suite ? Dessine-la dans les cases vides.",
+    tip: "Faites d’abord nommer la suite à voix haute (p. ex. « rond, carré, rond… »). L’exercice travaille la perception sérielle et la reproduction de formes.",
+  },
+  spiegel: {
+    title: "Dessins en miroir",
+    instruction: "La ligne du milieu est un miroir. Dessine la figure de l’autre côté, exactement comme dans un miroir.",
+    tip: "Comptez les points ensemble ; proposez un miroir ou le test du pliage pour l’autocorrection.",
+  },
+  schneiden: {
+    title: "Exercices de découpage",
+    instruction: "Découpe avec tes ciseaux bien sur les lignes en pointillés, jusqu’au dessin.",
+    tip: "Pouce en haut dans l’anneau des ciseaux, la main d’appui fait tourner la feuille. Prévoyez si besoin des ciseaux pour gaucher.",
+  },
+  wahrnehmung: {
+    title: "Bien regarder",
+    instruction: "Regarde le dessin dans le cadre. Entoure tous les dessins qui sont exactement pareils.",
+    tip: "Encouragez une recherche systématique, ligne par ligne. En cas d’erreur, comparez ensemble : tourné ou en miroir ?",
+  },
+  konzentration: {
+    title: "Fiche d’attention",
+    instruction:
+      "Cherche tous les signes identiques à celui du cadre et barre-les. Avance ligne par ligne.",
+    tip: "Notez le temps nécessaire et les erreurs pour documenter l’évolution. Observez le rythme de travail et la stratégie de recherche.",
+  },
+};
+
+/** Typisches Förderziel je Blatt-Typ (Deutsch; auch Kontext für die KI-Prompts). */
 export const WORKSHEET_TYPE_GOALS: Record<WorksheetType, string> = {
   schwung: "Flüssige, rhythmische Linienführung als Vorbereitung der Schreibbewegung (Graphomotorik)",
   nachfahren: "Auge-Hand-Koordination und kontrollierte Stiftführung",
@@ -66,11 +122,27 @@ export const WORKSHEET_TYPE_GOALS: Record<WorksheetType, string> = {
   konzentration: "Selektive Aufmerksamkeit, Ausdauer und systematisches Arbeiten",
 };
 
-export function defaultWorksheetText(type: WorksheetType, topic?: string): WorksheetText {
-  const base = BASE[type] ?? BASE.schwung;
+/** Objectif thérapeutique typique par type de fiche (français). */
+export const WORKSHEET_TYPE_GOALS_FR: Record<WorksheetType, string> = {
+  schwung: "Tracé fluide et rythmé pour préparer le geste d’écriture (graphomotricité)",
+  nachfahren: "Coordination œil-main et guidage contrôlé du crayon",
+  labyrinth: "Visuo-motricité, planification de l’action et anticipation",
+  punkte: "Recherche visuelle, suite numérique et tracé précis",
+  muster: "Perception sérielle, constance de la forme et reproduction de formes",
+  spiegel: "Perception de la position dans l’espace, compréhension de la symétrie et orientation spatiale",
+  schneiden: "Motricité fine, coordination bimanuelle et maniement sûr des ciseaux",
+  wahrnehmung: "Discrimination visuelle, perception figure-fond et perception de la position dans l’espace",
+  konzentration: "Attention sélective, endurance et travail méthodique",
+};
+
+export function defaultWorksheetText(type: WorksheetType, topic?: string, lang: Lang = "de"): WorksheetText {
+  const table = lang === "fr" ? BASE_FR : BASE_DE;
+  const base = table[type] ?? table.schwung;
   const cleanTopic = (topic ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+  // Französische Typografie: geschütztes Leerzeichen vor dem Doppelpunkt
+  const sep = lang === "fr" ? " : " : ": ";
   return {
-    title: cleanTopic ? `${base.title}: ${cleanTopic}` : base.title,
+    title: cleanTopic ? `${base.title}${sep}${cleanTopic}` : base.title,
     instruction: base.instruction,
     motif: guessMotif(cleanTopic, "star"),
     tip: base.tip,

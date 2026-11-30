@@ -1,5 +1,4 @@
 import { Motif } from "@/components/motif";
-import { t } from "@/lib/i18n";
 import { charsFor, fitFontSize, fitText, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
 import { CutRect, Page, Scissors, TextLines, type Ctx } from "../shared";
@@ -20,7 +19,7 @@ function grid(count: number, top: number) {
 }
 
 export function MemoryLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
-  const { p, font } = ctx;
+  const { p, font, t } = ctx;
   const pairs = content.pairs.slice(0, 10);
   const cards = [...pairs, ...pairs];
   const rule = fitText(content.rule, charsFor(186, 4.2), 2);

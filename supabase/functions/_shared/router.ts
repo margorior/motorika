@@ -7,6 +7,8 @@ import { MATERIAL_TYPES, type MaterialType } from "./material-types.ts";
 
 // Übersetzt das Ergebnis des KI-Routers (oder der Stichwort-Heuristik) in
 // einen Link auf das passende Werkzeug mit vorausgefüllten Feldern.
+// Pfade ohne Sprachpräfix – der Browser ergänzt /de bzw. /fr.
+// Die Heuristik versteht Anfragen auf Deutsch und Französisch.
 
 export const TOOL_PATHS: Record<RouterTool, string> = {
   stunde: "/app/stunde",
@@ -30,7 +32,19 @@ const NUMBER_WORDS: Record<string, number> = {
   neun: 9,
   zehn: 10,
   zwölf: 12,
+  deux: 2,
+  trois: 3,
+  quatre: 4,
+  cinq: 5,
+  six: 6,
+  sept: 7,
+  huit: 8,
+  neuf: 9,
+  dix: 10,
+  douze: 12,
 };
+
+const NUM_WORD = "(\\d{1,2}|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|zwölf|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze)";
 
 function num(v: string | undefined): number | null {
   if (!v) return null;
@@ -39,71 +53,90 @@ function num(v: string | undefined): number | null {
   return NUMBER_WORDS[v.toLowerCase()] ?? null;
 }
 
-/** Einfache Stichwort-Heuristik, falls die KI nicht verfügbar ist. */
+/** Ganzes Wort (auch mit Akzenten) – \b funktioniert für é/ü nicht zuverlässig. */
+function word(pattern: string): RegExp {
+  return new RegExp(`(^|[^a-zà-öø-ÿß])(?:${pattern})(?=$|[^a-zà-öø-ÿß])`, "i");
+}
+
+function firstMatch(q: string, table: Array<[RegExp, string]>): string {
+  for (const [re, value] of table) if (re.test(q)) return value;
+  return "unbekannt";
+}
+
+/** Einfache Stichwort-Heuristik (DE/FR), falls die KI nicht verfügbar ist. */
 export function heuristicRoute(query: string): RouterOutput {
   const q = query.toLowerCase();
 
-  const age = num(q.match(/(\d{1,2})\s*-?\s*jährig/)?.[1] ?? q.match(/(\d{1,2})\s*jahre/)?.[1]);
+  const age = num(
+    q.match(/(\d{1,2})\s*-?\s*jährig/)?.[1] ??
+      q.match(/(\d{1,2})\s*jahre/)?.[1] ??
+      q.match(/(\d{1,2})\s*ans/)?.[1],
+  );
   const duration = num(q.match(/(\d{2,3})\s*-?\s*minüt/)?.[1] ?? q.match(/(\d{2,3})\s*min/)?.[1]);
   const group = num(
-    q.match(/gruppe\s+(?:von\s+)?(\d{1,2}|zwei|drei|vier|fünf|fuenf|sechs|sieben|acht|neun|zehn|zwölf)/)?.[1] ??
-      q.match(/(\d{1,2}|zwei|drei|vier|fünf|sechs|sieben|acht)\s+kinder/)?.[1],
+    q.match(new RegExp(`gruppe\\s+(?:von\\s+)?${NUM_WORD}`))?.[1] ??
+      q.match(new RegExp(`groupe\\s+(?:de\\s+|d['’]\\s*)?${NUM_WORD}`))?.[1] ??
+      q.match(new RegExp(`${NUM_WORD}\\s+(?:kinder|enfants)`))?.[1],
   );
-  const quoted = query.match(/[„"“]([^“"”]+)[“"”]/)?.[1] ?? "";
-  const themed = query.match(/(?:zum\s+thema|thema)\s+([^.,;]+)/i)?.[1] ?? "";
-  // Thema vor Präpositionen abschneiden („Dinosaurier für …“ → „Dinosaurier“).
-  const thema = (quoted || themed.split(/\s+(?:für|mit|ab|in|bei|von)\s+/i)[0]).trim();
 
-  const diagnoseMatch = q.match(/\b(dcd|dyspraxie|adhs|ads|autismus|asperger|graphomotorik)\b/);
+  const quoted = query.match(/[„"“«]\s*([^“"”»]+?)\s*[“"”»]/)?.[1] ?? "";
+  const themed =
+    query.match(/(?:zum\s+thema|thema)\s+([^.,;]+)/i)?.[1] ??
+    query.match(/(?:sur\s+le\s+thème\s+(?:des\s+|du\s+|de\s+la\s+|de\s+l['’]\s*|de\s+)?|thème\s*:?\s*|sur\s+les\s+|sur\s+le\s+|sur\s+la\s+|sur\s+l['’]\s*)([^.,;]+)/i)?.[1] ??
+    "";
+  // Thema vor Präpositionen abschneiden („Dinosaurier für …“, « dinosaures pour … »).
+  const thema = (
+    quoted || themed.split(/\s+(?:für|mit|ab|in|bei|von|pour|avec|chez|dans|en|de)\s+/i)[0]
+  ).trim();
+
+  const diagnoseMatch =
+    q.match(word("dcd|dyspraxie|dyspraxique|adhs|ads|tdah|tdc|autismus|asperger|autisme|autiste|tsa|graphomotorik|graphomotricité"))?.[0]?.trim() ?? "";
+
+  const manyExercises = /\d+\s+(übungen|exercices)/.test(q);
 
   let tool: RouterTool = "frei";
-  if (/bericht|dokumentation|beobachtung formulieren|verlaufsbericht/.test(q)) tool = "bericht";
-  else if (/arbeitsblatt|schwungübung|labyrinth|punkt-zu-punkt|spiegelbild|ausmalen|nachfahren|schneideübung/.test(q))
+  if (/bericht|dokumentation|beobachtung formulieren|verlaufsbericht|compte[ -]rendu|bilan|rapport/.test(q)) tool = "bericht";
+  else if (
+    /arbeitsblatt|schwungübung|labyrinth|punkt-zu-punkt|spiegelbild|ausmalen|nachfahren|schneideübung|fiche|relier les points|point à point|repasser|découpage|graphisme/.test(q)
+  )
     tool = "arbeitsblatt";
-  else if (/würfel|stationskarte|memory|domino|urkunde|belohnung|wochenplan|bildkarte/.test(q)) tool = "material";
-  else if (/stunde|einheit|sitzung|parcours|stundenbild/.test(q)) tool = "stunde";
-  else if (/förderziel|fördern von|verbessern|stärken/.test(q) && !/\d+\s+übungen/.test(q)) tool = "foerderziel";
-  else if (diagnoseMatch && !/\d+\s+übungen/.test(q)) tool = "diagnose";
+  else if (
+    /würfel|stationskarte|memory|domino|urkunde|belohnung|wochenplan|bildkarte|mémo|diplôme|récompense|planning|cartes?[ -]images?|ateliers?/.test(q) ||
+    word("dés?").test(q)
+  )
+    tool = "material";
+  else if (/stunde|einheit|sitzung|parcours|stundenbild|séance|seance/.test(q)) tool = "stunde";
+  else if (
+    /förderziel|fördern von|verbessern|stärken|objectif|améliorer|renforcer|développer|favoriser|travailler/.test(q) &&
+    !manyExercises
+  )
+    tool = "foerderziel";
+  else if (diagnoseMatch && !manyExercises) tool = "diagnose";
 
-  const arbeitsblattTyp: WorksheetType | "unbekannt" = /schwung/.test(q)
-    ? "schwung"
-    : /labyrinth/.test(q)
-      ? "labyrinth"
-      : /punkt/.test(q)
-        ? "punkte"
-        : /spiegel|symmetr/.test(q)
-          ? "spiegel"
-          : /schneid/.test(q)
-            ? "schneiden"
-            : /muster/.test(q)
-              ? "muster"
-              : /nachfahr|nachspur/.test(q)
-                ? "nachfahren"
-                : /konzentration/.test(q)
-                  ? "konzentration"
-                  : /wahrnehmung/.test(q)
-                    ? "wahrnehmung"
-                    : "unbekannt";
+  const arbeitsblattTyp = firstMatch(q, [
+    [/schwung|graphisme|tracés? graphiques?|exercices graphiques/, "schwung"],
+    [/labyrinth/, "labyrinth"],
+    [/punkt|relier les points|point à point/, "punkte"],
+    [/spiegel|symmetr|symétrie|miroir/, "spiegel"],
+    [/schneid|découp/, "schneiden"],
+    [/muster|suite logique|compléter la suite|motifs? à continuer/, "muster"],
+    [/nachfahr|nachspur|repasser/, "nachfahren"],
+    [/konzentration|concentration/, "konzentration"],
+    [/wahrnehmung|perception/, "wahrnehmung"],
+  ]) as WorksheetType | "unbekannt";
 
-  const materialTyp: MaterialType | "unbekannt" = /würfelspiel|spielplan/.test(q)
-    ? "wuerfelspiel"
-    : /würfel/.test(q)
-      ? "wuerfel"
-      : /station/.test(q)
-        ? "stationen"
-        : /memory/.test(q)
-          ? "memory"
-          : /domino/.test(q)
-            ? "domino"
-            : /urkunde/.test(q)
-              ? "urkunde"
-              : /belohnung/.test(q)
-                ? "belohnung"
-                : /wochenplan/.test(q)
-                  ? "wochenplan"
-                  : /bildkarte/.test(q)
-                    ? "bildkarten"
-                    : "unbekannt";
+  const materialTyp = firstMatch(q, [
+    [/würfelspiel|spielplan|jeu de dés?|jeu de plateau|plateau/, "wuerfelspiel"],
+    [/würfel/, "wuerfel"],
+    [word("dés?"), "wuerfel"],
+    [/station|ateliers?/, "stationen"],
+    [/memory|mémo/, "memory"],
+    [/domino/, "domino"],
+    [/urkunde|diplôme/, "urkunde"],
+    [/belohnung|récompense/, "belohnung"],
+    [/wochenplan|planning|semaine/, "wochenplan"],
+    [/bildkarte|cartes?[ -]images?/, "bildkarten"],
+  ]) as MaterialType | "unbekannt";
 
   return {
     tool,
@@ -111,10 +144,14 @@ export function heuristicRoute(query: string): RouterOutput {
     felder: {
       alter: age,
       dauer: duration,
-      setting: group ? "gruppe" : /einzel|ein kind|eines kindes|für ein/.test(q) ? "einzel" : "unbekannt",
+      setting: group
+        ? "gruppe"
+        : /einzel|ein kind|eines kindes|für ein|un enfant|individuel|pour un/.test(q)
+          ? "einzel"
+          : "unbekannt",
       gruppengroesse: group,
       thema,
-      diagnose: diagnoseMatch?.[1] ?? "",
+      diagnose: diagnoseMatch,
       foerderziel: tool === "foerderziel" ? query.trim().slice(0, 160) : "",
       arbeitsblattTyp,
       materialTyp,

@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n";
 import type { MaterialDoc, MaterialOptions } from "@/lib/material/types";
 import { normalizeMaterial } from "@/lib/material/defaults";
 import { makeCtx } from "./shared";
@@ -15,9 +16,17 @@ import { WuerfelspielLayout } from "./layouts/wuerfelspiel";
  * Druckfertige A4-Seiten für ein Material. Deterministisch (Server und
  * Client); Inhalte werden vorher normalisiert, damit kein Layout bricht.
  */
-export function MaterialSheets({ doc, options }: { doc: MaterialDoc; options: MaterialOptions }) {
-  const ctx = makeCtx(options);
-  const safe = normalizeMaterial(doc);
+export function MaterialSheets({
+  doc,
+  options,
+  lang = "de",
+}: {
+  doc: MaterialDoc;
+  options: MaterialOptions;
+  lang?: Locale;
+}) {
+  const ctx = makeCtx(options, lang);
+  const safe = normalizeMaterial(doc, lang);
   return (
     <div className="flex flex-col gap-6 print:gap-0">
       {(() => {

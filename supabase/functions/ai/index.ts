@@ -34,6 +34,7 @@ import { generateRequestSchema, routeInputSchema, type GenerateRequest } from ".
 import { materialSchemas } from "../_shared/material-types.ts";
 import { isValidKuerzel, sanitizeInput, type PiiFinding } from "../_shared/pii.ts";
 import {
+  answerLanguageInstruction,
   arbeitsblattPrompt,
   berichtPrompt,
   diagnosePrompt,
@@ -287,7 +288,9 @@ async function actionRoute(supabase: SupabaseClient, userId: string, body: Recor
     const res = await generateStructured({
       schema: routerOutputSchema,
       system: systemPrompt(locale),
-      prompt: routerPrompt(value.query),
+      prompt: `${routerPrompt(value.query)}
+
+${answerLanguageInstruction(locale)}`,
       maxTokens: 4000,
       effort: "low",
     });
@@ -303,35 +306,39 @@ type Generated = { title: string; output: Record<string, unknown>; save: boolean
 
 async function runGeneration(req: GenerateRequest, locale: AILocale): Promise<Generated> {
   const system = systemPrompt(locale);
+  // Antwortsprache ausdrücklich an jeden Prompt anhängen (DE/FR je nach Oberfläche)
+  const L = (prompt: string) => `${prompt}
+
+${answerLanguageInstruction(locale)}`;
   const fail = (e: AIError): never => {
     throw aiErrorToHttp(e);
   };
   switch (req.kind) {
     case "stunde": {
-      const r = await generateStructured({ schema: stundeOutputSchema, system, prompt: stundePrompt(req.input) });
+      const r = await generateStructured({ schema: stundeOutputSchema, system, prompt: L(stundePrompt(req.input)) });
       return r.ok ? { title: r.data.titel, output: r.data, save: true } : fail(r.error);
     }
     case "foerderziel": {
-      const r = await generateStructured({ schema: foerderzielOutputSchema, system, prompt: foerderzielPrompt(req.input) });
+      const r = await generateStructured({ schema: foerderzielOutputSchema, system, prompt: L(foerderzielPrompt(req.input)) });
       return r.ok ? { title: r.data.ziel, output: r.data, save: true } : fail(r.error);
     }
     case "diagnose": {
-      const r = await generateStructured({ schema: diagnoseOutputSchema, system, prompt: diagnosePrompt(req.input) });
+      const r = await generateStructured({ schema: diagnoseOutputSchema, system, prompt: L(diagnosePrompt(req.input)) });
       return r.ok ? { title: r.data.diagnose, output: r.data, save: true } : fail(r.error);
     }
     case "bericht": {
-      const r = await generateStructured({ schema: berichtOutputSchema, system, prompt: berichtPrompt(req.input) });
+      const r = await generateStructured({ schema: berichtOutputSchema, system, prompt: L(berichtPrompt(req.input)) });
       return r.ok ? { title: `${req.input.kuerzel} – ${r.data.titel}`, output: r.data, save: true } : fail(r.error);
     }
     case "frei": {
-      const r = await generateStructured({ schema: freiOutputSchema, system, prompt: freiPrompt(req.input) });
+      const r = await generateStructured({ schema: freiOutputSchema, system, prompt: L(freiPrompt(req.input)) });
       return r.ok ? { title: r.data.titel, output: r.data, save: true } : fail(r.error);
     }
     case "arbeitsblatt": {
       const r = await generateStructured({
         schema: worksheetTextSchema,
         system,
-        prompt: arbeitsblattPrompt(req.input, WORKSHEET_TYPE_GOALS[req.input.type]),
+        prompt: L(arbeitsblattPrompt(req.input, WORKSHEET_TYPE_GOALS[req.input.type])),
         maxTokens: 6000,
       });
       // Arbeitsblätter werden erst über „Speichern“ im Browser abgelegt.
@@ -342,7 +349,7 @@ async function runGeneration(req: GenerateRequest, locale: AILocale): Promise<Ge
       const r = await generateStructured({
         schema: materialSchemas[type],
         system,
-        prompt: materialPrompt(req.input),
+        prompt: L(materialPrompt(req.input)),
         maxTokens: 10000,
       });
       if (!r.ok) return fail(r.error);

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Shuffle, Sparkles } from "lucide-react";
-import { t } from "@/lib/i18n";
+
+import { useLang, useT } from "@/lib/i18n/client";
 import { aiUnavailableMessage } from "@/lib/ai/invoke";
 import { WorksheetSheet } from "@/components/worksheet/worksheet-sheet";
 import { defaultWorksheetText } from "@/lib/worksheets/defaults";
@@ -24,7 +25,6 @@ import { ResultStatus } from "../result-status";
 import { SaveButton } from "../save-button";
 import { useAutoStart, useGenerate } from "../use-generate";
 
-const T = t.app.arbeitsblatt;
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10];
 
 export type ArbeitsblattState = {
@@ -52,6 +52,9 @@ export function ArbeitsblattTool({
   aiEnabled: boolean;
   canSave: boolean;
 }) {
+  const t = useT();
+  const lang = useLang();
+  const T = t.app.arbeitsblatt;
   const [form, setForm] = useState<ArbeitsblattState>(initial);
   // null = Standardtext passend zu Art und Thema (abgeleitet, kein Effekt nötig)
   const [customText, setCustomText] = useState<WorksheetText | null>(initialText);
@@ -60,7 +63,7 @@ export function ArbeitsblattTool({
   const set = <K extends keyof ArbeitsblattState>(key: K, value: ArbeitsblattState[K]) =>
     setForm((s) => ({ ...s, [key]: value }));
 
-  const text = customText ?? defaultWorksheetText(form.type, form.topic);
+  const text = customText ?? defaultWorksheetText(form.type, form.topic, lang);
   const options: WorksheetOptions = {
     type: form.type,
     age: form.age,
@@ -195,7 +198,7 @@ export function ArbeitsblattTool({
         </Card>
 
         <ResultStatus status={state.status} error={state.error} warning={state.warning} />
-        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage()}</Alert> : null}
+        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage(t)}</Alert> : null}
 
         <details className="rounded-[var(--radius-card)] border border-line bg-surface p-4">
           <summary className="cursor-pointer text-sm font-semibold">{T.editTexts}</summary>
@@ -239,7 +242,7 @@ export function ArbeitsblattTool({
           </div>
         </div>
         <div className="mx-auto w-full max-w-[720px]">
-          <WorksheetSheet options={options} text={text} />
+          <WorksheetSheet options={options} text={text} lang={lang} />
         </div>
       </div>
     </div>
