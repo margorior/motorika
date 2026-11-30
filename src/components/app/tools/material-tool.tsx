@@ -70,7 +70,10 @@ export function MaterialTool({
   initialProfile,
   initialSession,
   canSave,
+  embedded = false,
 }: {
+  /** auf der Kinderseite: ohne Profil-Auswahl */
+  embedded?: boolean;
   lib: Library;
   initial: MaterialState;
   /** gespeichertes Material (aus dem Verlauf) – bis zur ersten Änderung angezeigt */
@@ -145,8 +148,8 @@ export function MaterialTool({
       <div className="space-y-4 no-print">
         <Card>
           <CardBody className="space-y-6">
-            <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />
-            {profile && profile.profile.kuerzel ? (
+            {embedded ? null : <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />}
+            {!embedded && profile && profile.profile.kuerzel ? (
               <p className="-mt-3 text-xs text-muted">{M.profileApplied(profile.profile.kuerzel)}</p>
             ) : null}
 

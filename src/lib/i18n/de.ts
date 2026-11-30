@@ -305,7 +305,9 @@ export const de = {
   app: {
     areaName: "Profi-Bereich",
     nav: {
-      dashboard: "Start",
+      dashboard: "Meine Kinder",
+      kinder: "Kinder",
+      werkzeuge: "Freie Werkzeuge",
       profil: "Kinderprofil",
       arbeitsblatt: "Arbeitsblätter",
       material: "Material",
@@ -314,11 +316,11 @@ export const de = {
       dokumentation: "Berichte",
       verlauf: "Verlauf & Vorlagen",
       datenschutz: "Datenschutz-Center",
-      groupTools: "Werkzeuge",
+      groupTools: "Arbeitsbereich",
       groupAccount: "Konto",
       more: "Mehr",
     },
-    navShort: { dashboard: "Start", profil: "Profil", arbeitsblatt: "Blätter", material: "Material" },
+    navShort: { kinder: "Kinder", bibliothek: "Bibliothek", werkzeuge: "Werkzeuge" },
     demoLabel: "Demo-Modus",
     demoBanner:
       "Demo – ohne Anmeldung. Kinderprofile werden nur in diesem Browser gespeichert, der Verlauf ist deaktiviert.",

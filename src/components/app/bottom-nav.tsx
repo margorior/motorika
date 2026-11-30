@@ -11,8 +11,8 @@ import { AppNav, isNavActive } from "./app-nav";
 import { TOOL_ITEMS } from "./nav-items";
 
 // Mobile Navigation des Profi-Bereichs (Design „Soft“): feste Leiste unten mit
-// den vier wichtigsten Zielen + „Mehr“ (Blatt mit allen Punkten, Sprache, Konto).
-const PRIMARY = TOOL_ITEMS.slice(0, 4);
+// den drei Zielen + „Mehr“ (Blatt mit allen Punkten, Sprache, Konto).
+const PRIMARY = TOOL_ITEMS;
 
 export function BottomNav({ footer }: { footer?: React.ReactNode }) {
   const t = useT();
@@ -66,7 +66,7 @@ export function BottomNav({ footer }: { footer?: React.ReactNode }) {
         aria-label={t.nav.mainNav}
         className="fixed inset-x-0 bottom-0 z-30 bg-surface/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgb(28_33_56/0.35)] backdrop-blur"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-5">
+        <ul className="mx-auto grid max-w-lg grid-cols-4">
           {PRIMARY.map((item) => {
             const active = isNavActive(pathname, item);
             const Icon = item.icon;

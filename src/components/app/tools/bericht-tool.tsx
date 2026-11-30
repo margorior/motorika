@@ -53,7 +53,10 @@ export function BerichtTool({
   initialText,
   initialProfile,
   canSave,
+  embedded = false,
 }: {
+  /** auf der Kinderseite: ohne Profil-Auswahl */
+  embedded?: boolean;
   lib: Library;
   initial: ReportState;
   /** gespeicherter (ggf. bearbeiteter) Text aus dem Verlauf */
@@ -133,7 +136,7 @@ export function BerichtTool({
       <Card className="no-print">
         <CardBody className="space-y-6">
           <div className="grid gap-5 sm:grid-cols-2">
-            <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />
+            {embedded ? null : <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />}
             <Field
               label={T.kuerzel}
               htmlFor="db-kuerzel"

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { PenLine } from "lucide-react";
 import { RequirePro, ToolLoading } from "@/components/app/pro-gate";
 import { ArbeitsblattLoader } from "@/components/app/tools/arbeitsblatt-loader";
+import { ToolTabs } from "@/components/app/tools/tool-tabs";
 import { PageHeader } from "@/components/ui/page-header";
 import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
 import { moduleFor } from "@/lib/i18n/module";
@@ -18,6 +19,7 @@ export default async function Page({ params }: LangPageProps) {
   const t = getDictionary(lang);
   return (
     <RequirePro>
+      <ToolTabs />
       <PageHeader
         backHref={lp(lang, "/app/")}
         backLabel={t.common.back}

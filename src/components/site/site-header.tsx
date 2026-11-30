@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Menu } from "lucide-react";
 import { IS_DEMO } from "@/lib/config";
 import { getDictionary, lp, type Locale } from "@/lib/i18n";
 import { ButtonLink } from "@/components/ui/button";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
+import { MobileMenu } from "./mobile-menu";
 
 export function SiteHeader({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
@@ -54,28 +54,9 @@ export function SiteHeader({ lang }: { lang: Locale }) {
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSwitcher />
           <div className="hidden items-center gap-2 lg:flex">{authButtons("ghost")}</div>
-          <details className="group relative lg:hidden">
-            <summary
-              className="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-surface shadow-soft [&::-webkit-details-marker]:hidden"
-              aria-label={t.common.menu}
-            >
-              <Menu aria-hidden className="size-5" />
-            </summary>
-            <div className="absolute right-0 top-13 w-64 rounded-2xl bg-surface p-2 shadow-raised">
-              <nav aria-label={t.nav.mainNav} className="flex flex-col">
-                {links.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className="flex min-h-11 items-center rounded-xl px-3 text-[0.95rem] font-semibold hover:bg-primary-soft hover:text-primary"
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="mt-2 grid gap-2 border-t border-line pt-3">{authButtons("secondary")}</div>
-            </div>
-          </details>
+          <MobileMenu links={links} label={t.common.menu} closeLabel={t.common.close} navLabel={t.nav.mainNav}>
+            {authButtons("secondary")}
+          </MobileMenu>
         </div>
       </div>
     </header>

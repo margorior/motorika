@@ -10,7 +10,9 @@ import { ACCOUNT_ITEMS, TOOL_ITEMS, type NavItem } from "./nav-items";
 /** Aktiver Menüpunkt? (Pfad ohne Sprachpräfix und ohne Slash am Ende, trailingSlash: true) */
 export function isNavActive(pathname: string, item: NavItem): boolean {
   const path = pathname.replace(/^\/(de|fr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
-  return item.exact ? path === item.path : path === item.path || path.startsWith(`${item.path}/`);
+  const under = (base: string) => path === base || path.startsWith(`${base}/`);
+  if (item.match?.some(under)) return true;
+  return item.exact ? path === item.path : under(item.path);
 }
 
 function NavList({

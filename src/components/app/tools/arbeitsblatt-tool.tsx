@@ -81,7 +81,10 @@ export function ArbeitsblattTool({
   initialText,
   initialProfile,
   canSave,
+  embedded = false,
 }: {
+  /** auf der Kinderseite: ohne Profil-Auswahl */
+  embedded?: boolean;
   lib: Library;
   initial: ArbeitsblattState;
   initialText: WorksheetText | null;
@@ -132,8 +135,8 @@ export function ArbeitsblattTool({
       <div className="space-y-4 no-print">
         <Card>
           <CardBody className="space-y-6">
-            <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />
-            {profile && profile.profile.kuerzel ? (
+            {embedded ? null : <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />}
+            {!embedded && profile && profile.profile.kuerzel ? (
               <p className="-mt-3 text-xs text-muted">{W.profileApplied(profile.profile.kuerzel)}</p>
             ) : null}
 

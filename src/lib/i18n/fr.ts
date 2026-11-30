@@ -306,7 +306,9 @@ export const fr: Dictionary = {
   app: {
     areaName: "Espace pro",
     nav: {
-      dashboard: "Accueil",
+      dashboard: "Mes enfants",
+      kinder: "Enfants",
+      werkzeuge: "Outils libres",
       profil: "Profil de l’enfant",
       arbeitsblatt: "Fiches d’exercices",
       material: "Matériel",
@@ -315,11 +317,11 @@ export const fr: Dictionary = {
       dokumentation: "Comptes rendus",
       verlauf: "Historique & modèles",
       datenschutz: "Centre de confidentialité",
-      groupTools: "Outils",
+      groupTools: "Espace de travail",
       groupAccount: "Compte",
       more: "Plus",
     },
-    navShort: { dashboard: "Accueil", profil: "Profil", arbeitsblatt: "Fiches", material: "Matériel" },
+    navShort: { kinder: "Enfants", bibliothek: "Bibliothèque", werkzeuge: "Outils" },
     demoLabel: "Mode démo",
     demoBanner:
       "Démo – sans connexion. Les profils d’enfants sont enregistrés uniquement dans ce navigateur, l’historique est désactivé.",

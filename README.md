@@ -5,7 +5,8 @@ Web-App für **Psychomotorik und Ergotherapie** (Arbeitstitel) – mit kostenlos
 **Live (GitHub Pages):** https://margorior.github.io/motorika/ – zweisprachig **Deutsch / Français** (`/de/…`, `/fr/…`)
 
 - **Elternbereich** (`/<lang>/eltern/`): die elterngeeigneten Übungen der Bibliothek (mit Illustration und Version für zu Hause), filterbar nach Alter, Förderbereich und Kategorie – ohne Anmeldung, ohne personenbezogene Daten, vollständig statisch.
-- **Profi-Bereich** (`/<lang>/app/`): Kinderprofil (Formular in Schritten) → Vorschlag mit empfohlenen Übungen, fertiger Förderstunde, Arbeitsblättern, Material und Hausaufgaben; Suche nach Problem, Arbeitsblatt- und Materialgenerator, Berichte, Bibliothek mit 129 illustrierten Übungen, Verlauf & Vorlagen, Datenschutz-Center.
+- **Profi-Bereich** (`/<lang>/app/`): Liste „Meine Kinder“ (Suche, Sortierung) → je Kind **eine Seite mit Reitern**: Übungen, Stunde, Arbeitsblätter, Material, Eltern (Übungen für zu Hause mit **QR-Code**), Bericht. Dazu Bibliothek mit 129 illustrierten Übungen, freie Werkzeuge ohne Profil (Arbeitsblatt, Material, Bericht, Suche nach Problem), Verlauf & Vorlagen, Datenschutz-Center.
+- **Elternplan per QR-Code** (`/<lang>/eltern/plan/#gm-001.fm-012`): Der Code enthält nur Übungsnummern im Fragment der Adresse – kein Kürzel, kein Alter, keine Diagnose, keine Profil-ID; das Fragment wird nicht an den Server gesendet. Der QR-Code entsteht im Browser (`qrcode-generator`, kein externer Dienst).
 
 Der **Motorika-Assistent** ist eine regelbasierte, deterministische Empfehlungs-Engine. Sie läuft vollständig im Browser auf einer kuratierten Übungsbibliothek – für die Vorschläge wird nichts an Dritte gesendet.
 
@@ -169,11 +170,13 @@ src/
 | `/` | Sprachweiche → `/de/` oder `/fr/` |
 | `/<lang>/` | Startseite |
 | `/<lang>/eltern/`, `/<lang>/eltern/<slug>/` | Elternübungen und Übungsseiten (statisch erzeugt) |
+| `/<lang>/eltern/plan/#<Übungsnummern>` | Übungen für zu Hause (Ziel des QR-Codes; Liste nur im Fragment, `noindex`) |
 | `/<lang>/login/`, `/<lang>/registrieren/` | Anmeldung (Passwort + Magic Link), Registrierung mit Einwilligungen |
-| `/<lang>/app/` | Dashboard: gespeicherte Kinderprofile, Einstieg ins Profil, Werkzeuge |
-| `/<lang>/app/profil/` | Kinderprofil in Schritten → Vorschlag mit Reitern (Übungen, Stunde, Arbeitsblätter, Material, Hausaufgaben) |
+| `/<lang>/app/` | „Meine Kinder“: Liste der gespeicherten Profile mit Suche (Kürzel, Alter, Problem) und Sortierung |
+| `/<lang>/app/profil/?new=1` | Neues Kinderprofil in 8 Schritten; mit Kürzel wird es am Ende automatisch gespeichert |
+| `/<lang>/app/profil/?id=<Profil>` | Kinderseite mit Reitern (`&tab=uebungen|stunde|blaetter|material|hausaufgaben|bericht`); `&edit=1` = Profil bearbeiten |
 | `/<lang>/app/suche/` | Suche nach Problem / Förderziel (Aktivitäten, Spiele, Arbeitsblätter, Material, Beschreibung) |
-| `/<lang>/app/arbeitsblatt/`, `…/material/`, `…/dokumentation/` | Arbeitsblätter, Material, Berichte (Auswahlformulare, Start auch von einem gespeicherten Profil) |
+| `/<lang>/app/arbeitsblatt/`, `…/material/`, `…/dokumentation/`, `…/suche/` | Freie Werkzeuge ohne Kinderprofil (ein Menüpunkt, gemeinsame Reiterleiste); dieselben Werkzeuge sind auf der Kinderseite eingebettet |
 | `/<lang>/app/bibliothek/`, `/<lang>/app/bibliothek/<slug>/` | Bibliothek mit Filtern und Übungsseiten |
 | `/<lang>/app/verlauf/`, `/<lang>/app/verlauf/eintrag/?id=<uuid>` | Verlauf, Vorlagen, Detailansicht |
 | `/<lang>/app/datenschutz/` | Datenschutz-Center: JSON-Export (Art. 20), Aufbewahrungsdauer, Kontolöschung (Art. 17) |

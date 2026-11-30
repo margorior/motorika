@@ -1,21 +1,8 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  ClipboardCopy,
-  Dices,
-  Minus,
-  Pencil,
-  PenLine,
-  Plus,
-  RefreshCw,
-  Save,
-  Shuffle,
-  UserRoundPlus,
-} from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, Minus, Pencil, Plus, RefreshCw, Save, Shuffle } from "lucide-react";
 import { cn } from "@/lib/cn";
 import {
   addItem,
@@ -26,6 +13,7 @@ import {
   removeItem,
   replaceItem,
   sessionExerciseIds,
+  themesForAge,
   type ChildProfile,
   type Recommendation,
   type Session,
@@ -33,12 +21,12 @@ import {
 } from "@/lib/engine";
 import { profilesAreLocal, rememberExercises, saveProfile, type SavedProfile } from "@/lib/data/profiles";
 import { lp } from "@/lib/i18n";
-import { useLang, useT } from "@/lib/i18n/client";
+import { useLang } from "@/lib/i18n/client";
 import { useModule } from "@/lib/i18n/module";
+import { childrenText } from "@/lib/i18n/modules/children";
 import { profileText } from "@/lib/i18n/modules/profile";
 import type { Library, PlaceId, SettingId } from "@/lib/library/types";
-import { isWorksheetType } from "@/lib/worksheets/types";
-import { isMaterialType } from "@/lib/material/types";
+import type { MaterialType } from "@/lib/material/types";
 import { ExerciseIllustration } from "@/components/exercise-illustration";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -47,13 +35,22 @@ import { Hint, Input } from "@/components/ui/form";
 import { AssistantThinking, useThinking } from "../assistant-thinking";
 import { PrintButton } from "../print-button";
 import { SaveButton } from "../save-button";
+import { useSession } from "../session-provider";
 import { SessionView } from "../session-view";
+import { applyProfileToWorksheet, ArbeitsblattTool, type ArbeitsblattState } from "../tools/arbeitsblatt-tool";
+import { applyProfileToReport, BerichtTool } from "../tools/bericht-tool";
+import { applyProfileToMaterial, MaterialTool, suggestedMaterialTypes, type MaterialState } from "../tools/material-tool";
+import { ParentsTab } from "./parents-tab";
 
-export const CURRENT_PROFILE_KEY = "motorika-current-profile";
-export const CURRENT_SESSION_KEY = "motorika-current-session";
+// Kinderseite: alles für die Arbeit mit einem Kind in Reitern auf EINER Seite –
+// Übungen, Stunde, Arbeitsblätter, Material, Elternplan (QR-Code), Bericht.
 
-type Tab = "uebungen" | "stunde" | "blaetter" | "material" | "hausaufgaben";
-const TABS: Tab[] = ["uebungen", "stunde", "blaetter", "material", "hausaufgaben"];
+export const CHILD_TABS = ["uebungen", "stunde", "blaetter", "material", "hausaufgaben", "bericht"] as const;
+export type ChildTab = (typeof CHILD_TABS)[number];
+
+export function isChildTab(v: unknown): v is ChildTab {
+  return (CHILD_TABS as readonly unknown[]).includes(v);
+}
 
 type Mods = {
   seed: number;
@@ -91,26 +88,32 @@ export function Proposal({
   profile,
   savedId,
   recent,
+  initialTab,
   onEdit,
-  onNew,
   onSaved,
+  onPlanChange,
 }: {
   lib: Library;
   profile: ChildProfile;
   savedId: string | null;
   recent: string[];
+  initialTab: ChildTab;
   onEdit: () => void;
-  onNew: () => void;
   onSaved: (saved: SavedProfile) => void;
+  onPlanChange: (ids: string[] | null) => Promise<boolean>;
 }) {
   const T = useModule(profileText);
-  const t = useT();
+  const C = useModule(childrenText).page;
   const lang = useLang();
   const tabsId = useId();
-  const [tab, setTab] = useState<Tab>("uebungen");
+  const { state: auth } = useSession();
+  const canSave = auth.mode === "user";
+  const [tab, setTabState] = useState<ChildTab>(initialTab);
+  const [visited, setVisited] = useState<ChildTab[]>([initialTab]);
   const [mods, setMods] = useState<Mods>(NO_MODS);
   const [edited, setEdited] = useState<{ key: string; session: Session } | null>(null);
   const [dismissed, setDismissed] = useState<string[]>([]);
+  const [materialType, setMaterialType] = useState<MaterialType | null>(null);
 
   const params = useMemo(() => buildParams(profile, mods, recent), [profile, mods, recent]);
   const key = useMemo(() => JSON.stringify(params), [params]);
@@ -122,84 +125,140 @@ export function Proposal({
     [lib, params, dismissed],
   );
   const inSession = new Set(sessionExerciseIds(session));
+  const sessionKey = sessionExerciseIds(session).join(".");
 
-  // Für Arbeitsblatt-, Material- und Berichtswerkzeug (Links mit ?profil=current&src=session)
-  useEffect(() => {
+  const setTab = (next: ChildTab) => {
+    setTabState(next);
+    setVisited((v) => (v.includes(next) ? v : [...v, next]));
+    // Reiter in der Adresse merken (Neuladen/Teilen), ohne neue Navigation
     try {
-      window.sessionStorage.setItem(CURRENT_PROFILE_KEY, JSON.stringify(profile));
-      window.sessionStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(session));
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", next);
+      window.history.replaceState(window.history.state, "", url);
     } catch {
-      /* Speicher nicht verfügbar */
+      /* Adresse nicht änderbar */
     }
-  }, [profile, session]);
+  };
 
   const edit = (next: Session) => setEdited({ key, session: next });
   const setMod = (patch: Partial<Mods>) => setMods((m) => ({ ...m, ...patch }));
-  const profileRef = savedId ?? "current";
+  const kuerzel = profile.kuerzel.trim();
   const age = T.child.years(profile.ageYears);
+  const source = { id: savedId, profile };
+
+  // Startwerte der eingebetteten Werkzeuge aus Profil und Stunde
+  const themeOk = (id: string | null, a: number) => Boolean(id && themesForAge(lib, a).some((th) => th.id === id));
+  const worksheetInitial = (): ArbeitsblattState => {
+    const s = applyProfileToWorksheet(
+      lib,
+      { type: "schwung", age: 6, themeId: null, difficulty: 1, color: true, writingLines: false, font: "andika", seed: 1 },
+      profile,
+    );
+    return { ...s, themeId: s.themeId ?? (themeOk(session.themeId, s.age) ? session.themeId : null) };
+  };
+  const materialInitial = (): MaterialState => {
+    const s = applyProfileToMaterial(
+      lib,
+      {
+        type: materialType ?? suggestedMaterialTypes(lib, profile)[0] ?? "wuerfel",
+        age: 6,
+        themeId: null,
+        domains: [],
+        color: true,
+        font: "andika",
+        seed: 1,
+      },
+      profile,
+    );
+    return { ...s, themeId: s.themeId ?? session.themeId };
+  };
+
+  const tabLabel = (id: ChildTab) => (id === "hausaufgaben" || id === "bericht" ? C.tabs[id] : T.proposal.tabs[id]);
+  // Kopf mit Kürzel nur zur Stunde/Übungsliste drucken – nie auf Blättern für Eltern oder Kinder
+  const printHeader = tab === "uebungen" || tab === "stunde";
+  const panel = (id: ChildTab, node: () => ReactNode) =>
+    visited.includes(id) ? (
+      <div
+        key={id}
+        role="tabpanel"
+        id={`${tabsId}-panel-${id}`}
+        aria-labelledby={`${tabsId}-${id}`}
+        hidden={tab !== id}
+        className="min-w-0"
+      >
+        {node()}
+      </div>
+    ) : null;
 
   return (
     <div className="space-y-5">
-      {/* Kopf mit Aktionen */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-[1.6rem] font-extrabold leading-tight sm:text-[1.9rem]">{T.proposal.title(profile.kuerzel.trim())}</h1>
-          <p className="mt-1 text-sm text-muted">
-            {T.proposal.meta(age, params.duration)}
-            {session.problems.length ? ` · ${session.problems.map((p) => p.label).join(", ")}` : ""}
-          </p>
+      {/* Kopf: Kind + Aktionen */}
+      <div className={cn("flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between", !printHeader && "no-print")}>
+        <div className="flex min-w-0 items-start gap-2">
+          <Link
+            href={lp(lang, "/app/")}
+            aria-label={C.back}
+            className="no-print -ml-2 grid size-11 shrink-0 place-items-center rounded-full text-ink hover:bg-surface hover:shadow-chip"
+          >
+            <ChevronLeft aria-hidden className="size-6" />
+          </Link>
+          <div className="min-w-0 pt-1">
+            <h1 className="text-[1.6rem] font-extrabold leading-tight sm:text-[1.9rem]">
+              {kuerzel ? `${kuerzel} · ${age}` : T.proposal.title("")}
+            </h1>
+            <p className="mt-1 text-sm text-muted">
+              {kuerzel ? `${params.duration} min` : T.proposal.meta(age, params.duration)}
+              {session.problems.length ? ` · ${session.problems.map((p) => p.label).join(", ")}` : ""}
+            </p>
+          </div>
         </div>
         <div className="no-print flex flex-wrap items-start gap-2">
-          {profile.kuerzel.trim() ? (
-            <ProfileSaver profile={profile} savedId={savedId} session={session} onSaved={onSaved} />
-          ) : null}
+          {!savedId && kuerzel ? <ProfileSaver profile={profile} savedId={savedId} session={session} onSaved={onSaved} /> : null}
           <Button variant="secondary" size="sm" onClick={onEdit}>
             <Pencil aria-hidden className="size-4" />
             {T.proposal.editProfile}
           </Button>
-          <Button variant="ghost" size="sm" onClick={onNew}>
-            <UserRoundPlus aria-hidden className="size-4" />
-            {T.proposal.newProfile}
-          </Button>
         </div>
       </div>
 
-      {profile.kuerzel.trim() ? null : (
-        <ProfileSaver profile={profile} savedId={savedId} session={session} onSaved={onSaved} />
-      )}
+      {!savedId && !kuerzel ? <ProfileSaver profile={profile} savedId={savedId} session={session} onSaved={onSaved} /> : null}
 
       {/* Reiter */}
-      <div role="tablist" aria-label={T.proposal.title(profile.kuerzel.trim())} className="no-print flex flex-wrap gap-2">
-        {TABS.map((id) => (
+      <div role="tablist" aria-label={C.tabsLabel} className="no-print -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        {CHILD_TABS.map((id) => (
           <button
             key={id}
             type="button"
             role="tab"
             id={`${tabsId}-${id}`}
             aria-selected={tab === id}
-            aria-controls={`${tabsId}-panel`}
+            aria-controls={`${tabsId}-panel-${id}`}
             onClick={() => setTab(id)}
             className={cn(
-              "inline-flex min-h-11 items-center rounded-full px-4 text-sm transition-[background-color,box-shadow,color]",
+              "inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm transition-[background-color,box-shadow,color]",
               tab === id ? "bg-ink font-bold text-white" : "bg-surface font-semibold text-subtle shadow-chip hover:text-ink",
             )}
           >
-            {T.proposal.tabs[id]}
+            {tabLabel(id)}
           </button>
         ))}
       </div>
 
-      <div role="tabpanel" id={`${tabsId}-panel`} aria-labelledby={`${tabsId}-${tab}`} className="min-w-0">
-        {!ready ? (
-          <AssistantThinking />
-        ) : tab === "uebungen" ? (
+      {panel("uebungen", () =>
+        ready ? (
           <ExercisesTab
             recs={recs}
             inSession={inSession}
             onReplace={(id) => setDismissed((d) => [...d, id])}
             onAdd={(id) => edit(addItem(lib, session, id))}
           />
-        ) : tab === "stunde" ? (
+        ) : (
+          <AssistantThinking />
+        ),
+      )}
+
+      {panel("stunde", () =>
+        ready ? (
           <div className="space-y-4">
             <VariantBar params={params} profile={profile} mods={mods} setMod={setMod} />
             <SessionView
@@ -215,7 +274,7 @@ export function Proposal({
                   if (savedId) void rememberExercises(savedId, sessionExerciseIds(session));
                   return {
                     kind: "stunde",
-                    title: [session.title, profile.kuerzel.trim()].filter(Boolean).join(" · "),
+                    title: [session.title, kuerzel].filter(Boolean).join(" · "),
                     input: { profile, params },
                     output: { session },
                   };
@@ -223,36 +282,58 @@ export function Proposal({
               />
             </div>
           </div>
-        ) : tab === "blaetter" ? (
-          <LinksTab
-            intro={T.sheets.intro}
-            icon={<PenLine aria-hidden className="size-5" />}
-            items={worksheetLinks(lib, session).map((w) => ({
-              key: w.type,
-              title: t.app.arbeitsblatt.types[w.type as keyof typeof t.app.arbeitsblatt.types] ?? w.type,
-              meta: T.sheets.forDomain(w.domainLabel),
-              href: lp(
-                lang,
-                `/app/arbeitsblatt/?type=${w.type}&theme=${session.themeId}&age=${profile.ageYears}&profil=${encodeURIComponent(profileRef)}`,
-              ),
-            }))}
-          />
-        ) : tab === "material" ? (
-          <LinksTab
-            intro={T.sheets.material}
-            icon={<Dices aria-hidden className="size-5" />}
-            items={materialLinks(lib, session).map((m) => ({
-              key: m.type,
-              title: t.app.material.types[m.type as keyof typeof t.app.material.types] ?? m.type,
-              meta: m.domainLabel ? T.sheets.forDomain(m.domainLabel) : session.themeName,
-              href: lp(lang, `/app/material/?type=${m.type}&profil=${encodeURIComponent(profileRef)}&src=session`),
-            }))}
+        ) : (
+          <AssistantThinking />
+        ),
+      )}
+
+      {panel("blaetter", () => (
+        <ArbeitsblattTool embedded lib={lib} initial={worksheetInitial()} initialText={null} initialProfile={source} canSave={canSave} />
+      ))}
+
+      {panel("material", () => (
+        <MaterialTool
+          key={`${materialType ?? ""}|${sessionKey}`}
+          embedded
+          lib={lib}
+          initial={materialInitial()}
+          initialDoc={null}
+          initialProfile={source}
+          initialSession={session}
+          canSave={canSave}
+        />
+      ))}
+
+      {panel("hausaufgaben", () =>
+        ready ? (
+          <ParentsTab
+            lib={lib}
+            session={session}
+            params={params}
+            homePlan={profile.homePlan}
+            onPlanChange={onPlanChange}
+            onOpenWeekPlan={() => {
+              setMaterialType("wochenplan");
+              setTab("material");
+            }}
           />
         ) : (
-          <HomeworkTab session={session} planHref={lp(lang, `/app/material/?type=wochenplan&profil=${encodeURIComponent(profileRef)}&src=session`)} />
-        )}
-      </div>
-      <p className="no-print text-xs text-muted">{T.proposal.recentNote}</p>
+          <AssistantThinking />
+        ),
+      )}
+
+      {panel("bericht", () => (
+        <BerichtTool
+          embedded
+          lib={lib}
+          initial={applyProfileToReport({ kuerzel: "", audience: "team", entries: [], seed: 1 }, profile)}
+          initialText={null}
+          initialProfile={source}
+          canSave={canSave}
+        />
+      ))}
+
+      {printHeader ? <p className="no-print text-xs text-muted">{T.proposal.recentNote}</p> : null}
     </div>
   );
 }
@@ -450,127 +531,6 @@ function ExercisesTab({
           );
         })}
       </ol>
-    </div>
-  );
-}
-
-// --- Arbeitsblätter und Material ---
-
-function domainLabel(lib: Library, id: string) {
-  return lib.taxonomy.domains.find((d) => d.id === id)?.label ?? id;
-}
-
-function worksheetLinks(lib: Library, session: Session) {
-  const out: { type: string; domainLabel: string }[] = [];
-  for (const d of session.focusDomains) {
-    for (const type of lib.templates.domains[d.id]?.worksheetTypes ?? []) {
-      if (isWorksheetType(type) && !out.some((o) => o.type === type)) out.push({ type, domainLabel: d.label });
-    }
-  }
-  if (!out.length) out.push({ type: "labyrinth", domainLabel: domainLabel(lib, "visuell") });
-  return out.slice(0, 6);
-}
-
-function materialLinks(lib: Library, session: Session) {
-  const out: { type: string; domainLabel: string | null }[] = [{ type: "stationen", domainLabel: null }];
-  for (const d of session.focusDomains) {
-    for (const type of lib.templates.domains[d.id]?.materialTypes ?? []) {
-      if (isMaterialType(type) && !out.some((o) => o.type === type)) out.push({ type, domainLabel: d.label });
-    }
-  }
-  for (const type of ["wuerfel", "urkunde", "wochenplan"]) {
-    if (!out.some((o) => o.type === type)) out.push({ type, domainLabel: null });
-  }
-  return out.slice(0, 8);
-}
-
-function LinksTab({
-  intro,
-  icon,
-  items,
-}: {
-  intro: string;
-  icon: React.ReactNode;
-  items: { key: string; title: string; meta: string; href: string }[];
-}) {
-  return (
-    <div className="space-y-3">
-      <p className="text-sm text-muted">{intro}</p>
-      <ul className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
-        {items.map((it) => (
-          <li key={it.key}>
-            <Link
-              href={it.href}
-              className="group flex min-h-16 items-center gap-4 rounded-[14px] bg-surface px-4 py-3 shadow-soft transition-shadow hover:shadow-raised"
-            >
-              <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-primary-soft text-primary">{icon}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-ink">{it.title}</span>
-                <span className="block text-xs text-subtle">{it.meta}</span>
-              </span>
-              <ArrowRight aria-hidden className="size-5 shrink-0 text-coral transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-// --- Hausaufgaben ---
-
-function HomeworkTab({ session, planHref }: { session: Session; planHref: string }) {
-  const T = useModule(profileText);
-  const H = T.homework;
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="space-y-4">
-      <p className="text-sm text-muted">{H.intro}</p>
-      <section className="space-y-3">
-        <h2 className="text-lg font-extrabold">{H.exercises}</h2>
-        <ul className="grid gap-3 md:grid-cols-2 [&>*]:min-w-0">
-          {session.homework.items.map((h) => (
-            <li key={h.exerciseId} className="rounded-[18px] bg-surface p-4 shadow-soft">
-              <p className="font-bold text-ink">{h.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-body">{h.text}</p>
-            </li>
-          ))}
-        </ul>
-        <Link
-          href={planHref}
-          className="no-print inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-primary hover:bg-primary-soft"
-        >
-          {H.plan}
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
-      </section>
-      <section className="space-y-2">
-        <h2 className="text-lg font-extrabold">{H.letter}</h2>
-        <div className="whitespace-pre-line rounded-[18px] bg-surface p-5 text-sm leading-relaxed text-body shadow-soft">
-          {session.homework.letter}
-        </div>
-        <div className="no-print flex flex-wrap items-center gap-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              navigator.clipboard
-                ?.writeText(session.homework.letter)
-                .then(() => setCopied(true))
-                .catch(() => setCopied(false));
-            }}
-          >
-            <ClipboardCopy aria-hidden className="size-4" />
-            {H.copy}
-          </Button>
-          <PrintButton />
-          {copied ? (
-            <span role="status" className="text-xs font-semibold text-primary">
-              {H.copied}
-            </span>
-          ) : null}
-        </div>
-      </section>
     </div>
   );
 }

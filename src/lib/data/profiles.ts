@@ -1,4 +1,5 @@
 import { EMPTY_PROFILE, TRAITS, type ChildProfile } from "@/lib/engine";
+import { cleanPlan } from "@/lib/parent-plan";
 import { isValidKuerzel, maskText } from "@/lib/privacy/pii";
 import { getSupabase } from "@/lib/supabase/client";
 
@@ -38,6 +39,7 @@ export function normalizeProfile(data: unknown): ChildProfile {
   const strArr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
   const num = (v: unknown, min: number, max: number, fb: number) =>
     typeof v === "number" && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fb;
+  const homePlan = Array.isArray(d.homePlan) ? cleanPlan(strArr(d.homePlan)) : [];
   return {
     version: 1,
     kuerzel: str(d.kuerzel).slice(0, 8),
@@ -61,6 +63,7 @@ export function normalizeProfile(data: unknown): ChildProfile {
     place: (["turnhalle", "klassenzimmer", "zuhause", "draussen"] as const).find((p) => p === d.place) ?? "turnhalle",
     materials: strArr(d.materials).slice(0, 100),
     onlyNoMaterial: d.onlyNoMaterial === true,
+    homePlan: homePlan.length ? homePlan : null,
   };
 }
 

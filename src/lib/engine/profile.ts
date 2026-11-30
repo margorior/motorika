@@ -41,6 +41,11 @@ export type ChildProfile = {
   /** verfügbares Material (IDs aus taxonomy.materials) */
   materials: string[];
   onlyNoMaterial: boolean;
+  /**
+   * Übungen für zu Hause (Elternplan/QR-Code): null = Vorschlag des Assistenten,
+   * sonst die von Hand gewählten Übungsnummern.
+   */
+  homePlan: string[] | null;
 };
 
 export const EMPTY_PROFILE: ChildProfile = {
@@ -60,6 +65,7 @@ export const EMPTY_PROFILE: ChildProfile = {
   place: "turnhalle",
   materials: [],
   onlyNoMaterial: false,
+  homePlan: null,
 };
 
 /** Materialgruppen für das Formular (deckt alle Material-IDs außer „ohne“ ab). */

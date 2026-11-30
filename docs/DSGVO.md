@@ -12,6 +12,7 @@ Zuständige Aufsichtsbehörde in Luxemburg: **CNPD – Commission nationale pour
 |---|---|---|
 | Alle Seitenaufrufe | IP-Adresse, Zeitpunkt, angefragte URL, User-Agent – technisch beim Hoster **GitHub Pages** (GitHub Inc., USA) | Art. 6 Abs. 1 lit. f (Auslieferung, Sicherheit) |
 | Elternbereich | darüber hinaus keine personenbezogenen Daten (kein Konto, keine Cookies, kein Tracking) | – |
+| Elternplan (QR-Code/Link) | nur Übungsnummern im Fragment der Adresse (`#gm-001.fm-012`): kein Kürzel, kein Alter, keine Diagnose, keine Profil- oder Konto-ID; das Fragment wird vom Browser nicht an den Server gesendet und nirgends gespeichert. Die gewählten Übungsnummern liegen zusätzlich im pseudonymisierten Kinderprofil (`child_profiles.data.homePlan`). | – |
 | Profi-Konto | E-Mail, Passwort-Hash (bei Supabase Auth), Anzeigename, Beruf, Sprache, Tarif, Aufbewahrungsdauer | „normale“ Daten, Art. 6 DSGVO |
 | Einwilligungen | Zeitstempel und Version (Datenschutzerklärung, Verzicht auf identifizierende Kinderdaten) | Nachweispflicht Art. 7 Abs. 1 |
 | **Gespeicherte Kinderprofile** (`child_profiles`) | Kürzel (z. B. „K.M.“, nie ein Name), Alter, Schulstufe (optional), Schwierigkeiten/Diagnosen, Förderziele mit Stand, Besonderheiten, Thema, Rahmen, zuletzt vorgeschlagene Übungen | **pseudonymisierte Gesundheitsdaten von Kindern, Art. 9 DSGVO** |
