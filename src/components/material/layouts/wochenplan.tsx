@@ -1,7 +1,6 @@
-import { Motif } from "@/components/motif";
 import { charsFor, fitText, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
-import { Page, TextLines, type Ctx } from "../shared";
+import { Page, Pic, TextLines, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["wochenplan"];
 
@@ -71,13 +70,16 @@ export function WochenplanLayout({ content, ctx }: { content: Content; ctx: Ctx 
               <rect x={X} y={r(y)} width={W} height={r(rowH)} fill="#FAFBF9" />
             ) : null}
             <circle cx={X + 11} cy={r(y + rowH / 2)} r={7.5} fill={ctx.color ? p.softAccent : p.softPrimary} />
-            <Motif
-              name={row.motif}
+            <Pic
+              motif={row.motif}
+              illu={row.illu}
               x={X + 11 - 5.5}
-              y={r(y + rowH / 2 - 5.5)}
+              y={y + rowH / 2 - 5.5}
               size={11}
               color={ctx.color ? p.primary : p.ink}
               strokeWidth={1.6}
+              ctx={ctx}
+              scale={1.9}
             />
             <TextLines
               lines={exercise}

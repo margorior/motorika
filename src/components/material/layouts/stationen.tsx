@@ -1,7 +1,6 @@
-import { Motif } from "@/components/motif";
 import { charsFor, fitFontSize, fitText, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
-import { CutRect, MARGIN, Page, Scissors, TextLines, chunk, gridCells, type Ctx } from "../shared";
+import { CutRect, MARGIN, Page, Pic, Scissors, TextLines, chunk, gridCells, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["stationen"];
 type Station = Content["stations"][number];
@@ -61,13 +60,16 @@ function StationCard({
         lineHeight={1.15}
       />
       <circle cx={r(x + w / 2)} cy={r(y + 46)} r={14} fill={ctx.color ? p.softAccent : p.softPrimary} />
-      <Motif
-        name={station.motif}
-        x={r(x + w / 2 - 10)}
-        y={r(y + 36)}
+      <Pic
+        motif={station.motif}
+        illu={station.illu}
+        x={x + w / 2 - 10}
+        y={y + 36}
         size={20}
         color={ctx.color ? p.primary : p.ink}
         strokeWidth={1.5}
+        ctx={ctx}
+        scale={1.9}
       />
       <TextLines
         lines={instruction.lines}

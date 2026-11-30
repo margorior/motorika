@@ -1,7 +1,7 @@
 import type { MotifKey } from "@/lib/motifs";
 
-// Vertrag zwischen Formular/KI (src/app/app/arbeitsblatt) und den
-// deterministischen SVG-Motoren (src/lib/worksheets/engines, src/components/worksheet).
+// Vertrag zwischen dem Formular (src/components/app/tools/arbeitsblatt-tool.tsx)
+// und den deterministischen SVG-Motoren (src/lib/worksheets/engines, src/components/worksheet).
 
 export const WORKSHEET_TYPES = [
   "schwung",
@@ -35,7 +35,7 @@ export type WorksheetOptions = {
   seed: number;
 };
 
-/** Textinhalt – von der KI geliefert oder Standardtext (defaults.ts). */
+/** Textinhalt eines Arbeitsblatts (aus Thema und Blatttyp, siehe defaults.ts). */
 export type WorksheetText = {
   title: string;
   instruction: string;

@@ -1,13 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Shuffle, Sparkles } from "lucide-react";
+import { Shuffle, Star } from "lucide-react";
 
 import { useLang, useT } from "@/lib/i18n/client";
-import { aiUnavailableMessage } from "@/lib/ai/invoke";
+import { useModule } from "@/lib/i18n/module";
+import { worksheetText } from "@/lib/i18n/modules/worksheet";
+import { themesForAge, type ChildProfile } from "@/lib/engine";
+import type { SavedProfile } from "@/lib/data/profiles";
+import type { Library } from "@/lib/library/types";
 import { WorksheetSheet } from "@/components/worksheet/worksheet-sheet";
-import { defaultWorksheetText } from "@/lib/worksheets/defaults";
+import { WORKSHEET_TYPE_GOALS, WORKSHEET_TYPE_GOALS_FR, worksheetTextFor } from "@/lib/worksheets/defaults";
 import {
+  isWorksheetType,
   WORKSHEET_FONTS,
   WORKSHEET_TYPES,
   type Difficulty,
@@ -16,22 +21,22 @@ import {
   type WorksheetText,
   type WorksheetType,
 } from "@/lib/worksheets/types";
-import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
-import { Field, Input, Segmented, Select } from "@/components/ui/form";
+import { ChipButton, Field, Input, Segmented } from "@/components/ui/form";
+import { AssistantThinking, useThinking } from "../assistant-thinking";
 import { PrintButton } from "../print-button";
-import { ResultStatus } from "../result-status";
+import { SavedProfilePicker } from "../saved-profile-picker";
 import { SaveButton } from "../save-button";
-import { useAutoStart, useGenerate } from "../use-generate";
+import type { ProfileSource } from "./use-tool-sources";
 
-const AGES = [3, 4, 5, 6, 7, 8, 9, 10];
+const AGES = [3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 export type ArbeitsblattState = {
   type: WorksheetType;
   age: number;
-  topic: string;
-  goal: string;
+  /** Thema aus templates.themes; null = ohne Thema */
+  themeId: string | null;
   difficulty: Difficulty;
   color: boolean;
   writingLines: boolean;
@@ -39,31 +44,65 @@ export type ArbeitsblattState = {
   seed: number;
 };
 
+/** Blattarten, die zu den Förderzielen eines Profils passen (Reihenfolge der Ziele). */
+export function suggestedWorksheetTypes(lib: Library, profile: ChildProfile | null): WorksheetType[] {
+  if (!profile) return [];
+  const out: WorksheetType[] = [];
+  for (const g of profile.goals) {
+    for (const wt of lib.templates.domains[g.domain]?.worksheetTypes ?? []) {
+      if (isWorksheetType(wt) && !out.includes(wt)) out.push(wt);
+    }
+  }
+  return out;
+}
+
+/** Formular aus einem Profil vorbelegen (Alter, passende Blattart, Thema, Schwierigkeit). */
+export function applyProfileToWorksheet(
+  lib: Library,
+  state: ArbeitsblattState,
+  profile: ChildProfile,
+): ArbeitsblattState {
+  const age = Math.min(10, Math.max(3, profile.ageYears));
+  const suggested = suggestedWorksheetTypes(lib, profile);
+  const themeFits = profile.themeId && themesForAge(lib, age).some((th) => th.id === profile.themeId);
+  const level = profile.goals[0]?.level;
+  return {
+    ...state,
+    age,
+    type: suggested[0] ?? state.type,
+    themeId: themeFits ? profile.themeId : state.themeId,
+    difficulty: level === "altersgemaess" ? 2 : 1,
+  };
+}
+
 export function ArbeitsblattTool({
+  lib,
   initial,
   initialText,
-  autoStart,
-  aiEnabled,
+  initialProfile,
   canSave,
 }: {
+  lib: Library;
   initial: ArbeitsblattState;
   initialText: WorksheetText | null;
-  autoStart: boolean;
-  aiEnabled: boolean;
+  initialProfile: ProfileSource;
   canSave: boolean;
 }) {
   const t = useT();
   const lang = useLang();
   const T = t.app.arbeitsblatt;
+  const W = useModule(worksheetText);
   const [form, setForm] = useState<ArbeitsblattState>(initial);
-  // null = Standardtext passend zu Art und Thema (abgeleitet, kein Effekt nötig)
+  const [profile, setProfile] = useState<ProfileSource>(initialProfile);
+  // null = Text aus Blattart und Thema (abgeleitet); sonst von Hand angepasst
   const [customText, setCustomText] = useState<WorksheetText | null>(initialText);
-  const { state, run } = useGenerate<{ text: WorksheetText }>("arbeitsblatt");
+  const done = useThinking(`${form.seed}|${profile?.id ?? (profile ? "current" : "")}`);
 
   const set = <K extends keyof ArbeitsblattState>(key: K, value: ArbeitsblattState[K]) =>
     setForm((s) => ({ ...s, [key]: value }));
 
-  const text = customText ?? defaultWorksheetText(form.type, form.topic, lang);
+  const theme = form.themeId ? (lib.templates.themes.find((th) => th.id === form.themeId) ?? null) : null;
+  const text = customText ?? worksheetTextFor(form.type, theme, lang);
   const options: WorksheetOptions = {
     type: form.type,
     age: form.age,
@@ -73,83 +112,103 @@ export function ArbeitsblattTool({
     font: form.font,
     seed: form.seed,
   };
+  const suggested = suggestedWorksheetTypes(lib, profile?.profile ?? null);
+  const themes = themesForAge(lib, form.age);
+  const shownThemes = theme && !themes.includes(theme) ? [...themes, theme] : themes;
+  const goals = lang === "fr" ? WORKSHEET_TYPE_GOALS_FR : WORKSHEET_TYPE_GOALS;
 
-  async function generate() {
-    const out = await run({
-      type: form.type,
-      age: form.age,
-      topic: form.topic,
-      goal: form.goal,
-      difficulty: form.difficulty,
-    });
-    if (out?.text) setCustomText(out.text);
+  function pickProfile(saved: SavedProfile | null) {
+    if (!saved) {
+      setProfile(null);
+      return;
+    }
+    setProfile({ id: saved.id, profile: saved.profile });
+    setForm((s) => applyProfileToWorksheet(lib, s, saved.profile));
+    setCustomText(null);
   }
 
-  useAutoStart(autoStart && aiEnabled && !initialText, () => void generate());
-
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
       <div className="space-y-4 no-print">
         <Card>
-          <CardBody className="space-y-5">
-            <Field label={T.type} htmlFor="ab-type">
-              <Select
-                id="ab-type"
-                value={form.type}
-                onChange={(e) => {
-                  set("type", e.target.value as WorksheetType);
-                  setCustomText(null);
-                }}
-              >
-                {WORKSHEET_TYPES.map((wt) => (
-                  <option key={wt} value={wt}>
-                    {T.types[wt]}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <div className="grid grid-cols-2 gap-4">
-              <Field label={T.age} htmlFor="ab-age">
-                <Select id="ab-age" value={form.age} onChange={(e) => set("age", Number(e.target.value))}>
-                  {AGES.map((a) => (
-                    <option key={a} value={a}>
-                      {a} {t.common.years}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-              <Field label={T.font} htmlFor="ab-font">
-                <Select
-                  id="ab-font"
-                  value={form.font}
-                  onChange={(e) => set("font", e.target.value as WorksheetFont)}
+          <CardBody className="space-y-6">
+            <SavedProfilePicker value={profile?.id ?? null} onPick={pickProfile} />
+            {profile && profile.profile.kuerzel ? (
+              <p className="-mt-3 text-xs text-muted">{W.profileApplied(profile.profile.kuerzel)}</p>
+            ) : null}
+
+            <fieldset>
+              <legend className="mb-2 block text-sm font-bold text-ink">{T.type}</legend>
+              <div className="flex flex-wrap gap-2">
+                {WORKSHEET_TYPES.map((wt) => {
+                  const isSuggested = suggested.includes(wt);
+                  return (
+                    <ChipButton
+                      key={wt}
+                      active={form.type === wt}
+                      onClick={() => {
+                        set("type", wt);
+                        setCustomText(null);
+                      }}
+                    >
+                      {T.types[wt]}
+                      {isSuggested ? (
+                        <>
+                          <Star aria-hidden className="ml-1.5 size-3.5 fill-current text-primary" />
+                          <span className="sr-only"> ({W.suggested})</span>
+                        </>
+                      ) : null}
+                    </ChipButton>
+                  );
+                })}
+              </div>
+              {suggested.length ? (
+                <p className="mt-2 flex items-center gap-1.5 text-xs text-muted">
+                  <Star aria-hidden className="size-3.5 fill-current text-primary" />
+                  {W.suggested}
+                </p>
+              ) : null}
+              <p className="mt-2 text-sm text-subtle">
+                <span className="font-semibold text-ink">{W.typeGoal}: </span>
+                {goals[form.type]}
+              </p>
+            </fieldset>
+
+            <Segmented<number>
+              name="ab-age"
+              legend={`${T.age} (${t.common.years})`}
+              value={form.age}
+              onChange={(v) => set("age", v)}
+              options={AGES.map((a) => ({ value: a, label: String(a) }))}
+            />
+
+            <fieldset>
+              <legend className="mb-2 block text-sm font-bold text-ink">{W.theme}</legend>
+              <div className="flex flex-wrap gap-2">
+                <ChipButton
+                  active={form.themeId === null}
+                  onClick={() => {
+                    set("themeId", null);
+                    setCustomText(null);
+                  }}
                 >
-                  {WORKSHEET_FONTS.map((f) => (
-                    <option key={f} value={f}>
-                      {T.fonts[f]}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            </div>
-            <Field label={T.topic} htmlFor="ab-topic" optional={t.common.optional}>
-              <Input
-                id="ab-topic"
-                value={form.topic}
-                maxLength={80}
-                placeholder={T.topicPlaceholder}
-                onChange={(e) => set("topic", e.target.value)}
-              />
-            </Field>
-            <Field label={T.goal} htmlFor="ab-goal" optional={t.common.optional}>
-              <Input
-                id="ab-goal"
-                value={form.goal}
-                maxLength={160}
-                placeholder={T.goalPlaceholder}
-                onChange={(e) => set("goal", e.target.value)}
-              />
-            </Field>
+                  {W.themeNone}
+                </ChipButton>
+                {shownThemes.map((th) => (
+                  <ChipButton
+                    key={th.id}
+                    active={form.themeId === th.id}
+                    onClick={() => {
+                      set("themeId", th.id);
+                      setCustomText(null);
+                    }}
+                  >
+                    {th.name}
+                  </ChipButton>
+                ))}
+              </div>
+            </fieldset>
+
             <Segmented<Difficulty>
               name="ab-difficulty"
               legend={T.difficulty}
@@ -157,38 +216,39 @@ export function ArbeitsblattTool({
               onChange={(v) => set("difficulty", v)}
               options={([1, 2, 3] as const).map((d) => ({ value: d, label: T.difficulties[d] }))}
             />
-            <Segmented<"bw" | "color">
-              name="ab-color"
-              legend={T.color}
-              value={form.color ? "color" : "bw"}
-              onChange={(v) => set("color", v === "color")}
-              options={[
-                { value: "bw", label: T.colorBw },
-                { value: "color", label: T.colorColor },
-              ]}
-            />
-            <Segmented<"on" | "off">
-              name="ab-lines"
-              legend={T.lines}
-              value={form.writingLines ? "on" : "off"}
-              onChange={(v) => set("writingLines", v === "on")}
-              options={[
-                { value: "on", label: T.linesOn },
-                { value: "off", label: T.linesOff },
-              ]}
-            />
-            <div className="flex flex-wrap gap-2 border-t border-line pt-5">
-              <Button
-                size="lg"
-                disabled={state.status === "loading"}
-                onClick={() => {
-                  if (aiEnabled) void generate();
-                  else setCustomText(null);
-                }}
-              >
-                <Sparkles aria-hidden className="size-4" />
-                {state.status === "loading" ? t.common.generating : aiEnabled ? T.submit : T.submitNoAI}
-              </Button>
+
+            <div className="space-y-5 border-t border-line pt-5">
+              <p className="text-sm font-extrabold text-ink">{W.options}</p>
+              <Segmented<WorksheetFont>
+                name="ab-font"
+                legend={T.font}
+                value={form.font}
+                onChange={(v) => set("font", v)}
+                options={WORKSHEET_FONTS.map((f) => ({ value: f, label: T.fonts[f] }))}
+              />
+              <Segmented<"on" | "off">
+                name="ab-lines"
+                legend={T.lines}
+                value={form.writingLines ? "on" : "off"}
+                onChange={(v) => set("writingLines", v === "on")}
+                options={[
+                  { value: "on", label: T.linesOn },
+                  { value: "off", label: T.linesOff },
+                ]}
+              />
+              <Segmented<"bw" | "color">
+                name="ab-color"
+                legend={T.color}
+                value={form.color ? "color" : "bw"}
+                onChange={(v) => set("color", v === "color")}
+                options={[
+                  { value: "bw", label: T.colorBw },
+                  { value: "color", label: T.colorColor },
+                ]}
+              />
+            </div>
+
+            <div className="border-t border-line pt-5">
               <Button variant="secondary" onClick={() => set("seed", form.seed + 1)}>
                 <Shuffle aria-hidden className="size-4" />
                 {T.newVariant}
@@ -197,11 +257,8 @@ export function ArbeitsblattTool({
           </CardBody>
         </Card>
 
-        <ResultStatus status={state.status} error={state.error} warning={state.warning} />
-        {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage(t)}</Alert> : null}
-
-        <details className="rounded-[var(--radius-card)] bg-surface shadow-soft p-4">
-          <summary className="cursor-pointer text-sm font-semibold">{T.editTexts}</summary>
+        <details className="rounded-[var(--radius-card)] bg-surface p-4 shadow-soft">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold">{T.editTexts}</summary>
           <div className="mt-4 space-y-4">
             <Field label={T.fieldTitle} htmlFor="ab-title">
               <Input
@@ -225,7 +282,7 @@ export function ArbeitsblattTool({
 
       <div className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3 no-print">
-          <h2 className="text-lg font-semibold">{T.preview}</h2>
+          <h2 className="text-lg font-extrabold">{T.preview}</h2>
           <div className="flex flex-wrap gap-2">
             {canSave ? (
               <SaveButton
@@ -241,9 +298,13 @@ export function ArbeitsblattTool({
             <PrintButton variant="primary" />
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[720px]">
-          <WorksheetSheet options={options} text={text} lang={lang} />
-        </div>
+        {done ? (
+          <div className="mx-auto w-full max-w-[720px]">
+            <WorksheetSheet options={options} text={text} lang={lang} />
+          </div>
+        ) : (
+          <AssistantThinking className="no-print" />
+        )}
       </div>
     </div>
   );

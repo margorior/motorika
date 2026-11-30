@@ -51,15 +51,16 @@ export default function ImpressumFr() {
       <h2>Avertissement concernant les contenus</h2>
       <p>
         Motorika met à disposition des idées de mouvements, de jeux et d’activités de
-        stimulation ainsi que des outils assistés par intelligence artificielle destinés aux
-        professionnel(le)s. Les contenus ont une vocation d’information générale et d’aide à la
+        stimulation ainsi que des outils destinés aux professionnel(le)s, dont l’assistant
+        Motorika, qui fonctionne à base de règles. Les contenus ont une vocation d’information générale et d’aide à la
         préparation. Ils ne constituent <strong>pas un conseil médical, thérapeutique ou
         diagnostique</strong> et ne remplacent pas un bilan ou une prise en charge par un
         médecin ou par des professionnel(le)s qualifié(e)s.
       </p>
       <p>
-        Les propositions générées par l’IA peuvent comporter des erreurs. Les
-        professionnel(le)s vérifient chaque résultat sous leur propre responsabilité et
+        Les propositions de l’assistant Motorika sont déduites automatiquement d’une
+        bibliothèque d’exercices sélectionnés par des professionnel(le)s et ne peuvent pas tenir
+        compte de toutes les situations. Les professionnel(le)s vérifient chaque résultat sous leur propre responsabilité et
         l’adaptent à chaque enfant. Lors des exercices moteurs, il convient de toujours veiller à
         un environnement sûr et à une surveillance appropriée.
       </p>

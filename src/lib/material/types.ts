@@ -2,10 +2,10 @@ import { z } from "zod";
 import { MOTIF_KEYS } from "@/lib/motifs";
 import type { WorksheetFont } from "@/lib/worksheets/types";
 
-// Vertrag zwischen KI (liefert Inhalte als JSON, validiert mit zod) und den
-// deterministischen Drucklayouts (src/components/material).
-// Hinweis: keine min/max-Constraints in den Schemas (Structured Outputs);
-// Anzahl wird im Prompt vorgegeben und im Layout robust behandelt.
+// Vertrag zwischen den Inhalten (aus der Übungsbibliothek bzw. Standardtexten,
+// gespeichert als JSON und mit zod geprüft) und den deterministischen
+// Drucklayouts (src/components/material). Die Anzahl der Elemente wird im
+// Layout bzw. in normalizeMaterial robust behandelt.
 
 export const MATERIAL_TYPES = [
   "wuerfel",
@@ -26,11 +26,21 @@ export function isMaterialType(v: unknown): v is MaterialType {
 
 const motif = z.enum(MOTIF_KEYS);
 
+/** Zeichnung einer Übung (Spezifikation für den Illustrationsgenerator). */
+export const illuSchema = z.object({
+  pose: z.string().max(40),
+  props: z.array(z.string().max(40)).max(8).optional(),
+  motion: z.string().max(20).optional(),
+  mirror: z.boolean().optional(),
+});
+export type IlluSpec = z.infer<typeof illuSchema>;
+const illu = illuSchema.optional();
+
 export const materialSchemas = {
   /** Bewegungswürfel: genau 6 Seiten */
   wuerfel: z.object({
     title: z.string(),
-    faces: z.array(z.object({ text: z.string(), motif })),
+    faces: z.array(z.object({ text: z.string(), motif, illu })),
   }),
   /** Stationskarten (4–8) */
   stationen: z.object({
@@ -41,6 +51,7 @@ export const materialSchemas = {
         instruction: z.string(),
         material: z.string(),
         motif,
+        illu,
       }),
     ),
   }),
@@ -60,29 +71,29 @@ export const materialSchemas = {
   wochenplan: z.object({
     title: z.string(),
     intro: z.string(),
-    rows: z.array(z.object({ exercise: z.string(), detail: z.string(), motif })),
+    rows: z.array(z.object({ exercise: z.string(), detail: z.string(), motif, illu })),
   }),
   /** Memory: Paare (6–8), jede Karte doppelt gedruckt */
   memory: z.object({
     title: z.string(),
     rule: z.string(),
-    pairs: z.array(z.object({ label: z.string(), motif })),
+    pairs: z.array(z.object({ label: z.string(), motif, illu })),
   }),
   /** Bildkarten (8–12): Motiv + Wort/Bewegungsauftrag */
   bildkarten: z.object({
     title: z.string(),
-    cards: z.array(z.object({ word: z.string(), motif })),
+    cards: z.array(z.object({ word: z.string(), motif, illu })),
   }),
   /** Domino: Kette aus Elementen (8–12), das Layout bildet die Steine */
   domino: z.object({
     title: z.string(),
-    items: z.array(z.object({ word: z.string(), motif })),
+    items: z.array(z.object({ word: z.string(), motif, illu })),
   }),
   /** Würfelspiel: Spielplan mit Aktionsfeldern (16–24) */
   wuerfelspiel: z.object({
     title: z.string(),
     rules: z.array(z.string()),
-    fields: z.array(z.object({ text: z.string(), motif })),
+    fields: z.array(z.object({ text: z.string(), motif, illu })),
   }),
 } as const;
 

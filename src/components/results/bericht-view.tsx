@@ -1,32 +1,30 @@
-import { useT } from "@/lib/i18n/client";
-import type { Dictionary } from "@/lib/i18n";
-import type { BerichtOutput } from "@/lib/ai/schemas";
-import { BulletList, ResultDocument, ResultSection } from "./section";
+import type { ReactNode } from "react";
+import { ResultDocument, ResultSection } from "./section";
 
-export function berichtToText(data: BerichtOutput, t: Dictionary): string {
-  const parts = [data.titel, ""];
-  for (const a of data.abschnitte) parts.push(a.ueberschrift, a.text, "");
-  if (data.empfehlungen.length) {
-    parts.push(t.app.dokumentation.empfehlungen);
-    for (const e of data.empfehlungen) parts.push(`- ${e}`);
-  }
-  return parts.join("\n").trim();
-}
-
-export function BerichtView({ data, meta }: { data: BerichtOutput; meta?: string }) {
-  const t = useT();
+/**
+ * Bericht als Dokument (Bildschirm und Druck). Der Text besteht aus Absätzen,
+ * getrennt durch Leerzeilen; die erste Zeile eines mehrzeiligen Absatzes ist
+ * dessen Überschrift (so erzeugt composeReport den Text).
+ */
+export function ReportDocument({ title, meta, text }: { title: string; meta?: ReactNode; text: string }) {
+  const blocks = text
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean);
   return (
-    <ResultDocument title={data.titel} subtitle={meta}>
-      {data.abschnitte.map((a, i) => (
-        <ResultSection key={`${i}-${a.ueberschrift}`} title={a.ueberschrift}>
-          <p className="whitespace-pre-line leading-relaxed">{a.text}</p>
-        </ResultSection>
-      ))}
-      {data.empfehlungen.length ? (
-        <ResultSection title={t.app.dokumentation.empfehlungen}>
-          <BulletList items={data.empfehlungen} />
-        </ResultSection>
-      ) : null}
+    <ResultDocument title={title} subtitle={meta}>
+      {blocks.map((block, i) => {
+        const [head, ...rest] = block.split("\n");
+        return rest.length ? (
+          <ResultSection key={`${i}-${head.slice(0, 20)}`} title={head}>
+            <p className="whitespace-pre-line leading-relaxed text-body">{rest.join("\n")}</p>
+          </ResultSection>
+        ) : (
+          <p key={`${i}-${head.slice(0, 20)}`} className="whitespace-pre-line leading-relaxed text-body">
+            {block}
+          </p>
+        );
+      })}
     </ResultDocument>
   );
 }

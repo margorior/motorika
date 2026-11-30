@@ -1,11 +1,11 @@
 import type { Locale } from "@/lib/i18n";
 import { guessMotif, isMotifKey, type MotifKey } from "@/lib/motifs";
-import type { MaterialContentMap, MaterialDoc, MaterialType } from "./types";
+import { illuSchema, type IlluSpec, type MaterialContentMap, type MaterialDoc, type MaterialType } from "./types";
 
-// Standardinhalte (ohne KI) auf Deutsch und Französisch und Normalisierung,
-// damit kein Layout bricht.
+// Standardinhalte auf Deutsch und Französisch (Ersatz, falls die Bibliothek
+// nicht genug Übungen liefert) und Normalisierung, damit kein Layout bricht.
 
-/** Empfohlene Anzahl Elemente je Materialart (für Prompt und Layout). */
+/** Empfohlene Anzahl Elemente je Materialart (Layout). */
 export const MATERIAL_COUNTS: Record<MaterialType, number> = {
   wuerfel: 6,
   stationen: 4,
@@ -226,7 +226,7 @@ function withTopicFr(base: string, topic?: string): string {
   return t ? `${base} : ${t}` : base;
 }
 
-/** Contenus par défaut en français (sans IA). */
+/** Contenus par défaut en français. */
 const BUILDERS_FR: Builders = {
   wuerfel: (topic) => ({
     title: withTopicFr("Dé moteur", topic),
@@ -429,6 +429,12 @@ function motifOr(m: unknown, fallback: MotifKey): MotifKey {
   return isMotifKey(m) ? m : fallback;
 }
 
+/** Gültige Zeichnungs-Spezifikation oder undefined. */
+function illuOr(v: unknown): IlluSpec | undefined {
+  const p = illuSchema.safeParse(v);
+  return p.success ? p.data : undefined;
+}
+
 /**
  * Kürzt bzw. füllt eine Liste auf [min, max] auf. Aufgefüllt wird mit
  * Standardelementen, deren Schlüssel noch nicht vorkommt.
@@ -460,7 +466,7 @@ function fitList<T>(
 }
 
 /**
- * Macht KI- oder Nutzerinhalte layoutsicher: leere Texte ersetzen, Motive
+ * Macht gespeicherte oder erzeugte Inhalte layoutsicher: leere Texte ersetzen, Motive
  * prüfen, Anzahl auf die erlaubte Spanne bringen (z. B. genau 6 Würfelseiten).
  */
 export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): MaterialDoc {
@@ -473,6 +479,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
         .map((f, i) => ({
           text: clean(f?.text, ""),
           motif: motifOr(f?.motif, d.faces[i % 6].motif),
+          illu: illuOr(f?.illu),
         }))
         .filter((f) => f.text);
       return {
@@ -491,6 +498,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
           instruction: clean(s?.instruction, ""),
           material: clean(s?.material, "–"),
           motif: motifOr(s?.motif, "star"),
+          illu: illuOr(s?.illu),
         }))
         .filter((s) => s.instruction);
       return {
@@ -533,6 +541,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
           exercise: clean(row?.exercise, ""),
           detail: clean(row?.detail, ""),
           motif: motifOr(row?.motif, "star"),
+          illu: illuOr(row?.illu),
         }))
         .filter((row) => row.exercise);
       return {
@@ -547,7 +556,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
     case "memory": {
       const d = builders.memory();
       const pairs = (doc.content.pairs ?? [])
-        .map((p) => ({ label: clean(p?.label, ""), motif: motifOr(p?.motif, "star") }))
+        .map((p) => ({ label: clean(p?.label, ""), motif: motifOr(p?.motif, "star"), illu: illuOr(p?.illu) }))
         .filter((p) => p.label);
       return {
         type: "memory",
@@ -561,7 +570,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
     case "bildkarten": {
       const d = builders.bildkarten();
       const cards = (doc.content.cards ?? [])
-        .map((c) => ({ word: clean(c?.word, ""), motif: motifOr(c?.motif, "star") }))
+        .map((c) => ({ word: clean(c?.word, ""), motif: motifOr(c?.motif, "star"), illu: illuOr(c?.illu) }))
         .filter((c) => c.word);
       return {
         type: "bildkarten",
@@ -574,7 +583,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
     case "domino": {
       const d = builders.domino();
       const items = (doc.content.items ?? [])
-        .map((it) => ({ word: clean(it?.word, ""), motif: motifOr(it?.motif, "star") }))
+        .map((it) => ({ word: clean(it?.word, ""), motif: motifOr(it?.motif, "star"), illu: illuOr(it?.illu) }))
         .filter((it) => it.word);
       return {
         type: "domino",
@@ -587,7 +596,7 @@ export function normalizeMaterial(doc: MaterialDoc, lang: Locale = "de"): Materi
     case "wuerfelspiel": {
       const d = builders.wuerfelspiel();
       const fields = (doc.content.fields ?? [])
-        .map((f) => ({ text: clean(f?.text, ""), motif: motifOr(f?.motif, "star") }))
+        .map((f) => ({ text: clean(f?.text, ""), motif: motifOr(f?.motif, "star"), illu: illuOr(f?.illu) }))
         .filter((f) => f.text);
       const rules = (doc.content.rules ?? [])
         .map((rule) => clean(rule, ""))

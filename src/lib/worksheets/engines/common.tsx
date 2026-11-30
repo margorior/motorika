@@ -33,7 +33,7 @@ export type EngineProps = {
   palette: Palette;
   /** CSS font-family für Zahlen/Beschriftungen */
   fontFamily: string;
-  /** Themen-Motiv (von der KI gewählt) */
+  /** Themen-Motiv (passend zum gewählten Thema) */
   motif: MotifKey;
 };
 

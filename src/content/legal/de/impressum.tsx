@@ -48,14 +48,16 @@ export default function ImpressumDe() {
 
       <h2>Hinweis zu den Inhalten</h2>
       <p>
-        Motorika stellt Bewegungs-, Spiel- und Förderideen sowie KI-gestützte Werkzeuge für
-        Fachkräfte zur Verfügung. Die Inhalte dienen der allgemeinen Information und der
+        Motorika stellt Bewegungs-, Spiel- und Förderideen sowie Werkzeuge für Fachkräfte zur
+        Verfügung, darunter den regelbasierten Motorika-Assistenten. Die Inhalte dienen der allgemeinen Information und der
         Unterstützung bei der Vorbereitung. Sie stellen <strong>keine medizinische,
         therapeutische oder diagnostische Beratung</strong> dar und ersetzen keine Abklärung oder
         Behandlung durch Ärztinnen, Ärzte oder qualifizierte Fachpersonen.
       </p>
       <p>
-        Mit KI erstellte Vorschläge können Fehler enthalten. Fachkräfte prüfen jedes Ergebnis
+        Die Vorschläge des Motorika-Assistenten werden automatisch aus einer fachlich
+        zusammengestellten Übungsbibliothek abgeleitet und können nicht jede Situation
+        berücksichtigen. Fachkräfte prüfen jedes Ergebnis
         eigenverantwortlich und passen es an das jeweilige Kind an. Bei Bewegungsübungen ist
         stets auf eine sichere Umgebung und angemessene Aufsicht zu achten.
       </p>

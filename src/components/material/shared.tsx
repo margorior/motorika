@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { Scissors as ScissorsIcon } from "lucide-react";
+import { Motif } from "@/components/motif";
 import { getDictionary, type Dictionary, type Locale } from "@/lib/i18n";
+import { illustrationDataUrl, toSpec } from "@/lib/illustration";
 import { fontFamilyFor, r } from "@/lib/material/text";
-import type { MaterialOptions } from "@/lib/material/types";
+import type { IlluSpec, MaterialOptions } from "@/lib/material/types";
+import type { MotifKey } from "@/lib/motifs";
 
 // Gemeinsame Bausteine der Material-Drucklayouts (SVG, Einheiten: mm).
 
@@ -268,4 +271,49 @@ export function gridCells(
     }
   }
   return cells;
+}
+
+/**
+ * Bild eines Elements: Zeichnung der Übung (falls vorhanden), sonst Motiv.
+ * (x, y, size) beschreiben das quadratische Feld des Motivs; die Zeichnung
+ * (4:3) wird auf dessen Mitte zentriert und um `scale` vergrößert.
+ */
+export function Pic({
+  motif,
+  illu,
+  x,
+  y,
+  size,
+  color,
+  strokeWidth = 1.5,
+  ctx,
+  scale = 1.7,
+}: {
+  motif: MotifKey;
+  illu?: IlluSpec;
+  x: number;
+  y: number;
+  size: number;
+  color: string;
+  strokeWidth?: number;
+  ctx: Ctx;
+  scale?: number;
+}) {
+  if (illu) {
+    const w = size * scale;
+    const h = w * 0.75;
+    const cx = x + size / 2;
+    const cy = y + size / 2;
+    return (
+      <image
+        href={illustrationDataUrl(toSpec(illu), { mono: !ctx.color })}
+        x={r(cx - w / 2)}
+        y={r(cy - h / 2)}
+        width={r(w)}
+        height={r(h)}
+        preserveAspectRatio="xMidYMid meet"
+      />
+    );
+  }
+  return <Motif name={motif} x={r(x)} y={r(y)} size={size} color={color} strokeWidth={strokeWidth} />;
 }

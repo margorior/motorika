@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Placeholder, Prose } from "@/components/ui/prose";
 
 // Politique de confidentialité – modèle pour le Luxembourg (RGPD, CNPD).
-// Remplacer tous les champs entre crochets avant la mise en ligne et indiquer le
-// fournisseur d’IA réellement utilisé (Anthropic ou AWS Bedrock).
+// Remplacer tous les champs entre crochets avant la mise en ligne.
 // Ce modèle ne constitue pas un avis juridique.
 
 export default function DatenschutzFr() {
@@ -50,7 +49,8 @@ export default function DatenschutzFr() {
         <li>
           <strong>Espace professionnel – contenus relatifs aux patients :</strong> lorsqu’un(e)
           professionnel(le) saisit des informations concernant un enfant (par exemple l’âge, les
-          objectifs thérapeutiques ou des observations), c’est ce(tte) professionnel(le) ou sa
+          difficultés, les objectifs thérapeutiques ou des observations) ou enregistre un profil
+          d’enfant, c’est ce(tte) professionnel(le) ou sa
           structure qui est responsable du traitement. Nous traitons ces informations
           exclusivement pour son compte, en qualité de sous-traitant au sens de l’article 28 du
           RGPD, sur la base d’un contrat de sous-traitance. Les parents sont invités à adresser
@@ -101,38 +101,49 @@ export default function DatenschutzFr() {
         pour l’envoi des liens de confirmation et de connexion.
       </p>
 
-      <h2>5. Saisies, résultats et traitement par l’IA</h2>
+      <h2>5. Profil de l’enfant, propositions et résultats enregistrés</h2>
       <p>
-        Lorsque vous utilisez un outil (par exemple le planificateur de séances, le générateur
-        de fiches d’exercices ou la rédaction de comptes rendus), vos saisies sont transmises à
-        un modèle d’IA qui élabore une proposition. Les principes suivants s’appliquent :
+        Dans l’espace professionnel, vous décrivez un enfant à l’aide d’un formulaire à choix
+        (âge, difficultés, objectifs avec niveau actuel, particularités, thème et cadre de la
+        séance). L’<strong>assistant Motorika</strong> en déduit des propositions (exercices,
+        séance, fiches, matériel, exercices à la maison, comptes rendus). Les principes suivants
+        s’appliquent :
       </p>
       <ul>
         <li>
+          <strong>Calcul dans le navigateur :</strong> l’assistant Motorika est un programme à
+          base de règles qui fonctionne entièrement dans votre navigateur, à partir de la
+          bibliothèque d’exercices fournie avec le site. Pour élaborer les propositions, vos
+          informations ne sont transmises à personne – pas même à nous.
+        </li>
+        <li>
           <strong>Initiales plutôt que noms :</strong> veuillez ne saisir ni noms, ni dates de
           naissance, ni adresses, ni noms d’école, ni aucune autre information permettant
-          d’identifier une personne. Pour les comptes rendus, seules des initiales sont
-          prévues.
+          d’identifier une personne. Pour un enfant, seules des initiales sont prévues (par
+          exemple « K.M. »).
         </li>
         <li>
-          <strong>Filtre automatique :</strong> avant chaque requête adressée à l’IA, notre
-          fonction serveur située à Francfort supprime automatiquement les adresses e-mail,
-          numéros de téléphone, dates, numéros de matricule luxembourgeois, IBAN et mentions
-          typiques de noms qu’elle détecte, et vous en informe.
+          <strong>Profils d’enfants enregistrés :</strong> uniquement si vous enregistrez
+          expressément un profil, les initiales et les informations du formulaire (données
+          pseudonymisées relatives à la santé au sens de l’article 9 du RGPD) ainsi que les
+          derniers exercices proposés sont enregistrés dans votre compte, afin que vous puissiez
+          réutiliser le profil lors de la séance suivante. Vous seul(e) y avez accès. Vous pouvez
+          modifier ou supprimer chaque profil à tout moment.
         </li>
         <li>
-          <strong>Aucun entraînement :</strong> vos saisies et résultats ne sont pas utilisés pour
-          entraîner des modèles d’IA.
+          <strong>Notes libres :</strong> avant leur enregistrement, les notes (par exemple les
+          observations d’un compte rendu) sont analysées automatiquement dans votre navigateur ;
+          les adresses e-mail, numéros de téléphone, dates, numéros de matricule luxembourgeois,
+          IBAN et mentions typiques de noms détectés sont supprimés et vous en êtes informé(e).
         </li>
         <li>
-          <strong>Aucune journalisation :</strong> nous n’enregistrons pas vos saisies dans des
-          journaux. Les résultats sont uniquement enregistrés dans votre historique, que vous
-          êtes seul(e) à pouvoir consulter.
+          <strong>Historique :</strong> les résultats ne sont enregistrés que si vous le
+          choisissez et ne sont visibles que par vous.
         </li>
         <li>
-          <strong>Compteur d’utilisation :</strong> afin de limiter les abus et les coûts, nous
-          comptabilisons le nombre de vos requêtes à l’IA par jour (uniquement la date, l’heure
-          et l’outil utilisé, sans aucun contenu).
+          <strong>Mode démo :</strong> sans compte, les profils d’enfants que vous enregistrez
+          sont conservés uniquement dans le stockage local de votre navigateur et ne sont pas
+          transmis.
         </li>
       </ul>
       <p>
@@ -142,16 +153,9 @@ export default function DatenschutzFr() {
         qualité de sous-traitant au sens de l’article 28 du RGPD ; la base juridique relève du/de
         la professionnel(le) responsable du traitement (en règle générale l’article 9,
         paragraphe 2, point h), en liaison avec le paragraphe 3 du RGPD : traitement par des
-        personnes soumises au secret professionnel).
-      </p>
-      <p>
-        Les requêtes adressées à l’IA transitent par une fonction serveur de Supabase (Edge
-        Function) située dans la région de Francfort (eu-central-1) ; c’est uniquement là que
-        sont conservées les clés d’accès au modèle d’IA. Dans la présente installation, le
-        modèle d’IA (Claude) est utilisé via :{" "}
-        <Placeholder>[AWS BEDROCK, RÉGION EU-CENTRAL-1 (FRANCFORT) – OU – API ANTHROPIC]</Placeholder>
-        . Les résultats générés par l’IA peuvent comporter des erreurs et doivent faire l’objet
-        d’une vérification professionnelle ; ils ne constituent pas un diagnostic.
+        personnes soumises au secret professionnel). Les propositions sont des pistes
+        professionnelles et non un diagnostic ; elles sont vérifiées et adaptées par le/la
+        professionnel(le).
       </p>
 
       <h2>6. Destinataires et sous-traitants</h2>
@@ -161,20 +165,9 @@ export default function DatenschutzFr() {
       </p>
       <ul>
         <li>
-          <strong>Supabase</strong> (Supabase Inc., États-Unis) – base de données, connexion et
-          fonction serveur pour les requêtes à l’IA. Lieu de stockage et de traitement : centre de
-          données situé dans l’UE (Francfort-sur-le-Main, région eu-central-1).
-        </li>
-        <li>
-          <strong>Traitement par l’IA</strong> – selon la configuration, l’une des variantes
-          suivantes :
-          <ul>
-            <li>
-              Amazon Web Services EMEA SARL, 38 Avenue John F. Kennedy, L-1855 Luxembourg –
-              Amazon Bedrock dans la région eu-central-1 (Francfort), ou
-            </li>
-            <li>Anthropic PBC, San Francisco, États-Unis – API Claude.</li>
-          </ul>
+          <strong>Supabase</strong> (Supabase Inc., États-Unis) – base de données et connexion.
+          Lieu de stockage et de traitement : centre de données situé dans l’UE
+          (Francfort-sur-le-Main, région eu-central-1).
         </li>
         <li>
           <strong>Hébergement du site statique :</strong> GitHub Inc., États-Unis (GitHub
@@ -193,14 +186,12 @@ export default function DatenschutzFr() {
       <h2>7. Transferts vers des pays tiers</h2>
       <p>
         Nous conservons vos données dans l’UE. Certains prestataires ont leur siège aux
-        États-Unis (par exemple GitHub Inc. pour la diffusion du site, Supabase Inc., Anthropic
-        PBC). Dans la mesure où un transfert ou un accès depuis un pays tiers est possible à
-        cette occasion, nous le fondons sur une décision d’adéquation de la Commission
-        européenne (EU-US Data Privacy Framework, pour autant que le prestataire soit certifié)
-        ou sur des clauses contractuelles types conformément à l’article 46, paragraphe 2,
-        point c) du RGPD. En cas d’utilisation d’Amazon Bedrock dans la région de Francfort, le
-        traitement par l’IA a lieu dans l’UE. Une copie des garanties appropriées peut vous être
-        fournie sur demande.
+        États-Unis (GitHub Inc. pour la diffusion du site, Supabase Inc.). Dans la mesure où un
+        transfert ou un accès depuis un pays tiers est possible à cette occasion, nous le fondons
+        sur une décision d’adéquation de la Commission européenne (EU-US Data Privacy Framework,
+        pour autant que le prestataire soit certifié) ou sur des clauses contractuelles types
+        conformément à l’article 46, paragraphe 2, point c) du RGPD. Une copie des garanties
+        appropriées peut vous être fournie sur demande.
       </p>
 
       <h2>8. Durée de conservation</h2>
@@ -219,7 +210,10 @@ export default function DatenschutzFr() {
           compte.
         </li>
         <li>
-          <strong>Compteur des requêtes à l’IA :</strong> 30 jours.
+          <strong>Profils d’enfants enregistrés :</strong> supprimés automatiquement lorsqu’ils
+          n’ont pas été utilisés pendant la durée de conservation choisie (30, 90 ou 365 jours),
+          à compter de la dernière utilisation ou modification. Vous pouvez supprimer chaque
+          profil vous-même à tout moment ; tous les profils sont supprimés avec votre compte.
         </li>
         <li>
           Les obligations légales de conservation (par exemple pour les factures après
@@ -238,7 +232,9 @@ export default function DatenschutzFr() {
         supprimé lors de la déconnexion. Si vous choisissez une langue, ce choix est enregistré
         dans le stockage local de votre navigateur afin d’afficher le site dans votre langue lors
         de votre prochaine visite ; aucun cookie n’est utilisé. Nous n’utilisons aucun service
-        d’analyse, de publicité ou de suivi, ni aucun service de tiers dans le navigateur. Dans
+        d’analyse, de publicité ou de suivi, ni aucun service de tiers dans le navigateur. En
+        mode démo de l’espace professionnel, les profils d’enfants que vous enregistrez
+        expressément sont conservés uniquement dans le stockage local de votre navigateur. Dans
         l’espace parents, aucune autre donnée n’est enregistrée.
       </p>
 
@@ -265,8 +261,8 @@ export default function DatenschutzFr() {
       </ul>
       <p>
         Dans le <strong>centre de protection des données</strong> de l’espace professionnel,
-        vous pouvez à tout moment exporter vous-même l’ensemble de vos données sous forme de
-        fichier (art. 20), définir la durée de conservation et supprimer définitivement votre
+        vous pouvez à tout moment exporter vous-même l’ensemble de vos données, y compris les
+        profils d’enfants enregistrés, sous forme de fichier (art. 20), définir la durée de conservation et supprimer définitivement votre
         compte avec l’ensemble de ses contenus (art. 17). Pour toute autre demande, écrivez-nous
         à <Placeholder>[E-MAIL]</Placeholder>. Nous vous répondrons dans un délai d’un mois.
       </p>
@@ -292,10 +288,10 @@ export default function DatenschutzFr() {
       <p>
         Nous protégeons vos données par des mesures techniques et organisationnelles, notamment :
         transmission chiffrée (HTTPS), stockage dans l’UE, règles d’accès strictes dans la base
-        de données (chaque professionnel(le) ne voit que ses propres données), suppression
-        automatique des coordonnées avant les requêtes à l’IA, absence de journalisation des
-        saisies, limitation du nombre de requêtes par jour et paramètres de sécurité restrictifs
-        dans le navigateur.
+        de données (chaque professionnel(le) ne voit que ses propres données), calcul des
+        propositions dans le navigateur sans transmission, suppression automatique des
+        coordonnées dans les notes avant leur enregistrement, initiales plutôt que noms et
+        paramètres de sécurité restrictifs dans le navigateur.
       </p>
 
       <h2>14. Enfants</h2>

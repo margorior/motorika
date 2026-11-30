@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PenLine } from "lucide-react";
 import { RequirePro, ToolLoading } from "@/components/app/pro-gate";
-import { ArbeitsblattLoader } from "@/components/app/tools/loaders";
+import { ArbeitsblattLoader } from "@/components/app/tools/arbeitsblatt-loader";
 import { PageHeader } from "@/components/ui/page-header";
 import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
+import { moduleFor } from "@/lib/i18n/module";
+import { worksheetText } from "@/lib/i18n/modules/worksheet";
 
 export async function generateMetadata({ params }: LangPageProps): Promise<Metadata> {
   const t = getDictionary(await langFromParams(params));
@@ -21,7 +23,7 @@ export default async function Page({ params }: LangPageProps) {
         backLabel={t.common.back}
         icon={<PenLine aria-hidden className="size-5" />}
         title={t.app.arbeitsblatt.title}
-        text={t.app.arbeitsblatt.text}
+        text={moduleFor(worksheetText, lang).pageText}
       />
       <Suspense fallback={<ToolLoading />}>
         <ArbeitsblattLoader />

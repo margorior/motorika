@@ -1,7 +1,6 @@
-import { Motif } from "@/components/motif";
 import { fitFontSize, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
-import { CutRect, MARGIN, Page, Scissors, TextLines, chunk, gridCells, type Ctx } from "../shared";
+import { CutRect, MARGIN, Page, Pic, Scissors, TextLines, chunk, gridCells, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["bildkarten"];
 
@@ -28,13 +27,16 @@ export function BildkartenLayout({ content, ctx }: { content: Content; ctx: Ctx 
                     ctx.color ? ((pi * 12 + i) % 2 === 0 ? p.softAccent : p.softPrimary) : p.paper
                   }
                 />
-                <Motif
-                  name={card.motif}
-                  x={r(x + w / 2 - 13)}
-                  y={r(y + 10)}
+                <Pic
+                  motif={card.motif}
+                  illu={card.illu}
+                  x={x + w / 2 - 13}
+                  y={y + 10}
                   size={26}
                   color={ctx.color ? p.primary : p.ink}
                   strokeWidth={1.4}
+                  ctx={ctx}
+                  scale={1.7}
                 />
                 <TextLines
                   lines={word.lines}

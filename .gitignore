@@ -50,3 +50,6 @@ next-env.d.ts
 *.jpeg
 *.jpg
 !public/**/*.jpg
+
+# generated library (npm run build:library)
+src/generated/

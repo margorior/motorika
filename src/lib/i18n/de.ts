@@ -11,9 +11,9 @@ export const de = {
 
   brand: {
     name: "Motorika",
-    tagline: "Psychomotorik & Ergotherapie mit KI",
+    tagline: "Psychomotorik & Ergotherapie – Übungen, Stunden, Material",
     description:
-      "Motorika erstellt in wenigen Minuten Stundenbilder, Arbeitsblätter und Fördermaterial für Psychomotorik und Ergotherapie – mit kostenlosem Elternbereich.",
+      "Motorika stellt in wenigen Minuten Förderstunden, Arbeitsblätter und Material aus einer Bibliothek illustrierter Übungen zusammen – für Psychomotorik und Ergotherapie, mit kostenlosem Elternbereich.",
     logoAlt: "Motorika – Startseite",
   },
 
@@ -97,38 +97,38 @@ export const de = {
 
     spacesTitle: "Zwei Bereiche, ein Ziel: Kinder in Bewegung bringen",
     spacesText:
-      "Eltern finden kostenlos alltagstaugliche Übungen. Fachkräfte planen mit KI-Unterstützung ganze Förderstunden.",
+      "Eltern finden kostenlos alltagstaugliche Übungen. Fachkräfte planen mit dem Motorika-Assistenten ganze Förderstunden – aus einer geprüften Übungsbibliothek.",
     parentsSpaceTitle: "Elternbereich",
     parentsSpaceBadge: "Kostenlos",
     parentsSpaceText:
       "Bewegungsspiele für zu Hause, Feinmotorik mit Alltagsmaterial, Konzentrations- und Entspannungsübungen – sortiert nach Alter und Förderbereich.",
     parentsSpacePoints: [
-      "Ohne Anmeldung, ohne persönliche Daten",
-      "Für 3- bis 8-Jährige",
-      "Klare Schritt-für-Schritt-Anleitungen",
-    ],
+        "Ohne Anmeldung, ohne persönliche Daten",
+        "Für 3- bis 12-Jährige, mit Zeichnungen",
+        "Klare Schritt-für-Schritt-Anleitungen",
+      ],
     parentsSpaceCta: "Übungen entdecken",
     proSpaceTitle: "Profi-Bereich",
     proSpaceBadge: "Abo",
     proSpaceText:
-      "Für Psychomotoriker:innen und Ergotherapeut:innen: Die KI plant Stunden, gestaltet Arbeitsblätter und formuliert Berichte – Sie behalten die fachliche Entscheidung.",
+      "Für Psychomotoriker:innen und Ergotherapeut:innen: Sie beschreiben das Kind in einem kurzen Profil, der Motorika-Assistent schlägt Übungen, eine Stunde, Arbeitsblätter, Material und Berichtsbausteine vor – Sie behalten die fachliche Entscheidung.",
     proSpacePoints: [
-      "Stundenplaner mit Ablauf, Differenzierung und Beobachtung",
-      "Arbeitsblätter und Material druckfertig in A4",
-      "Förderziel- und Diagnose-Suche",
-    ],
+        "Kinderprofil in 8 Schritten – ohne Freitext",
+        "129 illustrierte Übungen mit Anpassungen je Problem",
+        "Arbeitsblätter, Material und Berichte druckfertig",
+      ],
     proSpaceCta: "Jetzt testen",
 
     featuresTitle: "Was der Profi-Bereich kann",
     featuresText:
-      "Schreiben Sie einfach, was Sie brauchen. Motorika erkennt das passende Werkzeug.",
+      "Ein Kinderprofil statt langer Beschreibungen: Alter, Probleme, Ziele und Rahmen anklicken – der Rest ist vorbereitet.",
     promptDemo:
-      "Erstelle mir eine 45-minütige Psychomotorikstunde für ein 6-jähriges Kind mit Dyspraxie.",
+      "Profil: 6 Jahre · DCD · Gleichgewicht, Handlungsplanung · 45 Min.",
     features: [
       {
-        key: "stunde",
-        title: "Stundenplaner",
-        text: "Ziele, Material, Ablauf mit Einstieg, Hauptteil und Abschluss, Differenzierung, Varianten und Hausaufgabe.",
+        key: "profil",
+        title: "Kinderprofil & Stunde",
+        text: "Alter, Probleme, Ziele, Besonderheiten und Rahmen wählen – Vorschlag mit Übungen, Stunde in drei Phasen, Varianten und Hausaufgabe.",
       },
       {
         key: "arbeitsblatt",
@@ -138,22 +138,22 @@ export const de = {
       {
         key: "material",
         title: "Materialgenerator",
-        text: "Bewegungswürfel, Stationskarten, Memory, Urkunden, Belohnungskarten und Wochenpläne zum Ausdrucken.",
+        text: "Bewegungswürfel, Stationskarten, Memory, Urkunden, Belohnungskarten und Wochenpläne – mit den Zeichnungen der Übungen.",
       },
       {
-        key: "foerderziele",
-        title: "Förderziel-Suche",
-        text: "Von „Stifthaltung verbessern“ zu Aktivitäten, Spielen, Arbeitsblättern und Beobachtungskriterien.",
+        key: "bibliothek",
+        title: "Übungsbibliothek",
+        text: "129 illustrierte Übungen mit Ablauf, Differenzierung, Sicherheit und Anpassungen je Problem.",
       },
       {
-        key: "diagnosen",
-        title: "Suche nach Diagnosen",
-        text: "Ideen für DCD, ADHS, Autismus oder Graphomotorik – als Anregung, nicht als Diagnose.",
+        key: "suche",
+        title: "Suche nach Problem",
+        text: "Von DCD, ADHS oder Stifthaltung zu Aktivitäten, Spielen, Arbeitsblättern und Material – als Anregung, nicht als Diagnose.",
       },
       {
         key: "dokumentation",
-        title: "Dokumentation",
-        text: "Aus Stichpunkten wird eine sachliche Beobachtung oder ein Therapiebericht – mit Kürzel statt Namen.",
+        title: "Berichte",
+        text: "Stand und Entwicklung je Förderbereich anklicken – daraus entsteht ein sachlicher Text für Team oder Eltern, mit Kürzel statt Namen.",
       },
     ],
     bridgeTitle: "Psychomotorik und Ergotherapie verbunden",
@@ -166,15 +166,15 @@ export const de = {
     trustPoints: [
       {
         title: "Server in der EU",
-        text: "Datenbank in Frankfurt (EU). KI-Verarbeitung auf Wunsch über AWS Bedrock in der EU.",
+        text: "Konto und gespeicherte Daten liegen in Frankfurt (EU). Vorschläge entstehen direkt in Ihrem Browser – nichts wird an Dritte gesendet.",
       },
       {
         title: "Kürzel statt Namen",
-        text: "Sie arbeiten mit Pseudonymen. E-Mail-Adressen, Telefonnummern und Geburtsdaten werden vor jeder KI-Anfrage automatisch entfernt.",
+        text: "Sie arbeiten mit Initialen. E-Mail-Adressen, Telefonnummern und Geburtsdaten werden vor dem Speichern automatisch entfernt.",
       },
       {
-        title: "Kein KI-Training",
-        text: "Ihre Eingaben werden nicht zum Training von KI-Modellen verwendet und nicht protokolliert.",
+        title: "Keine externen Dienste",
+        text: "Keine Tracker, keine Cookies, keine Werbung. Die Übungsbibliothek ist Teil der App.",
       },
       {
         title: "Export und Löschung",
@@ -205,7 +205,7 @@ export const de = {
         price: "[PREIS] €",
         period: "pro Monat",
         points: [
-          "Alle KI-Werkzeuge",
+          "Alle Werkzeuge des Motorika-Assistenten",
           "Arbeitsblätter und Material ohne Limit drucken",
           "Verlauf und Vorlagen",
           "Datenschutz-Center",
@@ -232,60 +232,18 @@ export const de = {
 
     finalTitle: "Bereit für die nächste Stunde?",
     finalText: "Testen Sie den Profi-Bereich – die erste Stunde ist in wenigen Minuten geplant.",
-  },
-
-  taxonomy: {
-    ageGroups: {
-      "3-4": "3–4 Jahre",
-      "5-6": "5–6 Jahre",
-      "7-8": "7–8 Jahre",
-    },
-    focusAreas: {
-      balance: "Balance",
-      stifthaltung: "Stifthaltung",
-      kraft: "Kraft",
-      aufmerksamkeit: "Aufmerksamkeit",
-    },
-    categories: {
-      bewegungsspiele: "Bewegungsspiele zu Hause",
-      feinmotorik: "Feinmotorik mit Alltagsmaterial",
-      grobmotorik: "Grobmotorik",
-      konzentration: "Konzentrationsspiele",
-      entspannung: "Entspannungsübungen",
-    },
+    heroCardChips: [
+        "Anpassungen bei DCD",
+        "Beobachtung",
+        "Hausaufgabe",
+      ],
   },
 
   eltern: {
-    title: "Übungen für zu Hause",
-    intro:
-      "Spielerische Bewegungs-, Feinmotorik- und Konzentrationsideen für Kinder von 3 bis 8 Jahren. Kostenlos, ohne Anmeldung und mit Material, das Sie meist schon zu Hause haben.",
-    searchLabel: "Übungen durchsuchen",
-    searchPlaceholder: "z. B. Wäscheklammern, Balancieren, Ruhe …",
-    filterAge: "Alter",
-    filterFocus: "Förderbereich",
-    filterCategory: "Kategorie",
-    filtersTitle: "Filter",
-    showFilters: "Filter anzeigen",
-    resultsCount: (n: number) =>
-      n === 1 ? "1 Übung gefunden" : `${n} Übungen gefunden`,
-    noResults: "Keine Übung passt zu diesen Filtern.",
-    noResultsHint: "Entfernen Sie einen Filter oder versuchen Sie einen anderen Suchbegriff.",
-    duration: (min: number) => `ca. ${min} Min.`,
-    durationLabel: "Dauer",
-    materialTitle: "Das brauchen Sie",
-    stepsTitle: "So geht’s",
-    variationsTitle: "Varianten",
-    suitableFor: "Geeignet für",
-    focusTitle: "Fördert",
-    backToList: "Alle Übungen",
-    noMaterial: "Kein Material nötig",
-    safetyNote:
-      "Bleiben Sie bei Bewegungsspielen in der Nähe und passen Sie die Übung an Ihr Kind an. Die Übungen ersetzen keine Abklärung oder Therapie. Bei Fragen zur Entwicklung Ihres Kindes wenden Sie sich an Kinderärztin, Kinderarzt oder eine Fachperson.",
     teaserTitle: "Sie arbeiten als Psychomotoriker:in oder Ergotherapeut:in?",
     teaserText:
       "Im Profi-Bereich plant Motorika ganze Förderstunden, erstellt Arbeitsblätter und formuliert Berichte – in wenigen Minuten.",
     teaserCta: "Profi-Bereich entdecken",
-    related: "Ähnliche Übungen",
   },
 
   auth: {
@@ -348,37 +306,32 @@ export const de = {
     areaName: "Profi-Bereich",
     nav: {
       dashboard: "Start",
-      stunde: "Stundenplaner",
+      profil: "Kinderprofil",
       arbeitsblatt: "Arbeitsblätter",
       material: "Material",
-      foerderziele: "Förderziele",
-      diagnosen: "Diagnosen",
-      dokumentation: "Dokumentation",
+      bibliothek: "Bibliothek",
+      suche: "Suche nach Problem",
+      dokumentation: "Berichte",
       verlauf: "Verlauf & Vorlagen",
       datenschutz: "Datenschutz-Center",
       groupTools: "Werkzeuge",
       groupAccount: "Konto",
       more: "Mehr",
     },
-    navShort: { dashboard: "Start", stunde: "Stunde", arbeitsblatt: "Blätter", material: "Material" },
+    navShort: { dashboard: "Start", profil: "Profil", arbeitsblatt: "Blätter", material: "Material" },
     demoLabel: "Demo-Modus",
     demoBanner:
-      "Demo – es wird nichts gespeichert. Ohne Datenbank gibt es keine Anmeldung und keine KI; Arbeitsblätter und Material funktionieren.",
-    aiDisabledDemo:
-      "Im Demo-Modus ist die KI deaktiviert. Arbeitsblätter und Material funktionieren mit Standardinhalten.",
+      "Demo – ohne Anmeldung. Kinderprofile werden nur in diesem Browser gespeichert, der Verlauf ist deaktiviert.",
     loadingSession: "Wird geladen …",
-    aiNotConfigured:
-      "Die KI ist auf dem Server noch nicht eingerichtet (Secrets der Edge Function „ai“ fehlen). Arbeitsblätter und Material funktionieren trotzdem mit Standardtexten.",
-    aiNotConfiguredShort: "KI nicht eingerichtet",
     proGateTitle: "Diese Funktion gehört zum Profi-Abo",
     proGateText:
-      "Mit dem Profi-Abo nutzen Sie alle KI-Werkzeuge, den Verlauf und Vorlagen.",
+      "Mit dem Profi-Abo nutzen Sie alle Werkzeuge, den Verlauf und Vorlagen.",
     proGateCta: "Abo abschließen",
     proGateSoon: "Die Bezahlung wird in Kürze freigeschaltet.",
     privacyHint:
       "Bitte keine Namen, Geburtsdaten oder Kontaktdaten eingeben. Verwenden Sie Kürzel (z. B. „K.M.“).",
     piiRemoved: (items: string) =>
-      `Zum Schutz der Privatsphäre wurde vor der Anfrage entfernt: ${items}.`,
+      `Zum Schutz der Privatsphäre wurde vor dem Speichern entfernt: ${items}.`,
     piiTypes: {
       email: "E-Mail-Adresse",
       phone: "Telefonnummer",
@@ -387,99 +340,31 @@ export const de = {
       iban: "IBAN",
       name: "möglicher Name",
     },
-    rateLimited: (limit: number) =>
-      `Tageslimit erreicht (${limit} KI-Anfragen). Morgen geht es weiter.`,
-    usageToday: (used: number, limit: number) => `${used} von ${limit} KI-Anfragen heute`,
-    aiError: "Die KI konnte gerade nicht antworten. Bitte versuchen Sie es gleich noch einmal.",
-    aiRefusal: "Zu dieser Anfrage kann die KI leider keine Antwort erstellen.",
-    resultDisclaimer:
-      "KI-generierter Vorschlag. Bitte fachlich prüfen und an das Kind anpassen.",
     unauthorized: "Bitte melden Sie sich an.",
 
     dashboard: {
       greeting: (name: string) => (name ? `Hallo ${name}` : "Hallo"),
-      title: "Was brauchen Sie heute?",
-      text: "Beschreiben Sie Ihr Anliegen – Motorika wählt das passende Werkzeug und füllt es vor.",
-      inputLabel: "Ihre Anfrage",
-      inputPlaceholder:
-        "z. B. Psychomotorische Stunde zum Thema Herbst für eine Gruppe von vier Kindern (5 Jahre)",
-      submit: "Los geht’s",
-      routing: "Passendes Werkzeug wird gewählt …",
-      examplesTitle: "Beispiele",
-      examples: [
-        "Erstelle mir eine 45-minütige Psychomotorikstunde für ein 6-jähriges Kind mit Dyspraxie.",
-        "Arbeitsblatt mit Schwungübungen zum Thema Dinosaurier.",
-        "10 Übungen zur Förderung der bilateralen Koordination ohne Material.",
-        "Motorikparcours für eine Gruppe von fünf Kindern.",
-        "Psychomotorische Stunde passend zum Buch „Die kleine Raupe Nimmersatt“.",
-      ],
+      title: "Womit beginnen wir heute?",
+      text: "Füllen Sie ein Kinderprofil aus – der Motorika-Assistent schlägt passende Übungen, eine Stunde, Arbeitsblätter, Material und Hausaufgaben vor.",
       toolsTitle: "Alle Werkzeuge",
-      recentTitle: "Zuletzt erstellt",
-      recentEmpty: "Noch nichts erstellt. Probieren Sie ein Beispiel aus.",
-      routedTo: (tool: string) => `Weitergeleitet zu: ${tool}`,
-      freeResultTitle: "Ergebnis",
+      recentTitle: "Zuletzt gespeichert",
+      recentEmpty: "Noch nichts gespeichert. Beginnen Sie mit einem Kinderprofil.",
     },
 
     tools: {
-      stunde: "Stundenplaner",
-      arbeitsblatt: "Arbeitsblattgenerator",
-      material: "Materialgenerator",
+      stunde: "Förderstunde",
+      arbeitsblatt: "Arbeitsblatt",
+      material: "Material",
       foerderziel: "Förderziel-Suche",
       diagnose: "Diagnose-Suche",
-      bericht: "Dokumentation",
+      bericht: "Bericht",
       frei: "Freie Anfrage",
-    },
-
-    stunde: {
-      title: "Stundenplaner",
-      text: "Planen Sie eine vollständige Förderstunde mit Ablauf, Differenzierung und Beobachtungskriterien.",
-      age: "Alter des Kindes / der Kinder",
-      duration: "Dauer",
-      setting: "Setting",
-      settingIndividual: "Einzelsetting",
-      settingGroup: "Gruppe",
-      groupSize: "Gruppengröße",
-      topic: "Diagnose oder Thema",
-      topicPlaceholder: "z. B. Dyspraxie, Herbst, „Die kleine Raupe Nimmersatt“",
-      goals: "Förderziele",
-      goalsPlaceholder: "z. B. Gleichgewicht, Handlungsplanung, Kraftdosierung",
-      discipline: "Schwerpunkt",
-      disciplines: {
-        psychomotorik: "Psychomotorik",
-        ergotherapie: "Ergotherapie",
-        beides: "Beides",
-      },
-      space: "Raum / Material",
-      spacePlaceholder: "z. B. Turnhalle mit Bänken und Matten, Klassenzimmer",
-      submit: "Stunde planen",
-      sections: {
-        ziele: "Ziele",
-        material: "Material",
-        ablauf: "Ablauf",
-        einstieg: "Einstieg",
-        hauptteil: "Hauptteil",
-        abschluss: "Abschluss",
-        differenzierung: "Differenzierung",
-        leichter: "Leichter",
-        schwerer: "Schwerer",
-        varianten: "Varianten",
-        dokumentation: "Dokumentation",
-        beobachtung: "Beobachtungskriterien",
-        hausaufgabe: "Hausaufgabe",
-        hinweise: "Hinweise",
-      },
-      totalMinutes: (n: number) => `${n} Min. gesamt`,
     },
 
     arbeitsblatt: {
       title: "Arbeitsblattgenerator",
-      text: "Die Linien und Formen werden exakt berechnet, die KI liefert Titel, Arbeitsauftrag und Thema.",
       type: "Art des Arbeitsblatts",
       age: "Alter",
-      topic: "Thema",
-      topicPlaceholder: "z. B. Dinosaurier, Herbst, Weltraum",
-      goal: "Förderziel",
-      goalPlaceholder: "z. B. Schwungvolle Linienführung, Auge-Hand-Koordination",
       difficulty: "Schwierigkeit",
       difficulties: { 1: "Leicht", 2: "Mittel", 3: "Schwer" },
       color: "Farbe",
@@ -494,10 +379,7 @@ export const de = {
         druck: "Druckschrift",
         grundschrift: "Grundschrift-ähnlich",
       },
-      seed: "Variante",
       newVariant: "Andere Variante",
-      submit: "Arbeitsblatt erstellen",
-      submitNoAI: "Standardtext verwenden",
       preview: "Vorschau (A4)",
       namePlaceholder: "Name",
       dateLabel: "Datum",
@@ -506,7 +388,6 @@ export const de = {
       fieldTitle: "Titel",
       fieldInstruction: "Arbeitsauftrag",
       save: "Im Verlauf speichern",
-      prefilled: "Aus Ihrer Anfrage vorausgefüllt.",
       types: {
         schwung: "Schwungübungen",
         schneiden: "Schneideübungen",
@@ -522,16 +403,8 @@ export const de = {
 
     material: {
       title: "Materialgenerator",
-      text: "Druckfertiges Material für Therapie, Klasse und Zuhause. Die KI liefert die Inhalte, das Layout ist fertig gestaltet.",
       type: "Material",
-      topic: "Thema",
-      topicPlaceholder: "z. B. Tiere im Wald, Zirkus, Gleichgewicht",
       age: "Alter",
-      goal: "Förderziel",
-      goalPlaceholder: "z. B. Grobmotorik, Ausdauer, Selbstwert",
-      count: "Anzahl",
-      submit: "Material erstellen",
-      submitNoAI: "Standardinhalt verwenden",
       preview: "Vorschau (A4)",
       cutHint: "Entlang der gestrichelten Linien ausschneiden.",
       glueHint: "Laschen falten und kleben.",
@@ -568,87 +441,13 @@ export const de = {
       },
       save: "Im Verlauf speichern",
       newVariant: "Andere Variante",
-      editTexts: "Texte anpassen",
-      fieldTitle: "Titel",
-    },
-
-    foerderziele: {
-      title: "Förderziel-Suche",
-      text: "Geben Sie ein Förderziel ein und erhalten Sie Aktivitäten, Spiele, Arbeitsblätter, Material und eine fachliche Begründung.",
-      input: "Förderziel",
-      placeholder: "z. B. Stifthaltung verbessern",
-      age: "Alter (optional)",
-      suggestions: [
-        "Stifthaltung verbessern",
-        "Gleichgewicht stärken",
-        "Bilaterale Koordination fördern",
-        "Kraftdosierung beim Schreiben",
-        "Aufmerksamkeit und Impulskontrolle",
-        "Körperschema entwickeln",
-      ],
-      submit: "Ideen finden",
-      sections: {
-        aktivitaeten: "Aktivitäten",
-        spiele: "Spiele",
-        arbeitsblaetter: "Passende Arbeitsblätter",
-        materialien: "Materialien",
-        beobachtung: "Beobachtungskriterien",
-        begruendung: "Fachliche Begründung",
-        ansaetze: "Bezugsrahmen und Ansätze",
-        unsicherheit: "Einordnung",
-      },
-      openGenerator: "Im Generator öffnen",
-    },
-
-    diagnosen: {
-      title: "Suche nach Diagnosen",
-      text: "Förderideen und Stundenideen zu häufigen Themen in Psychomotorik und Ergotherapie.",
-      input: "Diagnose oder Thema",
-      placeholder: "z. B. DCD, ADHS, Autismus, Graphomotorik",
-      quick: {
-        dcd: "DCD / Dyspraxie",
-        adhs: "ADHS",
-        autismus: "Autismus-Spektrum",
-        graphomotorik: "Graphomotorik",
-      },
-      age: "Alter (optional)",
-      submit: "Ideen anzeigen",
-      disclaimer:
-        "Diese Inhalte sind allgemeine fachliche Anregungen. Sie ersetzen weder eine Diagnose noch eine individuelle Befunderhebung durch Fachpersonen.",
-      sections: {
-        kurzinfo: "Kurz erklärt",
-        schwerpunkte: "Förderschwerpunkte",
-        uebungen: "Übungen",
-        stundenideen: "Ideen für Stunden",
-        foerderideen: "Förderideen für Alltag und Schule",
-        hinweise: "Hinweise für die Zusammenarbeit mit Schule und Eltern",
-      },
     },
 
     dokumentation: {
-      title: "Dokumentation",
-      text: "Aus Ihren Stichpunkten entsteht eine sachliche, professionelle Beobachtung oder ein Therapiebericht.",
-      gdprTitle: "Datenschutz",
-      gdprText:
-        "Verwenden Sie nur ein Kürzel (z. B. „K.M.“), niemals den Namen. Keine Geburtsdaten, Adressen oder Schulnamen. Erkannte Kontaktdaten und Daten werden vor der KI-Anfrage automatisch entfernt. Gesundheitsdaten sind besonders geschützt (Art. 9 DSGVO) – Sie bleiben dafür verantwortlich.",
+      title: "Berichte",
       kuerzel: "Kürzel",
       kuerzelHint: "2–6 Zeichen, z. B. K.M.",
       kuerzelInvalid: "Bitte nur ein kurzes Kürzel verwenden (2–6 Zeichen, z. B. „K.M.“).",
-      age: "Alter",
-      reportType: "Art des Textes",
-      reportTypes: {
-        beobachtung: "Beobachtung",
-        verlauf: "Verlaufsbericht",
-        abschluss: "Abschlussbericht",
-        elterninfo: "Information für Eltern",
-      },
-      period: "Zeitraum / Anzahl Sitzungen",
-      periodPlaceholder: "z. B. 8 Sitzungen seit September",
-      notes: "Beobachtungen in Stichpunkten",
-      notesPlaceholder:
-        "- hält Stift im Faustgriff, Druck stark\n- Einbeinstand rechts 3 s, links 1 s\n- arbeitet gern mit, ermüdet nach 15 Min.",
-      submit: "Text formulieren",
-      empfehlungen: "Empfehlungen",
       copyText: "Text kopieren",
     },
 
@@ -677,22 +476,23 @@ export const de = {
       whereTitle: "Wo und wie Ihre Daten verarbeitet werden",
       whereItems: [
         "Webseite: statisch über GitHub Pages ausgeliefert (GitHub Inc., USA). Dabei verarbeitet GitHub technisch Ihre IP-Adresse; die Webseite selbst speichert nichts.",
-        "Konto und gespeicherte Ergebnisse: Supabase, Rechenzentrum Frankfurt (EU), geschützt durch Row Level Security.",
-        "KI-Anfragen: laufen über eine Supabase Edge Function in Frankfurt. Vorher werden Kontaktdaten und Daten automatisch entfernt; das Modell erhält keinen Namen – je nach Einrichtung Claude über AWS Bedrock (Frankfurt) oder über die Anthropic API. Keine Nutzung zum Training, keine Protokollierung der Inhalte.",
+        "Konto, gespeicherte Ergebnisse und Kinderprofile: Supabase, Rechenzentrum Frankfurt (EU), geschützt durch Row Level Security – nur Sie sehen Ihre Daten.",
+        "Vorschläge, Arbeitsblätter, Material und Berichte berechnet der Motorika-Assistent direkt in Ihrem Browser aus der eingebauten Übungsbibliothek. Es werden keine Inhalte an Dritte gesendet.",
+        "Kinderprofile sind pseudonymisiert (nur Kürzel, keine Namen) und werden nur gespeichert, wenn Sie es ausdrücklich wählen. Nach der Aufbewahrungsdauer ohne Nutzung werden sie automatisch gelöscht.",
         "Keine Cookies: Die Anmeldung und Ihre Sprachwahl werden im lokalen Speicher Ihres Browsers gehalten (technisch notwendig bzw. von Ihnen gewünscht). Keine Analyse, keine Werbung.",
         "Als Fachkraft sind Sie Verantwortliche:r für die Daten Ihrer Klient:innen; Motorika verarbeitet sie in Ihrem Auftrag.",
       ],
-      providerLabel: "KI-Verarbeitung",
-      providerValue: "Supabase Edge Function, Frankfurt (eu-central-1)",
+      providerLabel: "Berechnung der Vorschläge",
+      providerValue: "Im Browser – keine Übermittlung an Dritte",
       retentionTitle: "Aufbewahrungsdauer",
       retentionText:
-        "Gespeicherte Ergebnisse werden nach dieser Zeit automatisch gelöscht. Vorlagen sind ausgenommen.",
+        "Gespeicherte Ergebnisse werden nach dieser Zeit automatisch gelöscht, Kinderprofile nach dieser Zeit ohne Nutzung. Vorlagen sind ausgenommen.",
       retentionOptions: { 30: "30 Tage", 90: "90 Tage", 365: "365 Tage" },
       retentionSave: "Speichern",
       retentionSaved: "Aufbewahrungsdauer gespeichert.",
       exportTitle: "Daten exportieren (Art. 20 DSGVO)",
       exportText:
-        "Laden Sie alle Daten Ihres Kontos als JSON-Datei herunter: Profil, Einwilligungen und gespeicherte Ergebnisse.",
+        "Laden Sie alle Daten Ihres Kontos als JSON-Datei herunter: Profil, Einwilligungen, gespeicherte Ergebnisse und Kinderprofile.",
       exportButton: "Export herunterladen",
       consentsTitle: "Ihre Einwilligungen",
       consentsEmpty: "Keine Einträge.",
@@ -711,7 +511,7 @@ export const de = {
       deleteMismatch: "Bitte geben Sie das Bestätigungswort exakt ein.",
       deleted: "Ihr Konto wurde gelöscht.",
       deletedText:
-        "Ihr Konto, Ihr Profil, Ihre Einwilligungsnachweise und alle gespeicherten Ergebnisse wurden endgültig entfernt.",
+        "Ihr Konto, Ihr Profil, Ihre Einwilligungsnachweise, Kinderprofile und alle gespeicherten Ergebnisse wurden endgültig entfernt.",
       planLabel: "Ihr Tarif",
       version: "Version",
       plans: { free: "Basis", pro: "Profi" } as Record<string, string>,
@@ -738,7 +538,7 @@ export const de = {
 
 // Wörterbuch-Typ ohne Literal-Typen: Jede weitere Sprache (fr.ts, …) muss
 // exakt dieselben Schlüssel haben, darf aber andere Texte enthalten.
-type Widen<T> = T extends string
+export type Widen<T> = T extends string
   ? string
   : T extends number
     ? number

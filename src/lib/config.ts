@@ -1,7 +1,7 @@
 // Öffentliche Konfiguration – wird beim Build (next build) fest eingebaut.
 // Alle Werte sind absichtlich öffentlich: Die Supabase-„anon“-Schlüssel sind
 // für den Browser gedacht, geschützt wird über Row Level Security in der Datenbank.
-// Geheimnisse (KI-Schlüssel, AWS) liegen NUR als Secrets der Edge Function.
+// Es gibt keine Geheimnisse im Frontend; alle Inhalte erzeugt die App selbst im Browser.
 
 // Supabase-URL normalisieren: nur https://xxx.supabase.co behalten,
 // auch wenn versehentlich „/rest/v1/“ oder „/“ mitkopiert wurde.
@@ -17,11 +17,8 @@ export const SUPABASE_ANON_KEY = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "
 export const SUPABASE_CONFIGURED =
   SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
 
-/** Demo-Modus: Profi-Bereich ohne Anmeldung ansehen, nichts wird gespeichert, keine KI. */
+/** Demo-Modus: Profi-Bereich ohne Anmeldung ansehen; nur im Browser gespeichert. */
 export const IS_DEMO = !SUPABASE_CONFIGURED;
-
-/** KI-Werkzeuge (Edge Function „ai“) im Browser anbieten. */
-export const AI_ENABLED = SUPABASE_CONFIGURED && process.env.NEXT_PUBLIC_AI_ENABLED !== "false";
 
 /** Pfad-Präfix auf GitHub Pages, z. B. "/motorika" (lokal leer). */
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
@@ -29,7 +26,7 @@ export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$
 /** Öffentliche Herkunft der Seite, z. B. https://margorior.github.io (ohne Pfad). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, "");
 
-/** Abo-Sperre (Testphase: aus). Die Edge Function prüft zusätzlich serverseitig. */
+/** Abo-Sperre (Testphase: aus). */
 export const PRO_GATE_ENABLED = process.env.NEXT_PUBLIC_PRO_GATE_ENABLED === "true";
 
 /** Absolute URL innerhalb der Seite (für E-Mail-Links von Supabase Auth). */

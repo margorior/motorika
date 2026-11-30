@@ -1,0 +1,883 @@
+{
+  "version": 3,
+  "ageRange": {
+    "min": 3,
+    "max": 12
+  },
+  "ageBands": [
+    {
+      "id": "3-4",
+      "min": 3,
+      "max": 4
+    },
+    {
+      "id": "5-6",
+      "min": 5,
+      "max": 6
+    },
+    {
+      "id": "7-8",
+      "min": 7,
+      "max": 8
+    },
+    {
+      "id": "9-10",
+      "min": 9,
+      "max": 10
+    },
+    {
+      "id": "11-12",
+      "min": 11,
+      "max": 12
+    }
+  ],
+  "domains": [
+    {
+      "id": "gleichgewicht",
+      "de": "Gleichgewicht",
+      "fr": "Équilibre"
+    },
+    {
+      "id": "koordination",
+      "de": "Grobmotorische Koordination",
+      "fr": "Coordination globale"
+    },
+    {
+      "id": "bilateral",
+      "de": "Beidseitige Koordination",
+      "fr": "Coordination bilatérale"
+    },
+    {
+      "id": "auge_hand",
+      "de": "Auge-Hand-Koordination",
+      "fr": "Coordination oculo-manuelle"
+    },
+    {
+      "id": "feinmotorik",
+      "de": "Feinmotorik",
+      "fr": "Motricité fine"
+    },
+    {
+      "id": "graphomotorik",
+      "de": "Graphomotorik",
+      "fr": "Graphomotricité"
+    },
+    {
+      "id": "koerperschema",
+      "de": "Körperschema",
+      "fr": "Schéma corporel"
+    },
+    {
+      "id": "lateralitaet",
+      "de": "Lateralität",
+      "fr": "Latéralité"
+    },
+    {
+      "id": "raum",
+      "de": "Räumliche Orientierung",
+      "fr": "Organisation spatiale"
+    },
+    {
+      "id": "rhythmus",
+      "de": "Rhythmus und Zeit",
+      "fr": "Rythme et structuration temporelle"
+    },
+    {
+      "id": "tonus",
+      "de": "Tonusregulation",
+      "fr": "Régulation tonique"
+    },
+    {
+      "id": "haltung",
+      "de": "Haltung und Rumpfstabilität",
+      "fr": "Maintien postural"
+    },
+    {
+      "id": "planung",
+      "de": "Bewegungsplanung (Praxie)",
+      "fr": "Planification motrice (praxies)"
+    },
+    {
+      "id": "kraft",
+      "de": "Kraft und Ausdauer",
+      "fr": "Force et endurance"
+    },
+    {
+      "id": "aufmerksamkeit",
+      "de": "Aufmerksamkeit",
+      "fr": "Attention"
+    },
+    {
+      "id": "impulskontrolle",
+      "de": "Impulskontrolle",
+      "fr": "Inhibition et contrôle de l'impulsivité"
+    },
+    {
+      "id": "entspannung",
+      "de": "Entspannung",
+      "fr": "Relaxation"
+    },
+    {
+      "id": "emotion",
+      "de": "Emotionen und Selbstvertrauen",
+      "fr": "Émotions et confiance en soi"
+    },
+    {
+      "id": "sozial",
+      "de": "Soziale Interaktion",
+      "fr": "Interactions sociales"
+    },
+    {
+      "id": "taktil",
+      "de": "Taktile Wahrnehmung",
+      "fr": "Perception tactile"
+    },
+    {
+      "id": "vestibulaer",
+      "de": "Vestibuläre Wahrnehmung",
+      "fr": "Perception vestibulaire"
+    },
+    {
+      "id": "propriozeption",
+      "de": "Tiefensensibilität",
+      "fr": "Proprioception"
+    },
+    {
+      "id": "visuell",
+      "de": "Visuelle Wahrnehmung",
+      "fr": "Perception visuelle"
+    },
+    {
+      "id": "alltag",
+      "de": "Alltagsfertigkeiten",
+      "fr": "Autonomie au quotidien"
+    }
+  ],
+  "problems": [
+    {
+      "id": "dcd",
+      "de": "Koordinationsstörung (DCD / Dyspraxie)",
+      "fr": "Trouble développemental de la coordination (TDC / dyspraxie)",
+      "domains": {
+        "planung": 3,
+        "koordination": 3,
+        "gleichgewicht": 2,
+        "bilateral": 2,
+        "feinmotorik": 2,
+        "graphomotorik": 2,
+        "koerperschema": 2,
+        "raum": 1
+      }
+    },
+    {
+      "id": "adhs",
+      "de": "ADHS",
+      "fr": "TDAH",
+      "domains": {
+        "aufmerksamkeit": 3,
+        "impulskontrolle": 3,
+        "entspannung": 2,
+        "rhythmus": 2,
+        "tonus": 1,
+        "propriozeption": 1
+      }
+    },
+    {
+      "id": "autismus",
+      "de": "Autismus-Spektrum (ASS)",
+      "fr": "Trouble du spectre de l'autisme (TSA)",
+      "domains": {
+        "sozial": 3,
+        "taktil": 2,
+        "vestibulaer": 2,
+        "propriozeption": 2,
+        "koerperschema": 2,
+        "emotion": 2,
+        "planung": 1
+      }
+    },
+    {
+      "id": "dysgraphie",
+      "de": "Schreibschwierigkeiten (Dysgraphie)",
+      "fr": "Dysgraphie / difficultés d'écriture",
+      "domains": {
+        "graphomotorik": 3,
+        "feinmotorik": 3,
+        "haltung": 2,
+        "tonus": 2,
+        "auge_hand": 2
+      }
+    },
+    {
+      "id": "stifthaltung",
+      "de": "Ungünstige Stifthaltung",
+      "fr": "Mauvaise tenue du crayon",
+      "domains": {
+        "graphomotorik": 3,
+        "feinmotorik": 3,
+        "tonus": 1,
+        "haltung": 1
+      }
+    },
+    {
+      "id": "schere",
+      "de": "Schwierigkeiten mit der Schere",
+      "fr": "Difficultés avec les ciseaux",
+      "domains": {
+        "feinmotorik": 3,
+        "bilateral": 3,
+        "auge_hand": 2
+      }
+    },
+    {
+      "id": "entwicklungsverzoegerung",
+      "de": "Motorische Entwicklungsverzögerung",
+      "fr": "Retard de développement moteur",
+      "domains": {
+        "koordination": 3,
+        "gleichgewicht": 3,
+        "kraft": 2,
+        "koerperschema": 1
+      }
+    },
+    {
+      "id": "ungeschick",
+      "de": "Ungeschicklichkeit",
+      "fr": "Maladresse",
+      "domains": {
+        "auge_hand": 3,
+        "koordination": 2,
+        "planung": 2,
+        "gleichgewicht": 1
+      }
+    },
+    {
+      "id": "gleichgewicht_p",
+      "de": "Gleichgewichtsprobleme",
+      "fr": "Troubles de l'équilibre",
+      "domains": {
+        "gleichgewicht": 3,
+        "vestibulaer": 2,
+        "haltung": 1
+      }
+    },
+    {
+      "id": "hypotonie",
+      "de": "Niedriger Muskeltonus (Hypotonie)",
+      "fr": "Hypotonie",
+      "domains": {
+        "tonus": 3,
+        "haltung": 3,
+        "kraft": 3,
+        "propriozeption": 2
+      }
+    },
+    {
+      "id": "hypertonie",
+      "de": "Verspannung / erhöhter Tonus",
+      "fr": "Hypertonie / tensions",
+      "domains": {
+        "tonus": 3,
+        "entspannung": 3,
+        "propriozeption": 1
+      }
+    },
+    {
+      "id": "haltung_p",
+      "de": "Haltungsschwäche",
+      "fr": "Mauvais maintien postural",
+      "domains": {
+        "haltung": 3,
+        "tonus": 2,
+        "kraft": 2
+      }
+    },
+    {
+      "id": "kraft_p",
+      "de": "Wenig Kraft und Ausdauer",
+      "fr": "Manque de force et d'endurance",
+      "domains": {
+        "kraft": 3,
+        "haltung": 1,
+        "koordination": 1
+      }
+    },
+    {
+      "id": "lateralitaet_p",
+      "de": "Unklare Händigkeit / Lateralität",
+      "fr": "Latéralité mal établie",
+      "domains": {
+        "lateralitaet": 3,
+        "bilateral": 2,
+        "koerperschema": 1
+      }
+    },
+    {
+      "id": "koerperschema_p",
+      "de": "Unsicheres Körperschema",
+      "fr": "Schéma corporel fragile",
+      "domains": {
+        "koerperschema": 3,
+        "propriozeption": 2,
+        "lateralitaet": 1
+      }
+    },
+    {
+      "id": "raum_p",
+      "de": "Räumliche Orientierungsschwierigkeiten",
+      "fr": "Difficultés d'orientation spatiale",
+      "domains": {
+        "raum": 3,
+        "visuell": 2,
+        "koerperschema": 1
+      }
+    },
+    {
+      "id": "rhythmus_p",
+      "de": "Schwierigkeiten mit Rhythmus und Zeit",
+      "fr": "Difficultés de rythme et de structuration temporelle",
+      "domains": {
+        "rhythmus": 3,
+        "planung": 1,
+        "aufmerksamkeit": 1
+      }
+    },
+    {
+      "id": "visuo",
+      "de": "Visuelle Wahrnehmungsschwierigkeiten",
+      "fr": "Troubles visuo-perceptifs et visuo-spatiaux",
+      "domains": {
+        "visuell": 3,
+        "raum": 2,
+        "auge_hand": 2
+      }
+    },
+    {
+      "id": "konzentration",
+      "de": "Konzentrationsschwierigkeiten",
+      "fr": "Difficultés de concentration",
+      "domains": {
+        "aufmerksamkeit": 3,
+        "impulskontrolle": 1,
+        "entspannung": 1
+      }
+    },
+    {
+      "id": "unruhe",
+      "de": "Motorische Unruhe",
+      "fr": "Instabilité psychomotrice / agitation",
+      "domains": {
+        "impulskontrolle": 3,
+        "entspannung": 2,
+        "tonus": 2,
+        "aufmerksamkeit": 2
+      }
+    },
+    {
+      "id": "hemmung",
+      "de": "Gehemmtheit und Ängstlichkeit",
+      "fr": "Inhibition psychomotrice et anxiété",
+      "domains": {
+        "emotion": 3,
+        "entspannung": 2,
+        "sozial": 2,
+        "koordination": 1
+      }
+    },
+    {
+      "id": "emotionsregulation",
+      "de": "Wut und Emotionsregulation",
+      "fr": "Colère et régulation émotionnelle",
+      "domains": {
+        "emotion": 3,
+        "entspannung": 3,
+        "impulskontrolle": 2
+      }
+    },
+    {
+      "id": "selbstvertrauen",
+      "de": "Geringes Selbstvertrauen",
+      "fr": "Manque de confiance en soi",
+      "domains": {
+        "emotion": 3,
+        "sozial": 2,
+        "koordination": 1
+      }
+    },
+    {
+      "id": "sozial_p",
+      "de": "Schwierigkeiten im Kontakt mit anderen",
+      "fr": "Difficultés relationnelles",
+      "domains": {
+        "sozial": 3,
+        "emotion": 2,
+        "rhythmus": 1
+      }
+    },
+    {
+      "id": "sensorik",
+      "de": "Sensorische Verarbeitungsstörung",
+      "fr": "Trouble du traitement sensoriel",
+      "domains": {
+        "taktil": 3,
+        "vestibulaer": 3,
+        "propriozeption": 3
+      }
+    },
+    {
+      "id": "selbststaendigkeit",
+      "de": "Selbstständigkeit im Alltag (Anziehen, Schuhe, Besteck)",
+      "fr": "Autonomie (habillage, lacets, couverts)",
+      "domains": {
+        "alltag": 3,
+        "feinmotorik": 2,
+        "bilateral": 2,
+        "planung": 1
+      }
+    },
+    {
+      "id": "fruehgeburt",
+      "de": "Folgen einer Frühgeburt",
+      "fr": "Suites de prématurité",
+      "domains": {
+        "tonus": 2,
+        "koordination": 2,
+        "gleichgewicht": 2,
+        "haltung": 2,
+        "propriozeption": 1
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "ohne",
+      "de": "Ohne Material",
+      "fr": "Sans matériel"
+    },
+    {
+      "id": "matte",
+      "de": "Turnmatte",
+      "fr": "Tapis de sol"
+    },
+    {
+      "id": "bank",
+      "de": "Langbank / Balancierbank",
+      "fr": "Banc / poutre d'équilibre"
+    },
+    {
+      "id": "reifen",
+      "de": "Gymnastikreifen",
+      "fr": "Cerceaux"
+    },
+    {
+      "id": "ball",
+      "de": "Ball",
+      "fr": "Ballon"
+    },
+    {
+      "id": "gymnastikball",
+      "de": "Gymnastikball (Pezziball)",
+      "fr": "Gros ballon de gym"
+    },
+    {
+      "id": "luftballon",
+      "de": "Luftballon",
+      "fr": "Ballon de baudruche"
+    },
+    {
+      "id": "seil",
+      "de": "Seil",
+      "fr": "Corde"
+    },
+    {
+      "id": "kegel",
+      "de": "Hütchen / Kegel",
+      "fr": "Plots / cônes"
+    },
+    {
+      "id": "tunnel",
+      "de": "Krabbeltunnel",
+      "fr": "Tunnel"
+    },
+    {
+      "id": "sandsaeckchen",
+      "de": "Sandsäckchen",
+      "fr": "Sacs lestés"
+    },
+    {
+      "id": "kissen",
+      "de": "Kissen",
+      "fr": "Coussins"
+    },
+    {
+      "id": "rollbrett",
+      "de": "Rollbrett",
+      "fr": "Planche à roulettes"
+    },
+    {
+      "id": "trampolin",
+      "de": "Minitrampolin",
+      "fr": "Mini-trampoline"
+    },
+    {
+      "id": "sprossenwand",
+      "de": "Sprossenwand",
+      "fr": "Espalier"
+    },
+    {
+      "id": "igelball",
+      "de": "Igelball",
+      "fr": "Balle à picots"
+    },
+    {
+      "id": "tuecher",
+      "de": "Tücher",
+      "fr": "Foulards"
+    },
+    {
+      "id": "schaumstoffwuerfel",
+      "de": "Schaumstoffwürfel",
+      "fr": "Blocs en mousse"
+    },
+    {
+      "id": "klebeband",
+      "de": "Klebeband",
+      "fr": "Ruban adhésif"
+    },
+    {
+      "id": "kreide",
+      "de": "Kreide",
+      "fr": "Craie"
+    },
+    {
+      "id": "papier",
+      "de": "Papier",
+      "fr": "Papier"
+    },
+    {
+      "id": "stifte",
+      "de": "Stifte",
+      "fr": "Crayons"
+    },
+    {
+      "id": "knete",
+      "de": "Knete",
+      "fr": "Pâte à modeler"
+    },
+    {
+      "id": "waescheklammern",
+      "de": "Wäscheklammern",
+      "fr": "Pinces à linge"
+    },
+    {
+      "id": "pinzette",
+      "de": "Pinzette",
+      "fr": "Pince à épiler / pincette"
+    },
+    {
+      "id": "perlen",
+      "de": "Perlen",
+      "fr": "Perles"
+    },
+    {
+      "id": "schere",
+      "de": "Schere",
+      "fr": "Ciseaux"
+    },
+    {
+      "id": "becher",
+      "de": "Becher",
+      "fr": "Gobelets"
+    },
+    {
+      "id": "loeffel",
+      "de": "Löffel",
+      "fr": "Cuillère"
+    },
+    {
+      "id": "zeitung",
+      "de": "Zeitung",
+      "fr": "Journal"
+    },
+    {
+      "id": "wuerfel",
+      "de": "Spielwürfel",
+      "fr": "Dé"
+    },
+    {
+      "id": "bildkarten",
+      "de": "Bildkarten",
+      "fr": "Cartes illustrées"
+    },
+    {
+      "id": "trommel",
+      "de": "Trommel / Klanginstrument",
+      "fr": "Tambourin / instrument"
+    },
+    {
+      "id": "musik",
+      "de": "Musik",
+      "fr": "Musique"
+    },
+    {
+      "id": "decke",
+      "de": "Decke",
+      "fr": "Couverture"
+    },
+    {
+      "id": "stuhl",
+      "de": "Stuhl",
+      "fr": "Chaise"
+    },
+    {
+      "id": "tisch",
+      "de": "Tisch",
+      "fr": "Table"
+    },
+    {
+      "id": "spiegel",
+      "de": "Spiegel",
+      "fr": "Miroir"
+    },
+    {
+      "id": "fuehlsaeckchen",
+      "de": "Fühlsäckchen",
+      "fr": "Sac à toucher"
+    },
+    {
+      "id": "seifenblasen",
+      "de": "Seifenblasen",
+      "fr": "Bulles de savon"
+    },
+    {
+      "id": "pipette",
+      "de": "Pipette",
+      "fr": "Pipette"
+    },
+    {
+      "id": "schnuersenkel",
+      "de": "Schnürsenkel / Schnürkarte",
+      "fr": "Lacets / carte à lacer"
+    },
+    {
+      "id": "knoepfe",
+      "de": "Knopfleiste / Kleidung",
+      "fr": "Boutons / vêtements"
+    },
+    {
+      "id": "kuscheltier",
+      "de": "Kuscheltier",
+      "fr": "Peluche"
+    },
+    {
+      "id": "augenbinde",
+      "de": "Augenbinde",
+      "fr": "Bandeau pour les yeux"
+    },
+    {
+      "id": "sanduhr",
+      "de": "Sanduhr / Timer",
+      "fr": "Sablier / minuteur"
+    },
+    {
+      "id": "tafel",
+      "de": "Tafel",
+      "fr": "Tableau"
+    },
+    {
+      "id": "pfeilkarten",
+      "de": "Pfeilkarten",
+      "fr": "Cartes flèches"
+    },
+    {
+      "id": "keilmatte",
+      "de": "Keilmatte / schiefe Ebene",
+      "fr": "Plan incliné"
+    },
+    {
+      "id": "weichbodenmatte",
+      "de": "Weichbodenmatte",
+      "fr": "Gros tapis de réception"
+    },
+    {
+      "id": "schaukel",
+      "de": "Schaukel / Hängematte",
+      "fr": "Balançoire / hamac"
+    },
+    {
+      "id": "wackelbrett",
+      "de": "Wackelbrett / Therapiekreisel",
+      "fr": "Plateau d’équilibre / toupie"
+    },
+    {
+      "id": "pedalo",
+      "de": "Pedalo / Stelzen",
+      "fr": "Pédalo / échasses"
+    },
+    {
+      "id": "koordinationsleiter",
+      "de": "Koordinationsleiter",
+      "fr": "Échelle de coordination"
+    },
+    {
+      "id": "medizinball",
+      "de": "Medizinball",
+      "fr": "Médecine-ball"
+    },
+    {
+      "id": "besteck",
+      "de": "Besteck",
+      "fr": "Couverts"
+    },
+    {
+      "id": "schraubglaeser",
+      "de": "Schraubgläser / Dosen",
+      "fr": "Bocaux et boîtes à vis"
+    },
+    {
+      "id": "lineal",
+      "de": "Lineal",
+      "fr": "Règle"
+    },
+    {
+      "id": "kleber",
+      "de": "Kleber",
+      "fr": "Colle"
+    },
+    {
+      "id": "sensorikwanne",
+      "de": "Sensorikwanne (Reis, Linsen)",
+      "fr": "Bac sensoriel (riz, lentilles)"
+    },
+    {
+      "id": "stifthalter",
+      "de": "Griffhilfe für Stifte",
+      "fr": "Embout ergonomique pour crayon"
+    },
+    {
+      "id": "muenzen",
+      "de": "Münzen / Spielchips",
+      "fr": "Pièces / jetons"
+    }
+  ],
+  "places": [
+    {
+      "id": "turnhalle",
+      "de": "Turnhalle / Therapieraum",
+      "fr": "Salle de motricité"
+    },
+    {
+      "id": "klassenzimmer",
+      "de": "Klassenzimmer",
+      "fr": "Salle de classe"
+    },
+    {
+      "id": "zuhause",
+      "de": "Zuhause",
+      "fr": "À la maison"
+    },
+    {
+      "id": "draussen",
+      "de": "Draußen",
+      "fr": "Dehors"
+    }
+  ],
+  "phases": [
+    {
+      "id": "einstieg",
+      "de": "Einstieg",
+      "fr": "Mise en route"
+    },
+    {
+      "id": "hauptteil",
+      "de": "Hauptteil",
+      "fr": "Cœur de séance"
+    },
+    {
+      "id": "abschluss",
+      "de": "Abschluss",
+      "fr": "Retour au calme"
+    }
+  ],
+  "settings": [
+    {
+      "id": "einzel",
+      "de": "Einzeln",
+      "fr": "Individuel"
+    },
+    {
+      "id": "gruppe",
+      "de": "Gruppe",
+      "fr": "Groupe"
+    },
+    {
+      "id": "partner",
+      "de": "Zu zweit",
+      "fr": "En binôme"
+    }
+  ],
+  "illustration": {
+    "poses": [
+      "stehen",
+      "arme_hoch",
+      "einbein",
+      "balancieren",
+      "gehen",
+      "laufen",
+      "springen",
+      "huepfen_einbein",
+      "krabbeln",
+      "robben",
+      "baerengang",
+      "krebsgang",
+      "schubkarre",
+      "sitzen_boden",
+      "schneidersitz",
+      "sitzen_tisch",
+      "knien",
+      "bauchlage_flieger",
+      "rueckenlage",
+      "rollen",
+      "werfen",
+      "fangen",
+      "kicken",
+      "sitzball",
+      "hocke",
+      "dehnen",
+      "partner",
+      "malen_tisch",
+      "schneiden",
+      "faedeln",
+      "greifen",
+      "atmen",
+      "klatschen",
+      "trommeln",
+      "entspannt_liegen",
+      "rollbrett_bauch",
+      "klettern",
+      "tanzen",
+      "planke",
+      "vierfuessler_diagonal",
+      "bauchlage_ruhig",
+      "statue",
+      "ziehen",
+      "schieben",
+      "tragen",
+      "seilspringen",
+      "drehen",
+      "massage_duo",
+      "malen_wand",
+      "anziehen",
+      "essen"
+    ],
+    "motions": [
+      "none",
+      "bounce",
+      "forward",
+      "rotate",
+      "wave",
+      "breath"
+    ],
+    "note": "props = Material-IDs aus 'materials' (ohne 'ohne'). Der Renderer platziert sie automatisch je nach Pose (Füße, Hände, Boden, Tisch, Wand)."
+  }
+}

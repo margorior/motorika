@@ -105,28 +105,32 @@ export async function exportAccountData(t: Dictionary = getDictionary()): Promis
   const user = auth.user;
   if (!user) return { ok: false, error: t.app.unauthorized };
 
-  const [profile, consents, generations, usage] = await Promise.all([
+  const [profile, consents, generations, childProfiles] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     supabase.from("consent_events").select("kind, version, created_at").order("created_at"),
     supabase
       .from("generations")
       .select("id, kind, title, input, output, is_template, created_at, expires_at")
       .order("created_at", { ascending: false }),
-    supabase.from("ai_usage").select("kind, created_at").order("created_at", { ascending: false }),
+    supabase
+      .from("child_profiles")
+      .select("id, pseudonym, data, recent_exercises, created_at, updated_at")
+      .order("updated_at", { ascending: false }),
   ]);
-  if (profile.error || consents.error || generations.error || usage.error) {
+  if (profile.error || consents.error || generations.error || childProfiles.error) {
     return { ok: false, error: t.app.datenschutz.exportError };
   }
 
   const payload = {
     format: "motorika-export",
-    version: 1,
+    version: 2,
     exported_at: new Date().toISOString(),
     account: { id: user.id, email: user.email ?? null, created_at: user.created_at },
     profile: profile.data ?? null,
     consent_events: consents.data ?? [],
     generations: generations.data ?? [],
-    ai_usage_last_30_days: usage.data ?? [],
+    // pseudonymisierte Kinderprofile (nur Kürzel)
+    child_profiles: childProfiles.data ?? [],
   };
   return {
     ok: true,

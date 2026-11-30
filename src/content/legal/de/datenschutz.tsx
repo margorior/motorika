@@ -2,8 +2,7 @@ import Link from "next/link";
 import { Placeholder, Prose } from "@/components/ui/prose";
 
 // Datenschutzerklärung – Vorlage für Luxemburg (DSGVO, CNPD).
-// Alle Platzhalter vor dem Livegang ersetzen und den tatsächlich genutzten
-// KI-Anbieter (Anthropic oder AWS Bedrock) eintragen. Keine Rechtsberatung.
+// Alle Platzhalter vor dem Livegang ersetzen. Keine Rechtsberatung.
 
 export default function DatenschutzDe() {
   return (
@@ -44,7 +43,8 @@ export default function DatenschutzDe() {
         </li>
         <li>
           <strong>Profi-Bereich – Inhalte über Klient:innen:</strong> Gibt eine Fachkraft Angaben
-          zu einem Kind ein (z. B. Alter, Förderziele, Beobachtungen), ist die Fachkraft bzw. ihre
+          zu einem Kind ein (z. B. Alter, Schwierigkeiten, Förderziele, Beobachtungen) oder speichert
+          ein Kinderprofil, ist die Fachkraft bzw. ihre
           Einrichtung Verantwortliche. Wir verarbeiten diese Angaben ausschließlich in ihrem
           Auftrag als Auftragsverarbeiter nach Art. 28 DSGVO auf Grundlage eines
           Auftragsverarbeitungsvertrags. Fragen zu diesen Daten richten Eltern bitte an die
@@ -90,35 +90,45 @@ export default function DatenschutzDe() {
         E-Mail-Adresse.
       </p>
 
-      <h2>5. Eingaben, Ergebnisse und KI-Verarbeitung</h2>
+      <h2>5. Kinderprofil, Vorschläge und gespeicherte Ergebnisse</h2>
       <p>
-        Wenn Sie ein Werkzeug nutzen (z. B. Stundenplaner, Arbeitsblattgenerator,
-        Dokumentation), werden Ihre Eingaben an ein KI-Modell gesendet, das daraus einen
-        Vorschlag erstellt. Dabei gilt:
+        Im Profi-Bereich beschreiben Sie ein Kind über ein Formular mit Auswahlfeldern (Alter,
+        Schwierigkeiten, Förderziele mit aktuellem Stand, Besonderheiten, Thema und Rahmen der
+        Stunde). Daraus erstellt der <strong>Motorika-Assistent</strong> Vorschläge (Übungen,
+        Förderstunde, Arbeitsblätter, Material, Hausaufgaben, Berichte). Dabei gilt:
       </p>
       <ul>
         <li>
+          <strong>Berechnung im Browser:</strong> Der Motorika-Assistent ist ein regelbasiertes
+          Programm, das vollständig in Ihrem Browser auf der mitgelieferten Übungsbibliothek
+          rechnet. Für die Vorschläge werden Ihre Angaben an niemanden übermittelt – auch nicht
+          an uns.
+        </li>
+        <li>
           <strong>Kürzel statt Namen:</strong> Bitte geben Sie keine Namen, Geburtsdaten,
-          Adressen, Schulnamen oder sonstige identifizierende Angaben ein. Für die Dokumentation
-          ist ausschließlich ein Kürzel vorgesehen.
+          Adressen, Schulnamen oder sonstige identifizierende Angaben ein. Für ein Kind ist
+          ausschließlich ein Kürzel aus Initialen vorgesehen (z. B. „K.M.“).
         </li>
         <li>
-          <strong>Automatischer Filter:</strong> Vor jeder KI-Anfrage entfernt unsere
-          Server-Funktion in Frankfurt automatisch erkennbare E-Mail-Adressen, Telefonnummern, Datumsangaben,
-          luxemburgische Matrikelnummern, IBAN und typische Namensangaben und informiert Sie
-          darüber.
+          <strong>Gespeicherte Kinderprofile:</strong> Nur wenn Sie ein Profil ausdrücklich
+          speichern, werden das Kürzel und die Formularangaben (pseudonymisierte, gesundheitsbezogene
+          Angaben im Sinne von Art. 9 DSGVO) sowie die zuletzt vorgeschlagenen Übungen in Ihrem
+          Konto gespeichert, damit Sie das Profil in der nächsten Sitzung wiederverwenden können.
+          Nur Sie haben Zugriff darauf. Sie können jedes Profil jederzeit ändern oder löschen.
         </li>
         <li>
-          <strong>Kein Training:</strong> Ihre Eingaben und Ergebnisse werden nicht zum Training
-          von KI-Modellen verwendet.
+          <strong>Freitext-Notizen:</strong> Notizen (z. B. Beobachtungen in einem Bericht)
+          werden vor dem Speichern in Ihrem Browser automatisch auf erkennbare E-Mail-Adressen,
+          Telefonnummern, Datumsangaben, luxemburgische Matrikelnummern, IBAN und typische
+          Namensangaben geprüft; diese werden entfernt, und Sie erhalten einen Hinweis.
         </li>
         <li>
-          <strong>Keine Protokollierung:</strong> Wir speichern Eingaben nicht in Protokollen.
-          Gespeichert werden Ergebnisse nur in Ihrem Verlauf, den nur Sie einsehen können.
+          <strong>Verlauf:</strong> Ergebnisse werden nur gespeichert, wenn Sie dies wählen, und
+          sind nur für Sie sichtbar.
         </li>
         <li>
-          <strong>Nutzungszähler:</strong> Um Missbrauch und Kosten zu begrenzen, zählen wir die
-          Anzahl Ihrer KI-Anfragen pro Tag (nur Zeitpunkt und Werkzeug, ohne Inhalte).
+          <strong>Demo-Modus:</strong> Ohne Konto werden gespeicherte Kinderprofile ausschließlich
+          im lokalen Speicher Ihres Browsers abgelegt und nicht übertragen.
         </li>
       </ul>
       <p>
@@ -126,15 +136,9 @@ export default function DatenschutzDe() {
         Angaben über Klient:innen verarbeiten, die Gesundheitsdaten sein können (Art. 9 DSGVO),
         handeln wir als Auftragsverarbeiter nach Art. 28 DSGVO; die Rechtsgrundlage liegt bei
         der verantwortlichen Fachkraft (typischerweise Art. 9 Abs. 2 lit. h in Verbindung mit
-        Abs. 3 DSGVO, Verarbeitung durch Personen, die dem Berufsgeheimnis unterliegen).
-      </p>
-      <p>
-        KI-Anfragen werden über eine Server-Funktion von Supabase (Edge Function) in der Region
-        Frankfurt (eu-central-1) abgewickelt; nur dort liegen die Zugangsschlüssel zum
-        KI-Modell. Das KI-Modell (Claude) wird in dieser Installation genutzt über:{" "}
-        <Placeholder>[AWS BEDROCK, REGION EU-CENTRAL-1 (FRANKFURT) – ODER – ANTHROPIC API]</Placeholder>
-        . KI-Ergebnisse können fehlerhaft sein und müssen fachlich geprüft werden; sie sind
-        keine Diagnose.
+        Abs. 3 DSGVO, Verarbeitung durch Personen, die dem Berufsgeheimnis unterliegen). Die
+        Vorschläge sind fachliche Anregungen, keine Diagnose, und werden von der Fachkraft
+        geprüft und angepasst.
       </p>
 
       <h2>6. Empfänger und Auftragsverarbeiter</h2>
@@ -144,19 +148,9 @@ export default function DatenschutzDe() {
       </p>
       <ul>
         <li>
-          <strong>Supabase</strong> (Supabase Inc., USA) – Datenbank, Anmeldung und
-          Server-Funktion für KI-Anfragen. Speicher- und Verarbeitungsort: Rechenzentrum in der EU
-          (Frankfurt am Main, Region eu-central-1).
-        </li>
-        <li>
-          <strong>KI-Verarbeitung</strong> – je nach Einrichtung eine der folgenden Varianten:
-          <ul>
-            <li>
-              Amazon Web Services EMEA SARL, 38 Avenue John F. Kennedy, L-1855 Luxemburg –
-              Amazon Bedrock in der Region eu-central-1 (Frankfurt), oder
-            </li>
-            <li>Anthropic PBC, San Francisco, USA – Claude API.</li>
-          </ul>
+          <strong>Supabase</strong> (Supabase Inc., USA) – Datenbank und Anmeldung.
+          Speicher- und Verarbeitungsort: Rechenzentrum in der EU (Frankfurt am Main, Region
+          eu-central-1).
         </li>
         <li>
           <strong>Hosting der statischen Website:</strong> GitHub Inc., USA (GitHub Pages),
@@ -172,12 +166,11 @@ export default function DatenschutzDe() {
       <h2>7. Übermittlung in Drittländer</h2>
       <p>
         Wir speichern Ihre Daten in der EU. Einige Dienstleister haben ihren Sitz in den USA
-        (z. B. GitHub Inc. für die Auslieferung der Website, Supabase Inc., Anthropic PBC). Soweit dabei eine Übermittlung oder ein Zugriff
+        (GitHub Inc. für die Auslieferung der Website, Supabase Inc.). Soweit dabei eine Übermittlung oder ein Zugriff
         aus einem Drittland möglich ist, stützen wir diese auf einen Angemessenheitsbeschluss
         der EU-Kommission (EU-US Data Privacy Framework, sofern der Anbieter zertifiziert ist)
-        oder auf Standardvertragsklauseln nach Art. 46 Abs. 2 lit. c DSGVO. Bei Nutzung von
-        Amazon Bedrock in der Region Frankfurt erfolgt die KI-Verarbeitung in der EU. Eine
-        Kopie der Garantien erhalten Sie auf Anfrage.
+        oder auf Standardvertragsklauseln nach Art. 46 Abs. 2 lit. c DSGVO. Eine Kopie der
+        Garantien erhalten Sie auf Anfrage.
       </p>
 
       <h2>8. Speicherdauer</h2>
@@ -193,7 +186,10 @@ export default function DatenschutzDe() {
           <strong>Konto, Profil und Bestätigungen:</strong> bis zur Löschung Ihres Kontos.
         </li>
         <li>
-          <strong>Nutzungszähler der KI-Anfragen:</strong> 30 Tage.
+          <strong>Gespeicherte Kinderprofile:</strong> werden automatisch gelöscht, wenn sie
+          länger als die eingestellte Aufbewahrungsdauer (30, 90 oder 365 Tage) nicht benutzt
+          wurden – gezählt ab der letzten Nutzung oder Änderung. Sie können jedes Profil jederzeit
+          selbst löschen; mit Ihrem Konto werden alle Profile gelöscht.
         </li>
         <li>
           Gesetzliche Aufbewahrungspflichten (z. B. für Rechnungen nach Einführung des Abos)
@@ -212,7 +208,9 @@ export default function DatenschutzDe() {
         Tracking-Dienste und keine Dienste von Drittanbietern im Browser. Wählen Sie eine
         Sprache, speichern wir diese Wahl ebenfalls im lokalen Speicher Ihres Browsers, damit die
         Website beim nächsten Besuch in Ihrer Sprache erscheint; Cookies werden dafür nicht
-        verwendet. Darüber hinaus wird im Elternbereich nichts gespeichert.
+        verwendet. Im Demo-Modus des Profi-Bereichs werden Kinderprofile, die Sie ausdrücklich
+        speichern, nur im lokalen Speicher Ihres Browsers abgelegt. Darüber hinaus wird im
+        Elternbereich nichts gespeichert.
       </p>
 
       <h2>10. Schriftarten</h2>
@@ -235,7 +233,8 @@ export default function DatenschutzDe() {
       </ul>
       <p>
         Im <strong>Datenschutz-Center</strong> des Profi-Bereichs können Sie jederzeit selbst
-        alle Ihre Daten als Datei exportieren (Art. 20), die Aufbewahrungsdauer festlegen und Ihr
+        alle Ihre Daten einschließlich der gespeicherten Kinderprofile als Datei exportieren
+        (Art. 20), die Aufbewahrungsdauer festlegen und Ihr
         Konto mit allen Inhalten endgültig löschen (Art. 17). Für alle weiteren Anliegen
         schreiben Sie uns an <Placeholder>[E-MAIL]</Placeholder>. Wir antworten innerhalb eines
         Monats.
@@ -262,9 +261,9 @@ export default function DatenschutzDe() {
       <p>
         Wir schützen Ihre Daten durch technische und organisatorische Maßnahmen, unter anderem:
         verschlüsselte Übertragung (HTTPS), Speicherung in der EU, strikte Zugriffsregeln in der
-        Datenbank (jede Fachkraft sieht ausschließlich eigene Daten), automatische Entfernung
-        von Kontaktdaten vor KI-Anfragen, keine Protokollierung von Eingaben, Begrenzung der
-        Anfragen pro Tag und restriktive Sicherheitseinstellungen des Browsers.
+        Datenbank (jede Fachkraft sieht ausschließlich eigene Daten), Berechnung der Vorschläge
+        im Browser ohne Übermittlung, automatische Entfernung von Kontaktdaten aus Notizen vor
+        dem Speichern, Kürzel statt Namen und restriktive Sicherheitseinstellungen des Browsers.
       </p>
 
       <h2>14. Kinder</h2>

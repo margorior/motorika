@@ -1,7 +1,6 @@
-import { Motif } from "@/components/motif";
 import { fitFontSize, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
-import { CutRect, Page, Scissors, TextLines, type Ctx } from "../shared";
+import { CutRect, Page, Pic, Scissors, TextLines, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["domino"];
 
@@ -67,13 +66,16 @@ export function DominoLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
               r={r(tileH * 0.38)}
               fill={ctx.color ? p.softAccent : p.paper}
             />
-            <Motif
-              name={next.motif}
-              x={r(x + tileH * 1.5 - ms / 2)}
-              y={r(y + tileH / 2 - ms / 2)}
+            <Pic
+              motif={next.motif}
+              illu={next.illu}
+              x={x + tileH * 1.5 - ms / 2}
+              y={y + tileH / 2 - ms / 2}
               size={r(ms)}
               color={stroke}
               strokeWidth={1.5}
+              ctx={ctx}
+              scale={1.55}
             />
           </g>
         );

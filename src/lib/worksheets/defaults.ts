@@ -1,10 +1,9 @@
-import { guessMotif } from "@/lib/motifs";
+import { guessMotif, type MotifKey } from "@/lib/motifs";
 import type { WorksheetText, WorksheetType } from "./types";
 
-// Standardtexte (ohne KI) – Deutsch und Französisch. Kindgerechte Arbeitsaufträge
+// Texte der Arbeitsblätter – Deutsch und Französisch. Kindgerechte Arbeitsaufträge
 // (Du-Form bzw. Tutoiement) + Hinweis für die Fachkraft (Sie-Form bzw. Vouvoiement).
-// Achtung: Diese Datei wird unverändert in die Edge Function kopiert
-// (scripts/sync-edge-shared.mjs) → keine Importe aus @/lib/i18n.
+// Titel = Blattart + Thema (aus templates.themes), Motiv passend zum Thema.
 
 type Lang = "de" | "fr";
 type BaseText = { title: string; instruction: string; tip: string };
@@ -109,7 +108,7 @@ const BASE_FR: Record<WorksheetType, BaseText> = {
   },
 };
 
-/** Typisches Förderziel je Blatt-Typ (Deutsch; auch Kontext für die KI-Prompts). */
+/** Typisches Förderziel je Blatt-Typ (Deutsch). */
 export const WORKSHEET_TYPE_GOALS: Record<WorksheetType, string> = {
   schwung: "Flüssige, rhythmische Linienführung als Vorbereitung der Schreibbewegung (Graphomotorik)",
   nachfahren: "Auge-Hand-Koordination und kontrollierte Stiftführung",
@@ -147,4 +146,34 @@ export function defaultWorksheetText(type: WorksheetType, topic?: string, lang: 
     motif: guessMotif(cleanTopic, "star"),
     tip: base.tip,
   };
+}
+
+/** Motiv (Symbol) je Thema der Bibliothek (templates.themes). */
+const THEME_MOTIFS: Record<string, MotifKey> = {
+  dschungel: "leaf",
+  piraten: "ship",
+  weltraum: "rocket",
+  zoo: "panda",
+  zirkus: "tent",
+  bauernhof: "carrot",
+  unterwasser: "fish",
+  ritter: "castle",
+  winter: "snowflake",
+  maerchenwald: "crown",
+  dinosaurier: "dino",
+  baustelle: "house",
+};
+
+export function themeMotif(themeId: string | null | undefined, fallback: MotifKey = "star"): MotifKey {
+  return (themeId && THEME_MOTIFS[themeId]) || fallback;
+}
+
+/** Text eines Arbeitsblatts aus Blattart und Thema (ohne Thema: neutraler Titel). */
+export function worksheetTextFor(
+  type: WorksheetType,
+  theme: { id: string; name: string } | null,
+  lang: Lang = "de",
+): WorksheetText {
+  const base = defaultWorksheetText(type, theme?.name, lang);
+  return theme ? { ...base, motif: themeMotif(theme.id, base.motif) } : { ...base, motif: "star" };
 }

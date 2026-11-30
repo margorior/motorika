@@ -3,14 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-library.mjs",
     "dev": "next dev",
-    "edge:sync": "node scripts/sync-edge-shared.mjs",
-    "prebuild": "node scripts/sync-edge-shared.mjs",
+    "build:library": "node scripts/build-library.mjs",
+    "validate:library": "node scripts/validate-library.mjs",
+    "check-engine": "node scripts/build-library.mjs && node --experimental-strip-types --no-warnings scripts/check-engine.mjs",
+    "prebuild": "node scripts/validate-library.mjs && node scripts/build-library.mjs",
     "build": "next build",
     "postbuild": "node scripts/fix-export-segments.mjs",
     "serve:out": "node scripts/serve-out.mjs",
-    "lint": "eslint",
-    "db:seed-sql": "node scripts/generate-seed.mjs"
+    "prelint": "node scripts/build-library.mjs",
+    "lint": "eslint"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

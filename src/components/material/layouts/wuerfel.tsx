@@ -1,7 +1,6 @@
-import { Motif } from "@/components/motif";
 import { fitFontSize, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
-import { A4, Page, Scissors, TextLines, cutStroke, foldStroke, type Ctx } from "../shared";
+import { A4, Page, Pic, Scissors, TextLines, cutStroke, foldStroke, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["wuerfel"];
 
@@ -106,7 +105,7 @@ export function WuerfelLayout({ content, ctx }: { content: Content; ctx: Ctx }) 
             <rect x={r(fx)} y={r(fy)} width={S} height={S} {...foldStroke(ctx)} fill={p.paper} />
             <circle cx={r(fx + S / 2)} cy={r(fy + 19)} r={12.5} fill={ctx.color ? (i % 2 ? p.softAccent : p.softPrimary) : p.paper} />
             {face ? (
-              <Motif name={face.motif} x={r(fx + S / 2 - 9)} y={r(fy + 10)} size={18} color={ctx.color ? p.primary : p.ink} strokeWidth={1.5} />
+              <Pic motif={face.motif} illu={face.illu} x={fx + S / 2 - 9} y={fy + 10} size={18} color={ctx.color ? p.primary : p.ink} strokeWidth={1.5} ctx={ctx} scale={1.75} />
             ) : null}
             <TextLines
               lines={lines}

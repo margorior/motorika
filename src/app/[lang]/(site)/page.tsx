@@ -2,16 +2,15 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  ClipboardList,
   Dices,
   FileText,
+  LibraryBig,
   Lock,
   PenLine,
+  Search,
   Server,
   ShieldCheck,
   Sparkles,
-  Stethoscope,
-  Target,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -25,11 +24,11 @@ import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18
 import { cn } from "@/lib/cn";
 
 const FEATURE_ICONS = {
-  stunde: ClipboardList,
+  profil: UserRound,
   arbeitsblatt: PenLine,
   material: Dices,
-  foerderziele: Target,
-  diagnosen: Stethoscope,
+  bibliothek: LibraryBig,
+  suche: Search,
   dokumentation: FileText,
 } as const;
 
@@ -135,7 +134,7 @@ export default async function LandingPage({ params }: LangPageProps) {
                   ))}
                 </ol>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {[t.app.stunde.sections.differenzierung, t.app.stunde.sections.beobachtung, t.app.stunde.sections.hausaufgabe].map(
+                  {L.heroCardChips.map(
                     (s) => (
                       <Badge key={s} tone="outline">
                         {s}

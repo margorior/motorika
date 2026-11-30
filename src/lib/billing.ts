@@ -5,8 +5,8 @@ import type { Profile } from "@/lib/supabase/types";
  * Zugriff auf Profi-Funktionen (Anzeige im Browser).
  *
  * Testphase: NEXT_PUBLIC_PRO_GATE_ENABLED nicht gesetzt → alle angemeldeten
- * Personen haben Zugriff. Die eigentliche Prüfung für KI-Anfragen erfolgt
- * serverseitig in der Edge Function (Secret PRO_GATE_ENABLED + profiles.plan).
+ * Personen haben Zugriff. Der Datenzugriff selbst ist über Row Level Security
+ * auf eigene Daten begrenzt (profiles.plan für eine spätere Abo-Prüfung).
  *
  * Erweiterungspunkt Bezahlung (z. B. Stripe):
  *   1. Checkout über eine weitere Edge Function erstellen,

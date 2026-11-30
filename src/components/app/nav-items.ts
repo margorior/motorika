@@ -1,13 +1,13 @@
 import {
-  ClipboardList,
   Dices,
   FileText,
   History,
   LayoutDashboard,
+  LibraryBig,
   PenLine,
+  Search,
   ShieldCheck,
-  Stethoscope,
-  Target,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
@@ -19,11 +19,11 @@ export type NavItem = { path: string; key: NavKey; icon: LucideIcon; exact?: boo
 
 export const TOOL_ITEMS: NavItem[] = [
   { path: "/app", key: "dashboard", icon: LayoutDashboard, exact: true },
-  { path: "/app/stunde", key: "stunde", icon: ClipboardList },
+  { path: "/app/profil", key: "profil", icon: UserRound },
   { path: "/app/arbeitsblatt", key: "arbeitsblatt", icon: PenLine },
   { path: "/app/material", key: "material", icon: Dices },
-  { path: "/app/foerderziele", key: "foerderziele", icon: Target },
-  { path: "/app/diagnosen", key: "diagnosen", icon: Stethoscope },
+  { path: "/app/bibliothek", key: "bibliothek", icon: LibraryBig },
+  { path: "/app/suche", key: "suche", icon: Search },
   { path: "/app/dokumentation", key: "dokumentation", icon: FileText },
 ];
 

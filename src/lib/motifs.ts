@@ -1,5 +1,5 @@
-// Feste Liste von Motiven, aus denen die KI für Arbeitsblätter und Material
-// wählt. Die Zeichnung ist deterministisch (src/components/motif.tsx).
+// Feste Liste von Motiven für Arbeitsblätter und Material (aus dem Thema
+// abgeleitet). Die Zeichnung ist deterministisch (src/components/motif.tsx).
 
 export const MOTIF_KEYS = [
   "dino",
@@ -115,7 +115,7 @@ const FR_TABLE: Array<[RegExp, MotifKey]> = [
   [frWords("puzzles?", "devinettes?", "énigmes?"), "puzzle"],
 ];
 
-/** Deutsche und französische Stichworte → Motiv, für Standardinhalte ohne KI. */
+/** Deutsche und französische Stichworte → Motiv (z. B. aus dem Namen eines Themas). */
 export function guessMotif(text: string | undefined, fallback: MotifKey = "star"): MotifKey {
   const s = (text ?? "").toLowerCase();
   for (const [re, key] of FR_TABLE) if (re.test(s)) return key;

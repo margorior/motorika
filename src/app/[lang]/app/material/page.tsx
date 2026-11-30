@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Dices } from "lucide-react";
 import { RequirePro, ToolLoading } from "@/components/app/pro-gate";
-import { MaterialLoader } from "@/components/app/tools/loaders";
+import { MaterialLoader } from "@/components/app/tools/material-loader";
 import { PageHeader } from "@/components/ui/page-header";
 import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
+import { moduleFor } from "@/lib/i18n/module";
+import { materialText } from "@/lib/i18n/modules/material";
 
 export async function generateMetadata({ params }: LangPageProps): Promise<Metadata> {
   const t = getDictionary(await langFromParams(params));
@@ -21,7 +23,7 @@ export default async function Page({ params }: LangPageProps) {
         backLabel={t.common.back}
         icon={<Dices aria-hidden className="size-5" />}
         title={t.app.material.title}
-        text={t.app.material.text}
+        text={moduleFor(materialText, lang).pageText}
       />
       <Suspense fallback={<ToolLoading />}>
         <MaterialLoader />

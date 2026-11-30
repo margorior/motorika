@@ -1,15 +1,15 @@
 import { Motif } from "@/components/motif";
 import { charsFor, fitFontSize, wrapText, r } from "@/lib/material/text";
 import type { MotifKey } from "@/lib/motifs";
-import type { MaterialContentMap } from "@/lib/material/types";
-import { MARGIN, Page, TextLines, type Ctx } from "../shared";
+import type { IlluSpec, MaterialContentMap } from "@/lib/material/types";
+import { MARGIN, Page, Pic, TextLines, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["wuerfelspiel"];
 
 const COLS = 5;
 const GAP = 5;
 
-type Cell = { kind: "start" | "field" | "goal"; text: string; motif: MotifKey; number: number };
+type Cell = { kind: "start" | "field" | "goal"; text: string; motif: MotifKey; illu?: IlluSpec; number: number };
 
 export function WuerfelspielLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
   const { p, font, t } = ctx;
@@ -30,7 +30,7 @@ export function WuerfelspielLayout({ content, ctx }: { content: Content; ctx: Ct
 
   const cells: Cell[] = [
     { kind: "start", text: t.app.material.start, motif: "footprints", number: 0 },
-    ...fields.map((f, i) => ({ kind: "field" as const, text: f.text, motif: f.motif, number: i + 1 })),
+    ...fields.map((f, i) => ({ kind: "field" as const, text: f.text, motif: f.motif, illu: f.illu, number: i + 1 })),
     { kind: "goal", text: t.app.material.goal_, motif: "crown", number: fields.length + 1 },
   ];
   const rows = Math.ceil(cells.length / COLS);
@@ -108,7 +108,7 @@ export function WuerfelspielLayout({ content, ctx }: { content: Content; ctx: Ct
             </g>
           );
         }
-        const showMotif = cell.number % 3 === 1;
+        const showMotif = Boolean(cell.illu) || cell.number % 3 === 1;
         const maxLines = showMotif ? Math.max(2, textLinesMax - 1) : textLinesMax;
         const text = fitFontSize(cell.text, cellW - 5, maxLines, 4, 3.2);
         return (
@@ -127,13 +127,16 @@ export function WuerfelspielLayout({ content, ctx }: { content: Content; ctx: Ct
               {cell.number}
             </text>
             {showMotif ? (
-              <Motif
-                name={cell.motif}
-                x={r(x + cellW - 10.5)}
-                y={r(y + 2)}
+              <Pic
+                motif={cell.motif}
+                illu={cell.illu}
+                x={x + cellW - 10.5}
+                y={y + 2}
                 size={8.5}
                 color={stroke}
                 strokeWidth={1.7}
+                ctx={ctx}
+                scale={1.4}
               />
             ) : null}
             <TextLines

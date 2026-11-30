@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { DashboardPrompt } from "@/components/app/dashboard-prompt";
 import { TOOL_ITEMS } from "@/components/app/nav-items";
 import { RequirePro } from "@/components/app/pro-gate";
 import { DashboardGreeting, RecentGenerations } from "@/components/app/recent-generations";
+import { SavedProfiles } from "@/components/app/profile/saved-profiles";
 import { IsoRoom } from "@/components/site/iso-room";
 import { SoftDots } from "@/components/ui/soft-dots";
-import { AI_ENABLED } from "@/lib/config";
 import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: LangPageProps): Promise<Metadata> {
@@ -36,7 +35,7 @@ export default async function DashboardPage({ params }: LangPageProps) {
           />
         </section>
 
-        <DashboardPrompt aiEnabled={AI_ENABLED} />
+        <SavedProfiles />
 
         <section aria-labelledby="tools-title" className="no-print">
           <h2 id="tools-title" className="mb-3 text-lg font-extrabold">

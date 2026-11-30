@@ -1,4 +1,4 @@
-// Serverseitiger PII-Filter: läuft vor JEDER KI-Anfrage.
+// PII-Filter im Browser: läuft vor dem Speichern freier Notizen.
 // Erkennt und maskiert E-Mail-Adressen, Telefonnummern, Datumsangaben
 // (mögliche Geburtsdaten), luxemburgische Matrikelnummern (13 Ziffern),
 // IBANs und typische Namensnennungen („heißt Lea“, „Name: …“).

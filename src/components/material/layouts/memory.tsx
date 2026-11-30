@@ -1,7 +1,7 @@
 import { Motif } from "@/components/motif";
 import { charsFor, fitFontSize, fitText, r } from "@/lib/material/text";
 import type { MaterialContentMap } from "@/lib/material/types";
-import { CutRect, Page, Scissors, TextLines, type Ctx } from "../shared";
+import { CutRect, Page, Pic, Scissors, TextLines, type Ctx } from "../shared";
 
 type Content = MaterialContentMap["memory"];
 
@@ -52,13 +52,16 @@ export function MemoryLayout({ content, ctx }: { content: Content; ctx: Ctx }) {
                 r={11.5}
                 fill={ctx.color ? ((i % pairs.length) % 2 === 0 ? p.softPrimary : p.softAccent) : p.softPrimary}
               />
-              <Motif
-                name={card.motif}
-                x={r(x + CARD / 2 - 8.5)}
-                y={r(y + 7.5)}
+              <Pic
+                motif={card.motif}
+                illu={card.illu}
+                x={x + CARD / 2 - 8.5}
+                y={y + 7.5}
                 size={17}
                 color={ctx.color ? p.primary : p.ink}
                 strokeWidth={1.5}
+                ctx={ctx}
+                scale={1.7}
               />
               <TextLines
                 lines={label.lines}
