@@ -92,7 +92,7 @@ Der erste Deploy auf GitHub Pages läuft genau so – solange keine Repository-V
 ## Supabase einrichten
 
 1. Projekt auf [supabase.com](https://supabase.com) anlegen – **Region: Central EU (Frankfurt) / eu-central-1**.
-2. Schema anlegen: im **SQL Editor** nacheinander `supabase/migrations/0001_init.sql`, `0002_profile_locale.sql` und `0003_remove_ai.sql` ausführen.
+2. Schema anlegen: im **SQL Editor** den gesamten Inhalt von `supabase/setup.sql` einfügen und ausführen (alle Migrationen in einer Datei, erzeugt mit `npm run build:setup-sql`).
    Alternativ mit der CLI:
    ```bash
    supabase link --project-ref <PROJECT_REF>
@@ -103,7 +103,9 @@ Der erste Deploy auf GitHub Pages läuft genau so – solange keine Repository-V
 4. **Authentication → URL Configuration**
    - *Site URL*: `https://margorior.github.io/motorika/`
    - *Redirect URLs*: `https://margorior.github.io/motorika/de/app/` und `https://margorior.github.io/motorika/fr/app/` (oder `https://margorior.github.io/motorika/**`; lokal zusätzlich `http://localhost:3000/**` und `http://localhost:4173/motorika/**`)
-5. **Authentication → Emails**: eigenen SMTP-Dienst (möglichst EU) hinterlegen, Vorlagen anpassen (zweisprachig DE/FR, z. B. über `{{ .Data.locale }}`). Bestätigungs- und Magic-Links landen auf `/<lang>/app/` und werden dort im Browser verarbeitet.
+5. **E-Mails** – der Standard-Versand von Supabase stellt nur an Team-Mitglieder des Projekts zu. Zwei Wege:
+   - *Start ohne E-Mail-Versand*: **Authentication → Sign In / Providers → Email → „Confirm email“ ausschalten**. Registrierung mit E-Mail + Passwort funktioniert dann sofort; der Login per E-Mail-Link bleibt ausgeblendet (`NEXT_PUBLIC_AUTH_EMAILS` nicht setzen).
+   - *Mit E-Mail-Versand*: **Authentication → Emails → SMTP Settings** einen eigenen Dienst (möglichst EU, z. B. Brevo) hinterlegen, „Confirm email“ wieder einschalten, Vorlagen anpassen (zweisprachig DE/FR, z. B. über `{{ .Data.locale }}`) und die Repository-Variable `NEXT_PUBLIC_AUTH_EMAILS=true` setzen. Bestätigungs- und Magic-Links landen auf `/<lang>/app/` und werden dort im Browser verarbeitet.
 6. **Project Settings → API**: „Project URL“ und „anon public“ (bzw. „publishable“) Key notieren – beide sind öffentlich, geschützt wird über RLS.
 
 ---
@@ -118,7 +120,8 @@ Der Workflow `.github/workflows/deploy.yml` baut bei jedem Push auf `main` (oder
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://<PROJECT_REF>.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon/publishable Key des Projekts |
-| `NEXT_PUBLIC_PRO_GATE_ENABLED` | optional, `true` sobald das Abo aktiv ist |
+| `NEXT_PUBLIC_PRO_GATE_ENABLED` | optional, `true` sobald das Abo aktiv ist (Startphase: kostenlos, nicht setzen) |
+| `NEXT_PUBLIC_AUTH_EMAILS` | optional, `true` sobald ein eigener SMTP-Versand eingerichtet ist (Login per E-Mail-Link) |
 
 `NEXT_PUBLIC_SITE_URL` (`https://margorior.github.io`) und `NEXT_PUBLIC_BASE_PATH` (`/motorika`) stehen fest im Workflow. Ohne die beiden Supabase-Variablen entsteht der Demo-Modus. Nach dem Setzen der Variablen den Workflow erneut ausführen (die Werte werden beim Build eingebettet).
 
@@ -205,6 +208,7 @@ src/
 - **Données :** le navigateur parle directement à **Supabase (Francfort)** avec la clé anon publique ; la sécurité repose sur la **RLS**. Profils d'enfants pseudonymisés (`child_profiles`), historique, modèles, export JSON (Art. 20), durée de conservation et suppression du compte (Art. 17) se font côté client.
 - **Variables du dépôt GitHub** (*Settings → Secrets and variables → Actions → Variables*) : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (+ optionnel `NEXT_PUBLIC_PRO_GATE_ENABLED`). Sans elles, le site est construit en **mode démo** : espace pro consultable sans login, tous les outils fonctionnent, les profils restent dans le localStorage du navigateur, l'historique n'est pas sauvegardé.
 - **Langues :** site bilingue **DE / FR** (`/de/…`, `/fr/…`), redirection de la racine selon le choix mémorisé ou la langue du navigateur, sélecteur DE | FR, textes dans `src/lib/i18n/`, bibliothèque et modèles bilingues, pages légales `src/content/legal/fr/`.
-- **Supabase :** projet en région Francfort, exécuter `0001_init.sql`, `0002_profile_locale.sql` puis `0003_remove_ai.sql`, activer `pg_cron`, Site URL `https://margorior.github.io/motorika/` et Redirect URLs `https://margorior.github.io/motorika/de/app/` et `…/fr/app/`.
+- **Supabase :** projet en région Francfort, coller et exécuter `supabase/setup.sql` dans le SQL Editor (toutes les migrations), Site URL `https://margorior.github.io/motorika/` et Redirect URLs `https://margorior.github.io/motorika/**`. Sans service d’e-mail (SMTP) : désactiver « Confirm email » (inscription immédiate par e-mail + mot de passe). Avec SMTP (ex. Brevo) : le réactiver et mettre `NEXT_PUBLIC_AUTH_EMAILS=true`.
+- **Tarif :** gratuit pour les thérapeutes pendant la phase de lancement (`NEXT_PUBLIC_PRO_GATE_ENABLED` non défini). L’abonnement (Stripe, `profiles.plan`) est prévu mais désactivé.
 - **Commandes :** `npm run validate:library`, `npm run build:library`, `npm run check-engine`, `npm run build`.
 - **RGPD :** voir `docs/DSGVO.md` (pas un avis juridique). GitHub Pages (GitHub Inc., USA) traite les adresses IP des visiteurs. Les données restent dans Supabase UE.

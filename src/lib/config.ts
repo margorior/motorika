@@ -29,6 +29,12 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/,
 /** Abo-Sperre (Testphase: aus). */
 export const PRO_GATE_ENABLED = process.env.NEXT_PUBLIC_PRO_GATE_ENABLED === "true";
 
+/**
+ * Login per E-Mail-Link anzeigen? Nur sinnvoll mit eigenem SMTP-Versand in Supabase
+ * (der Standard-Versand stellt nur an Team-Mitglieder des Supabase-Projekts zu).
+ */
+export const AUTH_EMAILS_ENABLED = process.env.NEXT_PUBLIC_AUTH_EMAILS === "true";
+
 /** Absolute URL innerhalb der Seite (für E-Mail-Links von Supabase Auth). */
 export function absoluteUrl(path: string): string {
   const origin =

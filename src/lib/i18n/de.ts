@@ -59,7 +59,7 @@ export const de = {
     pricing: "Preise",
     trust: "Datenschutz",
     login: "Anmelden",
-    register: "Kostenlos testen",
+    register: "Kostenlos registrieren",
     demo: "Demo ansehen",
     toApp: "Zum Profi-Bereich",
     impressum: "Impressum",
@@ -83,10 +83,10 @@ export const de = {
     heroTitle: "Vorbereitung in Minuten statt Stunden.",
     heroText:
       "Motorika erstellt Stundenbilder, Arbeitsblätter und Fördermaterial für Psychomotorik und Ergotherapie – praxisnah, druckfertig und datenschutzfreundlich auf Servern in der EU.",
-    heroCtaPro: "Profi-Bereich testen",
+    heroCtaPro: "Kostenloses Konto erstellen",
     heroCtaDemo: "Profi-Bereich ansehen (Demo)",
     heroCtaParents: "Übungen für Eltern",
-    heroNote: "Elternbereich kostenlos und ohne Anmeldung.",
+    heroNote: "Kostenlos für Therapeut:innen · Elternbereich ohne Anmeldung.",
     heroCardTitle: "Psychomotorikstunde · 45 Min.",
     heroCardMeta: "6 Jahre · Einzelsetting · Dyspraxie",
     heroCardPhases: [
@@ -184,7 +184,7 @@ export const de = {
     trustLink: "Mehr zum Datenschutz",
 
     pricingTitle: "Preise",
-    pricingText: "Transparent und jederzeit kündbar.",
+    pricingText: "Für Therapeut:innen in der Startphase kostenlos – ohne Kreditkarte.",
     pricingPlans: [
       {
         key: "eltern",
@@ -202,23 +202,23 @@ export const de = {
       {
         key: "pro",
         name: "Profi",
-        price: "[PREIS] €",
-        period: "pro Monat",
+        price: "0 €",
+        period: "in der Startphase",
         points: [
           "Alle Werkzeuge des Motorika-Assistenten",
           "Arbeitsblätter und Material ohne Limit drucken",
           "Verlauf und Vorlagen",
           "Datenschutz-Center",
         ],
-        cta: "Kostenlos testen",
+        cta: "Kostenlos registrieren",
         href: "/registrieren",
         highlight: true,
       },
       {
         key: "team",
         name: "Team / Schule",
-        price: "[PREIS] €",
-        period: "pro Monat",
+        price: "Auf Anfrage",
+        period: "",
         points: [
           "Mehrere Fachkräfte",
           "Gemeinsame Vorlagen (geplant)",
@@ -228,10 +228,10 @@ export const de = {
         href: "/impressum",
       },
     ],
-    pricingNote: "Während der Testphase sind alle Profi-Funktionen frei zugänglich.",
+    pricingNote: "In der Startphase sind alle Profi-Funktionen kostenlos. Sollte sich das ändern, informieren wir Sie rechtzeitig vorher – es entstehen keine automatischen Kosten.",
 
     finalTitle: "Bereit für die nächste Stunde?",
-    finalText: "Testen Sie den Profi-Bereich – die erste Stunde ist in wenigen Minuten geplant.",
+    finalText: "Erstellen Sie Ihr kostenloses Konto – die erste Stunde ist in wenigen Minuten geplant.",
     heroCardChips: [
         "Anpassungen bei DCD",
         "Beobachtung",
@@ -251,7 +251,7 @@ export const de = {
     loginText: "Willkommen zurück im Profi-Bereich.",
     registerTitle: "Konto erstellen",
     registerText:
-      "Testen Sie alle Profi-Werkzeuge. Während der Testphase kostenlos.",
+      "Kostenlos für Psychomotoriker:innen und Ergotherapeut:innen – alle Profi-Werkzeuge, ohne Kreditkarte.",
     email: "E-Mail-Adresse",
     password: "Passwort",
     passwordHint: "Mindestens 10 Zeichen.",
@@ -515,7 +515,7 @@ export const de = {
       planLabel: "Ihr Tarif",
       version: "Version",
       plans: { free: "Basis", pro: "Profi" } as Record<string, string>,
-      testPhase: "Testphase: alle Funktionen freigeschaltet",
+      testPhase: "Kostenlos in der Startphase – alle Funktionen freigeschaltet",
     },
   },
 

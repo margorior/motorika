@@ -60,7 +60,7 @@ export const fr: Dictionary = {
     pricing: "Tarifs",
     trust: "Confidentialité",
     login: "Se connecter",
-    register: "Essai gratuit",
+    register: "Inscription gratuite",
     demo: "Voir la démo",
     toApp: "Vers l’espace pro",
     impressum: "Mentions légales",
@@ -84,10 +84,10 @@ export const fr: Dictionary = {
     heroTitle: "Préparer en quelques minutes, pas en quelques heures.",
     heroText:
       "Motorika prépare des plans de séance, des fiches d’exercices et du matériel pour la psychomotricité et l’ergothérapie – concrets, prêts à imprimer et respectueux de la vie privée, sur des serveurs situés dans l’UE.",
-    heroCtaPro: "Essayer l’espace pro",
+    heroCtaPro: "Créer un compte gratuit",
     heroCtaDemo: "Découvrir l’espace pro (démo)",
     heroCtaParents: "Exercices pour les parents",
-    heroNote: "Espace parents gratuit et sans inscription.",
+    heroNote: "Gratuit pour les thérapeutes · espace parents sans inscription.",
     heroCardTitle: "Séance de psychomotricité · 45 min",
     heroCardMeta: "6 ans · Séance individuelle · Dyspraxie",
     heroCardPhases: [
@@ -185,7 +185,7 @@ export const fr: Dictionary = {
     trustLink: "En savoir plus sur la confidentialité",
 
     pricingTitle: "Tarifs",
-    pricingText: "Transparents et résiliables à tout moment.",
+    pricingText: "Gratuit pour les thérapeutes pendant la phase de lancement – sans carte bancaire.",
     pricingPlans: [
       {
         key: "eltern",
@@ -203,23 +203,23 @@ export const fr: Dictionary = {
       {
         key: "pro",
         name: "Pro",
-        price: "[PREIS] €",
-        period: "par mois",
+        price: "0 €",
+        period: "pendant la phase de lancement",
         points: [
           "Tous les outils de l’assistant Motorika",
           "Fiches et matériel à imprimer sans limite",
           "Historique et modèles",
           "Centre de confidentialité",
         ],
-        cta: "Essai gratuit",
+        cta: "Inscription gratuite",
         href: "/registrieren",
         highlight: true,
       },
       {
         key: "team",
         name: "Équipe / école",
-        price: "[PREIS] €",
-        period: "par mois",
+        price: "Sur demande",
+        period: "",
         points: [
           "Plusieurs professionnels",
           "Modèles partagés (prévu)",
@@ -229,10 +229,10 @@ export const fr: Dictionary = {
         href: "/impressum",
       },
     ],
-    pricingNote: "Pendant la phase de test, toutes les fonctions pro sont accessibles librement.",
+    pricingNote: "Pendant la phase de lancement, toutes les fonctions pro sont gratuites. Si cela change, nous vous prévenons à l’avance – aucun frais automatique.",
 
     finalTitle: "Prêt pour votre prochaine séance\u00a0?",
-    finalText: "Essayez l’espace pro – votre première séance est préparée en quelques minutes.",
+    finalText: "Créez votre compte gratuit – votre première séance est préparée en quelques minutes.",
     heroCardChips: [
         "Adaptations TDC",
         "Observation",
@@ -252,7 +252,7 @@ export const fr: Dictionary = {
     loginText: "Bon retour dans votre espace pro.",
     registerTitle: "Créer un compte",
     registerText:
-      "Essayez tous les outils pro. Gratuit pendant la phase de test.",
+      "Gratuit pour les psychomotriciens et les ergothérapeutes – tous les outils pro, sans carte bancaire.",
     email: "Adresse e-mail",
     password: "Mot de passe",
     passwordHint: "Au moins 10 caractères.",
@@ -516,7 +516,7 @@ export const fr: Dictionary = {
       planLabel: "Votre formule",
       version: "Version",
       plans: { free: "Base", pro: "Pro" } as Record<string, string>,
-      testPhase: "Phase de test\u00a0: toutes les fonctions sont activées",
+      testPhase: "Gratuit pendant la phase de lancement – toutes les fonctions sont activées",
     },
   },
 

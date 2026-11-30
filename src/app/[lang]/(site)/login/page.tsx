@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { LoginForm, MagicLinkForm } from "@/components/auth/auth-forms";
 import { DemoNotice } from "@/components/auth/demo-notice";
 import { Card, CardBody } from "@/components/ui/card";
+import { AUTH_EMAILS_ENABLED } from "@/lib/config";
 import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: LangPageProps): Promise<Metadata> {
@@ -26,9 +27,11 @@ export default async function LoginPage({ params }: LangPageProps) {
             <Suspense fallback={<p className="text-muted">{t.common.loading}</p>}>
               <LoginForm />
             </Suspense>
-            <div className="border-t border-line pt-5">
-              <MagicLinkForm />
-            </div>
+            {AUTH_EMAILS_ENABLED && (
+              <div className="border-t border-line pt-5">
+                <MagicLinkForm />
+              </div>
+            )}
           </CardBody>
         </Card>
         <p className="text-center text-sm text-muted">

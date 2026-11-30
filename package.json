@@ -13,7 +13,8 @@
     "postbuild": "node scripts/fix-export-segments.mjs",
     "serve:out": "node scripts/serve-out.mjs",
     "prelint": "node scripts/build-library.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:setup-sql": "node scripts/build-setup-sql.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
