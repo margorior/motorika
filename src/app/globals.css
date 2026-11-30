@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------
+   Motorika – Look "Turnhalle"
+   ------------------------------------------------------------------------ */
+
+@theme {
+  --color-bg: #f6f7f4;
+  --color-surface: #ffffff;
+  --color-ink: #14201e;
+  --color-muted: #55625f;
+  --color-line: #dde3e0;
+  --color-line-strong: #c3ccc8;
+
+  --color-primary: #0e6b5c;
+  --color-primary-hover: #0a5247;
+  --color-primary-soft: #e3f1ee;
+
+  --color-accent: #f5b83d;
+  --color-accent-hover: #e8a724;
+  --color-accent-soft: #fdf1d6;
+  --color-accent-ink: #14201e;
+
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  --radius-card: 16px;
+  --radius-field: 12px;
+}
+
+@theme inline {
+  --font-sans: var(--nf-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--nf-bricolage), var(--nf-inter), ui-sans-serif, sans-serif;
+  --font-andika: var(--nf-andika), ui-sans-serif, sans-serif;
+  --font-druck: var(--nf-lexend), ui-sans-serif, sans-serif;
+  --font-grundschrift: var(--nf-playpen), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+/* Fließtext für Rechtstexte und Dokumente */
+.prose-motorika {
+  line-height: 1.65;
+  max-width: 72ch;
+}
+.prose-motorika h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+.prose-motorika h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-motorika p,
+.prose-motorika ul,
+.prose-motorika ol {
+  margin-bottom: 0.9rem;
+}
+.prose-motorika ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-motorika ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-motorika li {
+  margin-bottom: 0.3rem;
+}
+.prose-motorika a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-motorika strong {
+  font-weight: 600;
+}
+
+/* A4-Blätter (Arbeitsblätter, Material) */
+.a4-sheet {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(20 32 30 / 0.06),
+    0 8px 24px rgb(20 32 30 / 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.a4-sheet.landscape {
+  aspect-ratio: 297 / 210;
+}
+.a4-sheet > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------------
+   Druck
+   ------------------------------------------------------------------------ */
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@page sheet {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@page sheetlandscape {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .a4-sheet {
+    page: sheet;
+    width: 210mm;
+    height: 297mm;
+    aspect-ratio: auto;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    margin: 0 !important;
+  }
+
+  .a4-sheet.landscape {
+    page: sheetlandscape;
+    width: 297mm;
+    height: 210mm;
+  }
+
+  .print-doc {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .print-doc section,
+  .print-doc li {
+    break-inside: avoid;
+  }
+
+  .print-reset {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+}
+
+.print-only {
+  display: none;
+}

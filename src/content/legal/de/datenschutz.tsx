@@ -1,0 +1,270 @@
+import Link from "next/link";
+import { Placeholder, Prose } from "@/components/ui/prose";
+
+// Datenschutzerklärung – Vorlage für Luxemburg (DSGVO, CNPD).
+// Alle Platzhalter vor dem Livegang ersetzen und den tatsächlich genutzten
+// KI-Anbieter (Anthropic oder AWS Bedrock) eintragen. Keine Rechtsberatung.
+
+export default function DatenschutzDe() {
+  return (
+    <Prose>
+      <p>
+        Der Schutz personenbezogener Daten – besonders von Kindern – hat für uns höchste
+        Priorität. Motorika ist so gebaut, dass möglichst wenige Daten anfallen. Im Folgenden
+        informieren wir Sie nach Art. 13 und 14 der Datenschutz-Grundverordnung (DSGVO) darüber,
+        welche Daten wir verarbeiten, wofür und welche Rechte Sie haben.
+      </p>
+
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        <Placeholder>[NAME]</Placeholder>
+        <br />
+        <Placeholder>[ADRESSE]</Placeholder>
+        <br />
+        Luxemburg
+        <br />
+        E-Mail: <Placeholder>[E-MAIL]</Placeholder>
+        <br />
+        RCS Luxembourg: <Placeholder>[RCS-NUMMER]</Placeholder>
+      </p>
+      <p>
+        Datenschutzbeauftragte:r (falls benannt): <Placeholder>[NAME, E-MAIL]</Placeholder>
+      </p>
+
+      <h2>2. Überblick: zwei Bereiche, zwei Rollen</h2>
+      <ul>
+        <li>
+          <strong>Elternbereich:</strong> frei zugänglich, ohne Anmeldung. Wir erheben dort keine
+          personenbezogenen Daten über Sie oder Ihr Kind und setzen keine Cookies.
+        </li>
+        <li>
+          <strong>Profi-Bereich – Ihr Konto:</strong> Für die Kontodaten der registrierten
+          Fachkräfte sind wir Verantwortlicher im Sinne der DSGVO.
+        </li>
+        <li>
+          <strong>Profi-Bereich – Inhalte über Klient:innen:</strong> Gibt eine Fachkraft Angaben
+          zu einem Kind ein (z. B. Alter, Förderziele, Beobachtungen), ist die Fachkraft bzw. ihre
+          Einrichtung Verantwortliche. Wir verarbeiten diese Angaben ausschließlich in ihrem
+          Auftrag als Auftragsverarbeiter nach Art. 28 DSGVO auf Grundlage eines
+          Auftragsverarbeitungsvertrags. Fragen zu diesen Daten richten Eltern bitte an die
+          jeweilige Fachkraft.
+        </li>
+      </ul>
+
+      <h2>3. Aufruf der Website (Server-Protokolle)</h2>
+      <p>
+        Beim Aufruf der Website verarbeitet unser Hoster <Placeholder>[HOSTER]</Placeholder>{" "}
+        technisch notwendige Verbindungsdaten (IP-Adresse, Zeitpunkt, aufgerufene Seite,
+        Browsertyp), um die Website auszuliefern und vor Angriffen zu schützen.
+        Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1
+        lit. f DSGVO). Diese Protokolle werden nach <Placeholder>[ANZAHL]</Placeholder> Tagen
+        gelöscht. Wir verwenden keine Analyse- oder Statistikdienste.
+      </p>
+
+      <h2>4. Registrierung und Anmeldung im Profi-Bereich</h2>
+      <p>Für ein Konto verarbeiten wir:</p>
+      <ul>
+        <li>E-Mail-Adresse und Passwort (nur als verschlüsselter Hash gespeichert),</li>
+        <li>optional einen Anzeigenamen sowie Ihren Beruf (Psychomotorik, Ergotherapie, andere),</li>
+        <li>Sprache, Tarif und die gewählte Aufbewahrungsdauer,</li>
+        <li>
+          Zeitpunkt und Version Ihrer Bestätigungen bei der Registrierung (Kenntnisnahme dieser
+          Datenschutzerklärung; Zusage, keine Namen oder identifizierenden Daten von Kindern
+          einzugeben).
+        </li>
+      </ul>
+      <p>
+        Zweck ist die Bereitstellung des Kontos und der Profi-Werkzeuge. Rechtsgrundlage ist die
+        Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1 lit. b DSGVO); die Protokollierung der
+        Bestätigungen dient der Erfüllung unserer Nachweispflichten (Art. 6 Abs. 1 lit. c und
+        lit. f DSGVO). Für den Versand von Bestätigungs- und Anmeldelinks verwenden wir Ihre
+        E-Mail-Adresse.
+      </p>
+
+      <h2>5. Eingaben, Ergebnisse und KI-Verarbeitung</h2>
+      <p>
+        Wenn Sie ein Werkzeug nutzen (z. B. Stundenplaner, Arbeitsblattgenerator,
+        Dokumentation), werden Ihre Eingaben an ein KI-Modell gesendet, das daraus einen
+        Vorschlag erstellt. Dabei gilt:
+      </p>
+      <ul>
+        <li>
+          <strong>Kürzel statt Namen:</strong> Bitte geben Sie keine Namen, Geburtsdaten,
+          Adressen, Schulnamen oder sonstige identifizierende Angaben ein. Für die Dokumentation
+          ist ausschließlich ein Kürzel vorgesehen.
+        </li>
+        <li>
+          <strong>Automatischer Filter:</strong> Vor jeder KI-Anfrage entfernt unser Server
+          automatisch erkennbare E-Mail-Adressen, Telefonnummern, Datumsangaben,
+          luxemburgische Matrikelnummern, IBAN und typische Namensangaben und informiert Sie
+          darüber.
+        </li>
+        <li>
+          <strong>Kein Training:</strong> Ihre Eingaben und Ergebnisse werden nicht zum Training
+          von KI-Modellen verwendet.
+        </li>
+        <li>
+          <strong>Keine Protokollierung:</strong> Wir speichern Eingaben nicht in Server-Logs.
+          Gespeichert werden Ergebnisse nur in Ihrem Verlauf, den nur Sie einsehen können.
+        </li>
+        <li>
+          <strong>Nutzungszähler:</strong> Um Missbrauch und Kosten zu begrenzen, zählen wir die
+          Anzahl Ihrer KI-Anfragen pro Tag (nur Zeitpunkt und Werkzeug, ohne Inhalte).
+        </li>
+      </ul>
+      <p>
+        Für Ihre eigenen Angaben ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO. Soweit Sie
+        Angaben über Klient:innen verarbeiten, die Gesundheitsdaten sein können (Art. 9 DSGVO),
+        handeln wir als Auftragsverarbeiter nach Art. 28 DSGVO; die Rechtsgrundlage liegt bei
+        der verantwortlichen Fachkraft (typischerweise Art. 9 Abs. 2 lit. h in Verbindung mit
+        Abs. 3 DSGVO, Verarbeitung durch Personen, die dem Berufsgeheimnis unterliegen).
+      </p>
+      <p>
+        Die KI-Verarbeitung erfolgt in dieser Installation über:{" "}
+        <Placeholder>[AWS BEDROCK, REGION EU-CENTRAL-1 (FRANKFURT) – ODER – ANTHROPIC API]</Placeholder>
+        . KI-Ergebnisse können fehlerhaft sein und müssen fachlich geprüft werden; sie sind
+        keine Diagnose.
+      </p>
+
+      <h2>6. Empfänger und Auftragsverarbeiter</h2>
+      <p>
+        Wir setzen sorgfältig ausgewählte Dienstleister ein, mit denen
+        Auftragsverarbeitungsverträge nach Art. 28 DSGVO bestehen:
+      </p>
+      <ul>
+        <li>
+          <strong>Supabase</strong> (Supabase Inc., USA) – Datenbank und Anmeldung. Speicherort
+          der Daten: Rechenzentrum in der EU (Frankfurt am Main, Region eu-central-1).
+        </li>
+        <li>
+          <strong>KI-Verarbeitung</strong> – je nach Einrichtung eine der folgenden Varianten:
+          <ul>
+            <li>
+              Amazon Web Services EMEA SARL, 38 Avenue John F. Kennedy, L-1855 Luxemburg –
+              Amazon Bedrock in der Region eu-central-1 (Frankfurt), oder
+            </li>
+            <li>Anthropic PBC, San Francisco, USA – Claude API.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Hosting:</strong> <Placeholder>[HOSTER]</Placeholder>, Region{" "}
+          <Placeholder>[REGION]</Placeholder>.
+        </li>
+        <li>
+          <strong>E-Mail-Versand</strong> für Bestätigungs- und Anmeldelinks:{" "}
+          <Placeholder>[E-MAIL-DIENST]</Placeholder>.
+        </li>
+      </ul>
+      <p>Eine Weitergabe an sonstige Dritte, zu Werbezwecken oder ein Verkauf von Daten findet nicht statt.</p>
+
+      <h2>7. Übermittlung in Drittländer</h2>
+      <p>
+        Wir speichern Ihre Daten in der EU. Einige Dienstleister haben ihren Sitz in den USA
+        (z. B. Supabase Inc., Anthropic PBC). Soweit dabei eine Übermittlung oder ein Zugriff
+        aus einem Drittland möglich ist, stützen wir diese auf einen Angemessenheitsbeschluss
+        der EU-Kommission (EU-US Data Privacy Framework, sofern der Anbieter zertifiziert ist)
+        oder auf Standardvertragsklauseln nach Art. 46 Abs. 2 lit. c DSGVO. Bei Nutzung von
+        Amazon Bedrock in der Region Frankfurt erfolgt die KI-Verarbeitung in der EU. Eine
+        Kopie der Garantien erhalten Sie auf Anfrage.
+      </p>
+
+      <h2>8. Speicherdauer</h2>
+      <ul>
+        <li>
+          <strong>Gespeicherte Ergebnisse:</strong> werden automatisch nach 30, 90 oder 365 Tagen
+          gelöscht – je nach Ihrer Einstellung im Datenschutz-Center (Standard: 365 Tage).
+        </li>
+        <li>
+          <strong>Vorlagen:</strong> bleiben gespeichert, bis Sie sie oder Ihr Konto löschen.
+        </li>
+        <li>
+          <strong>Konto, Profil und Bestätigungen:</strong> bis zur Löschung Ihres Kontos.
+        </li>
+        <li>
+          <strong>Nutzungszähler der KI-Anfragen:</strong> 30 Tage.
+        </li>
+        <li>
+          Gesetzliche Aufbewahrungspflichten (z. B. für Rechnungen nach Einführung des Abos)
+          bleiben unberührt.
+        </li>
+      </ul>
+
+      <h2>9. Cookies</h2>
+      <p>
+        Wir setzen ausschließlich ein technisch notwendiges Cookie für die Anmeldung im
+        Profi-Bereich (Sitzungs-Cookie von Supabase Auth). Es ist für die Bereitstellung des
+        von Ihnen ausdrücklich gewünschten Dienstes unbedingt erforderlich und daher nach
+        Art. 4 Abs. 3 lit. e des luxemburgischen Gesetzes vom 30. Mai 2005 ohne Einwilligung
+        zulässig. Wir verwenden keine Analyse-, Werbe- oder Tracking-Cookies und keine
+        Dienste von Drittanbietern im Browser. Im Elternbereich werden keine Cookies gesetzt.
+      </p>
+
+      <h2>10. Schriftarten</h2>
+      <p>
+        Alle Schriftarten werden von unserem eigenen Server ausgeliefert. Beim Aufruf der
+        Website wird keine Verbindung zu Servern von Google oder anderen Schriftanbietern
+        hergestellt.
+      </p>
+
+      <h2>11. Ihre Rechte</h2>
+      <p>Sie haben nach der DSGVO das Recht auf:</p>
+      <ul>
+        <li>Auskunft über Ihre gespeicherten Daten (Art. 15),</li>
+        <li>Berichtigung unrichtiger Daten (Art. 16),</li>
+        <li>Löschung (Art. 17),</li>
+        <li>Einschränkung der Verarbeitung (Art. 18),</li>
+        <li>Datenübertragbarkeit (Art. 20),</li>
+        <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21),</li>
+        <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3).</li>
+      </ul>
+      <p>
+        Im <strong>Datenschutz-Center</strong> des Profi-Bereichs können Sie jederzeit selbst
+        alle Ihre Daten als Datei exportieren (Art. 20), die Aufbewahrungsdauer festlegen und Ihr
+        Konto mit allen Inhalten endgültig löschen (Art. 17). Für alle weiteren Anliegen
+        schreiben Sie uns an <Placeholder>[E-MAIL]</Placeholder>. Wir antworten innerhalb eines
+        Monats.
+      </p>
+
+      <h2>12. Beschwerderecht</h2>
+      <p>
+        Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. In
+        Luxemburg ist dies die:
+      </p>
+      <p>
+        Commission nationale pour la protection des données (CNPD)
+        <br />
+        15, Boulevard du Jazz
+        <br />
+        L-4370 Belvaux
+        <br />
+        <a href="https://cnpd.public.lu" rel="noopener noreferrer" target="_blank">
+          cnpd.public.lu
+        </a>
+      </p>
+
+      <h2>13. Datensicherheit</h2>
+      <p>
+        Wir schützen Ihre Daten durch technische und organisatorische Maßnahmen, unter anderem:
+        verschlüsselte Übertragung (HTTPS), Speicherung in der EU, strikte Zugriffsregeln in der
+        Datenbank (jede Fachkraft sieht ausschließlich eigene Daten), automatische Entfernung
+        von Kontaktdaten vor KI-Anfragen, keine Protokollierung von Eingaben, Begrenzung der
+        Anfragen pro Tag und restriktive Sicherheitseinstellungen des Browsers.
+      </p>
+
+      <h2>14. Kinder</h2>
+      <p>
+        Motorika richtet sich an Erwachsene: Eltern und Fachkräfte. Kinder sollen die Website
+        nicht selbst nutzen und kein Konto anlegen. Im Elternbereich werden keine Daten über
+        Kinder erhoben. Im Profi-Bereich arbeiten Fachkräfte ausschließlich mit Kürzeln.
+      </p>
+
+      <h2>15. Änderungen</h2>
+      <p>
+        Wir passen diese Datenschutzerklärung an, wenn sich die Website, unsere Dienstleister
+        oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte Fassung. Über
+        wesentliche Änderungen informieren wir registrierte Nutzer:innen. Siehe auch unser{" "}
+        <Link href="/impressum">Impressum</Link>.
+      </p>
+    </Prose>
+  );
+}
