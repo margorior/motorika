@@ -3,13 +3,14 @@ import { cn } from "@/lib/cn";
 
 type Tone = "primary" | "accent" | "accentSolid" | "neutral" | "outline" | "onDark";
 
+// Runde Chips: weich gefüllt (Koralle hell + dunkle Koralle) oder weiß mit Schatten.
 const tones: Record<Tone, string> = {
-  primary: "bg-primary-soft text-primary-hover",
-  accent: "bg-accent-soft text-[#6b4a00]",
-  accentSolid: "bg-accent text-accent-ink",
-  neutral: "bg-bg text-muted border border-line",
-  outline: "bg-surface text-ink border border-line",
-  onDark: "bg-white/15 text-white",
+  primary: "bg-primary-soft text-primary",
+  accent: "bg-primary-soft text-primary",
+  accentSolid: "bg-coral text-ink",
+  neutral: "bg-fill text-subtle",
+  outline: "bg-surface text-subtle shadow-chip",
+  onDark: "bg-white/20 text-white",
 };
 
 export function Badge({
@@ -20,7 +21,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold",
+        "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold",
         tones[tone],
         className,
       )}

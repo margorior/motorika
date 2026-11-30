@@ -31,7 +31,7 @@ export function RequirePro({ children }: { children: ReactNode }) {
         <span className="mx-auto grid size-12 place-items-center rounded-xl bg-accent-soft">
           <Lock aria-hidden className="size-6" />
         </span>
-        <h1 className="mt-4 text-2xl font-bold">{t.app.proGateTitle}</h1>
+        <h1 className="mt-4 text-2xl font-extrabold">{t.app.proGateTitle}</h1>
         <p className="mt-2 text-muted">{t.app.proGateText}</p>
         <div className="mt-6">
           {checkout ? (
@@ -51,7 +51,7 @@ export function RequirePro({ children }: { children: ReactNode }) {
 export function ToolLoading() {
   const t = useT();
   return (
-    <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-6" role="status">
+    <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-surface shadow-soft p-6" role="status">
       <LoaderCircle aria-hidden className="size-5 animate-spin text-primary" />
       <span className="text-muted">{t.app.loadingSession}</span>
     </div>

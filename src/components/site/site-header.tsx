@@ -31,7 +31,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
     );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur no-print">
+    <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md no-print">
       <a
         href="#inhalt"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2"
@@ -45,7 +45,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-ink hover:bg-primary-soft hover:text-primary-hover"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-semibold text-subtle hover:bg-surface hover:text-ink hover:shadow-chip"
             >
               {l.label}
             </Link>
@@ -56,24 +56,24 @@ export function SiteHeader({ lang }: { lang: Locale }) {
           <div className="hidden items-center gap-2 lg:flex">{authButtons("ghost")}</div>
           <details className="group relative lg:hidden">
             <summary
-              className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden"
+              className="grid size-11 cursor-pointer list-none place-items-center rounded-full bg-surface shadow-soft [&::-webkit-details-marker]:hidden"
               aria-label={t.common.menu}
             >
               <Menu aria-hidden className="size-5" />
             </summary>
-            <div className="absolute right-0 top-13 w-64 rounded-2xl border border-line bg-surface p-2 shadow-lg">
+            <div className="absolute right-0 top-13 w-64 rounded-2xl bg-surface p-2 shadow-raised">
               <nav aria-label={t.nav.mainNav} className="flex flex-col">
                 {links.map((l) => (
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="flex min-h-11 items-center rounded-xl px-3 text-[0.95rem] font-medium hover:bg-primary-soft"
+                    className="flex min-h-11 items-center rounded-xl px-3 text-[0.95rem] font-semibold hover:bg-primary-soft hover:text-primary"
                   >
                     {l.label}
                   </Link>
                 ))}
               </nav>
-              <div className="mt-2 grid gap-2 border-t border-line pt-2">{authButtons("secondary")}</div>
+              <div className="mt-2 grid gap-2 border-t border-line pt-3">{authButtons("secondary")}</div>
             </div>
           </details>
         </div>

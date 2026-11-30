@@ -80,6 +80,7 @@ export const fr: Dictionary = {
 
   landing: {
     heroEyebrow: "Psychomotricité · Ergothérapie · École",
+    illustrationAlt: "Salle de psychomotricité avec tapis de gym, banc d’équilibre, ballon, cerceaux et espalier",
     heroTitle: "Préparer en quelques minutes, pas en quelques heures.",
     heroText:
       "Motorika prépare des plans de séance, des fiches d’exercices et du matériel pour la psychomotricité et l’ergothérapie – concrets, prêts à imprimer et respectueux de la vie privée, sur des serveurs situés dans l’UE.",
@@ -362,7 +363,9 @@ export const fr: Dictionary = {
       datenschutz: "Centre de confidentialité",
       groupTools: "Outils",
       groupAccount: "Compte",
+      more: "Plus",
     },
+    navShort: { dashboard: "Accueil", stunde: "Séance", arbeitsblatt: "Fiches", material: "Matériel" },
     demoLabel: "Mode démo",
     demoBanner:
       "Démo – rien n’est enregistré. Sans base de données, ni connexion ni IA\u00a0; les fiches d’exercices et le matériel fonctionnent.",

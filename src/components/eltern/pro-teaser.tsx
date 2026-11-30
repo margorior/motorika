@@ -1,24 +1,21 @@
-import { ArrowRight, Sparkles } from "lucide-react";
 import { getDictionary, lp, type Locale } from "@/lib/i18n";
 import { ButtonLink } from "@/components/ui/button";
+import { SoftDots } from "@/components/ui/soft-dots";
+import { IsoRoom } from "@/components/site/iso-room";
 
 export function ProTeaser({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
   return (
-    <div className="flex flex-col gap-5 rounded-[var(--radius-card)] bg-primary p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-      <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/12">
-          <Sparkles aria-hidden className="size-6 text-accent" />
-        </span>
-        <div>
-          <h2 className="text-xl font-bold sm:text-2xl">{t.eltern.teaserTitle}</h2>
-          <p className="mt-1 max-w-xl text-white/85">{t.eltern.teaserText}</p>
-        </div>
+    <div className="relative grid items-center gap-6 overflow-hidden rounded-[24px] bg-surface p-6 shadow-raised sm:p-8 md:grid-cols-[1fr_260px]">
+      <SoftDots variant="center" />
+      <div className="relative">
+        <h2 className="text-xl font-extrabold sm:text-2xl">{t.eltern.teaserTitle}</h2>
+        <p className="mt-2 max-w-xl leading-relaxed text-muted">{t.eltern.teaserText}</p>
+        <ButtonLink href={lp(lang, "/#profi")} size="lg" className="mt-6 w-full sm:w-auto">
+          {t.eltern.teaserCta}
+        </ButtonLink>
       </div>
-      <ButtonLink href={lp(lang, "/#profi")} variant="accent" size="lg" className="shrink-0">
-        {t.eltern.teaserCta}
-        <ArrowRight aria-hidden className="size-4" />
-      </ButtonLink>
+      <IsoRoom label={t.landing.illustrationAlt} className="relative mx-auto hidden max-w-[260px] md:block" />
     </div>
   );
 }

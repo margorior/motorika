@@ -33,9 +33,27 @@ export function StundeView({ data, meta }: { data: StundeOutput; meta?: string }
       </div>
 
       <ResultSection title={S.ablauf}>
+        {/* Zeitleiste wie im Entwurf: Breite proportional zu den Minuten */}
+        <div aria-hidden className="mb-4 flex gap-1 text-xs font-bold">
+          {phases.map(({ key, label, phase }, i) => (
+            <span
+              key={key}
+              style={{ flex: `${Math.max(phase.minuten || 1, 1)} 1 0` }}
+              className={
+                i === 0
+                  ? "truncate rounded-lg bg-primary-soft px-2 py-1.5 text-primary"
+                  : i === 1
+                    ? "truncate rounded-lg bg-primary px-2 py-1.5 text-white"
+                    : "truncate rounded-lg bg-fill-strong px-2 py-1.5 text-subtle"
+              }
+            >
+              {label} {phase.minuten}′
+            </span>
+          ))}
+        </div>
         <ol className="space-y-4">
           {phases.map(({ key, label, phase }) => (
-            <li key={key} className="break-inside-avoid rounded-xl border border-line p-4 print:border-[#999]">
+            <li key={key} className="break-inside-avoid rounded-2xl bg-fill/70 p-4 print:border print:border-[#999]">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-display text-base font-bold">
                   {label}
@@ -65,11 +83,11 @@ export function StundeView({ data, meta }: { data: StundeOutput; meta?: string }
 
       <ResultSection title={S.differenzierung}>
         <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2">
-          <div className="rounded-xl bg-bg p-4 print:bg-transparent print:p-0">
+          <div className="rounded-2xl bg-fill/70 p-4 print:bg-transparent print:p-0">
             <p className="mb-1.5 text-sm font-semibold uppercase tracking-wide text-muted">{S.leichter}</p>
             <BulletList items={data.differenzierung.leichter} />
           </div>
-          <div className="rounded-xl bg-bg p-4 print:bg-transparent print:p-0">
+          <div className="rounded-2xl bg-fill/70 p-4 print:bg-transparent print:p-0">
             <p className="mb-1.5 text-sm font-semibold uppercase tracking-wide text-muted">{S.schwerer}</p>
             <BulletList items={data.differenzierung.schwerer} />
           </div>
@@ -87,7 +105,7 @@ export function StundeView({ data, meta }: { data: StundeOutput; meta?: string }
           <BulletList items={data.dokumentation} />
         </ResultSection>
         <ResultSection title={S.hausaufgabe}>
-          <p className="rounded-xl bg-accent-soft p-4 leading-relaxed print:bg-transparent print:p-0">
+          <p className="rounded-2xl bg-primary-soft p-4 leading-relaxed print:bg-transparent print:p-0">
             {data.hausaufgabe}
           </p>
         </ResultSection>

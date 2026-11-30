@@ -77,7 +77,7 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
   return (
     <div className="space-y-4">
       <form
-        className="rounded-[20px] border border-line bg-surface p-3 shadow-[0_8px_30px_rgb(20_32_30/0.05)] focus-within:border-primary"
+        className="rounded-[20px] bg-surface p-3 shadow-raised focus-within:ring-4 focus-within:ring-coral/20 sm:p-4"
         onSubmit={(e) => {
           e.preventDefault();
           void submit(query);
@@ -99,11 +99,16 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
             }
           }}
           placeholder={D.inputPlaceholder}
-          className="w-full resize-none bg-transparent px-2 py-1.5 text-base leading-relaxed placeholder:text-[#7c8784] focus:outline-none"
+          className="w-full resize-none bg-transparent px-2 py-1.5 text-base font-medium leading-relaxed placeholder:font-normal placeholder:text-muted focus:outline-none"
         />
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <p className="text-xs text-muted">{t.app.privacyHint}</p>
-          <Button type="submit" disabled={routing || frei.state.status === "loading" || query.trim().length < 3}>
+        <div className="flex flex-col gap-3 px-1 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-relaxed text-muted">{t.app.privacyHint}</p>
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full shrink-0 sm:w-auto"
+            disabled={routing || frei.state.status === "loading" || query.trim().length < 3}
+          >
             {routing ? (
               <LoaderCircle aria-hidden className="size-4 animate-spin" />
             ) : (
@@ -115,8 +120,8 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
       </form>
 
       <div>
-        <p className="mb-2 text-sm font-semibold text-muted">{D.examplesTitle}</p>
-        <ul className="flex flex-col gap-2">
+        <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.06em] text-muted">{D.examplesTitle}</p>
+        <ul className="flex flex-col gap-2.5">
           {D.examples.map((ex) => (
             <li key={ex}>
               <button
@@ -126,10 +131,10 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
                   void submit(ex);
                 }}
                 disabled={routing}
-                className="group flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left text-sm transition-colors hover:border-primary disabled:opacity-60"
+                className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[14px] bg-surface px-4 py-3 text-left text-[0.95rem] font-semibold shadow-soft transition-shadow hover:shadow-raised disabled:opacity-60"
               >
                 <span>{ex}</span>
-                <ArrowRight aria-hidden className="size-4 shrink-0 text-muted group-hover:text-primary" />
+                <ArrowRight aria-hidden className="size-5 shrink-0 text-coral transition-transform group-hover:translate-x-0.5" />
               </button>
             </li>
           ))}
@@ -137,7 +142,7 @@ export function DashboardPrompt({ aiEnabled }: { aiEnabled: boolean }) {
       </div>
 
       <div aria-live="polite" className="space-y-3">
-        {routeInfo ? <p className="text-sm font-medium text-primary">{routeInfo}</p> : null}
+        {routeInfo ? <p className="text-sm font-bold text-primary">{routeInfo}</p> : null}
         {error ? (
           <Alert tone="error" role="alert">
             {error}

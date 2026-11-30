@@ -8,7 +8,7 @@ export function DemoNotice({ lang }: { lang: Locale }) {
   if (!IS_DEMO) return null;
   const t = getDictionary(lang);
   return (
-    <div className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-[#f3d99a] bg-accent-soft p-4 text-sm">
+    <div className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-warn-soft p-4 text-sm text-ink">
       <p className="flex items-start gap-2">
         <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0" />
         <span>

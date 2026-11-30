@@ -16,7 +16,7 @@ export default async function RegisterPage({ params }: LangPageProps) {
   const t = getDictionary(lang);
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-12 sm:py-16">
-      <h1 className="text-3xl font-bold">{t.auth.registerTitle}</h1>
+      <h1 className="text-3xl font-extrabold">{t.auth.registerTitle}</h1>
       <p className="mt-2 text-muted">{t.auth.registerText}</p>
 
       <div className="mt-6 space-y-4">

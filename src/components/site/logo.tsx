@@ -2,19 +2,13 @@ import Link from "next/link";
 import { getDictionary, lp, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
-export function LogoMark({ className }: { className?: string }) {
+/** Logo-Zeichen „Soft“: Bogen + Punkt + Bodenlinie als Strich in Koralle. */
+export function LogoMark({ className, strokeWidth = 3.4 }: { className?: string; strokeWidth?: number }) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden className={cn("size-9", className)}>
-      <rect width="40" height="40" rx="11" fill="#0E6B5C" />
-      <path
-        d="M7 26c3.5-9 7-9 9.5 0s6 9 9.5 0 5-7 7-4"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="29" cy="12" r="4" fill="#F5B83D" />
+    <svg viewBox="0 0 40 40" aria-hidden className={cn("size-8", className)}>
+      <path d="M8 31c3.5-11 9.5-17.5 17.5-18.5" fill="none" stroke="#E8574D" strokeWidth={strokeWidth} strokeLinecap="round" />
+      <circle cx="30.5" cy="10.5" r="4.6" fill="none" stroke="#E8574D" strokeWidth={strokeWidth} />
+      <path d="M6 35h28" fill="none" stroke="#E8574D" strokeWidth={strokeWidth} strokeLinecap="round" />
     </svg>
   );
 }
@@ -25,10 +19,10 @@ export function Logo({ lang, href, className }: { lang: Locale; href?: string; c
     <Link
       href={href ?? lp(lang, "/")}
       aria-label={t.brand.logoAlt}
-      className={cn("inline-flex min-h-11 items-center gap-2.5", className)}
+      className={cn("inline-flex min-h-11 items-center gap-2", className)}
     >
       <LogoMark />
-      <span className="font-display text-xl font-bold tracking-tight text-ink">{t.brand.name}</span>
+      <span className="text-[1.3rem] font-extrabold tracking-tight text-ink">{t.brand.name}</span>
     </Link>
   );
 }

@@ -63,10 +63,10 @@ export function DiagnoseTool({
                     aria-pressed={input.diagnosis === q}
                     onClick={() => setInput((s) => ({ ...s, diagnosis: q }))}
                     className={cn(
-                      "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium",
+                      "inline-flex min-h-11 items-center rounded-full px-4 text-sm transition-[background-color,box-shadow,color]",
                       input.diagnosis === q
-                        ? "border-primary bg-primary text-white"
-                        : "border-line-strong bg-surface hover:border-primary",
+                        ? "bg-primary-soft font-bold text-primary"
+                        : "bg-surface font-semibold text-subtle shadow-chip hover:text-ink",
                     )}
                   >
                     {q}

@@ -1,22 +1,11 @@
 // Alle Schriften werden über next/font beim Build heruntergeladen und vom
 // eigenen Server ausgeliefert – kein Aufruf von Google-Servern im Browser.
-import {
-  Andika,
-  Bricolage_Grotesque,
-  Inter,
-  Lexend,
-  Playpen_Sans,
-} from "next/font/google";
+import { Andika, Lexend, Playpen_Sans, Plus_Jakarta_Sans } from "next/font/google";
 
-export const fontSans = Inter({
+// Oberfläche (Design „Soft“): Plus Jakarta Sans für Text und Überschriften.
+export const fontSans = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
-  variable: "--nf-inter",
-  display: "swap",
-});
-
-export const fontDisplay = Bricolage_Grotesque({
-  subsets: ["latin", "latin-ext"],
-  variable: "--nf-bricolage",
+  variable: "--nf-jakarta",
   display: "swap",
 });
 
@@ -45,7 +34,6 @@ export const fontPlaypen = Playpen_Sans({
 
 export const fontVariables = [
   fontSans.variable,
-  fontDisplay.variable,
   fontAndika.variable,
   fontLexend.variable,
   fontPlaypen.variable,

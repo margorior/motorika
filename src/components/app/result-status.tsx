@@ -19,7 +19,7 @@ export function ResultStatus({
   return (
     <div className="space-y-3 no-print" aria-live="polite">
       {status === "loading" ? (
-        <div className="flex items-center gap-3 rounded-[var(--radius-field)] border border-line bg-surface px-4 py-3 text-sm">
+        <div className="flex items-center gap-3 rounded-[var(--radius-field)] bg-surface shadow-soft px-4 py-3 text-sm">
           <LoaderCircle aria-hidden className="size-5 animate-spin text-primary" />
           {t.common.generating}
         </div>

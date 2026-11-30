@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ExerciseBrowser } from "@/components/eltern/exercise-browser";
 import { ProTeaser } from "@/components/eltern/pro-teaser";
 import { Badge } from "@/components/ui/badge";
+import { SoftDots } from "@/components/ui/soft-dots";
 import { getExercises } from "@/lib/exercises";
 import { getDictionary, langFromParams, type LangPageProps } from "@/lib/i18n";
 
@@ -18,13 +19,12 @@ export default async function ElternPage({ params }: LangPageProps) {
 
   return (
     <>
-      <section className="border-b border-line bg-accent-soft">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-          <Badge tone="accentSolid">
-            {t.landing.parentsSpaceBadge}
-          </Badge>
-          <h1 className="mt-3 text-3xl font-bold sm:text-5xl">{t.eltern.title}</h1>
-          <p className="mt-3 max-w-2xl text-base text-ink/80 sm:text-lg">{t.eltern.intro}</p>
+      <section className="relative overflow-hidden">
+        <div className="relative mx-auto max-w-6xl px-4 pb-4 pt-10 sm:px-6 sm:pt-14">
+          <SoftDots variant="header" className="hidden sm:block" />
+          <Badge tone="primary">{t.landing.parentsSpaceBadge}</Badge>
+          <h1 className="mt-3 text-[2rem] font-extrabold leading-tight sm:text-5xl">{t.eltern.title}</h1>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{t.eltern.intro}</p>
         </div>
       </section>
 

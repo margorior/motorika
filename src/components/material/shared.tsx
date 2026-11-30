@@ -28,19 +28,20 @@ export type Palette = {
 export function palette(color: boolean): Palette {
   return color
     ? {
-        ink: "#14201E",
-        muted: "#55625F",
-        primary: "#0E6B5C",
+        // Design „Soft“: Koralle als Akzent, weiche Koralle-Flächen
+        ink: "#1C2033",
+        muted: "#4B5263",
+        primary: "#E8574D",
         onPrimary: "#FFFFFF",
         accent: "#F5B83D",
-        onAccent: "#14201E",
-        softPrimary: "#E3F1EE",
+        onAccent: "#1C2033",
+        softPrimary: "#FCEBEA",
         softAccent: "#FDF1D6",
-        line: "#9AA5A1",
-        fold: "#B7C0BC",
-        cut: "#55625F",
+        line: "#A3A9B5",
+        fold: "#C3C8D0",
+        cut: "#4B5263",
         paper: "#FFFFFF",
-        footer: "#8A9592",
+        footer: "#8B91A0",
       }
     : {
         ink: "#000000",

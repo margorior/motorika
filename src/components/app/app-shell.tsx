@@ -9,7 +9,7 @@ import { useLang, useT } from "@/lib/i18n/client";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
 import { AppNav } from "./app-nav";
-import { MobileNav } from "./mobile-nav";
+import { BottomNav } from "./bottom-nav";
 
 function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
   const t = useT();
@@ -17,14 +17,14 @@ function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
   const router = useRouter();
   if (demo) {
     return (
-      <p className="flex items-center gap-2 px-3 text-sm text-muted">
-        <FlaskConical aria-hidden className="size-4" />
+      <p className="flex items-center gap-2 px-3 text-sm font-semibold text-muted">
+        <FlaskConical aria-hidden className="size-4 text-coral" />
         {t.app.demoLabel}
       </p>
     );
   }
   return (
-    <div className="space-y-2 px-1">
+    <div className="space-y-1 px-1">
       {email ? (
         <p className="truncate px-2 text-sm text-muted" title={email}>
           {email}
@@ -36,7 +36,7 @@ function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
           await getSupabase()?.auth.signOut();
           router.replace(lp(lang, "/"));
         }}
-        className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-[0.95rem] font-medium text-ink hover:bg-bg"
+        className="flex min-h-11 w-full items-center gap-3 rounded-[14px] px-2 text-[0.95rem] font-semibold text-subtle hover:bg-bg hover:text-ink"
       >
         <LogOut aria-hidden className="size-5 text-muted" />
         {t.auth.logout}
@@ -45,6 +45,11 @@ function AccountBox({ email, demo }: { email?: string; demo: boolean }) {
   );
 }
 
+/**
+ * Rahmen des Profi-Bereichs im Design „Soft“:
+ * - Desktop: weiße Seitenleiste links, Inhalt mit max. Breite.
+ * - Mobil: schlanke Kopfzeile + feste Navigationsleiste unten.
+ */
 export function AppShell({
   children,
   email,
@@ -57,46 +62,59 @@ export function AppShell({
   const t = useT();
   const lang = useLang();
   const account = (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2 px-3 text-sm text-muted">
-        <span>{t.language.label}</span>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2 px-3">
+        <span className="text-sm font-semibold text-muted">{t.language.label}</span>
         <LanguageSwitcher />
       </div>
       <AccountBox email={email} demo={demo} />
     </div>
   );
+
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur no-print">
-        <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <Logo lang={lang} href={lp(lang, "/app/")} />
-            <span className="hidden rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary-hover sm:inline">
-              {t.app.areaName}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher className="hidden sm:flex lg:hidden" />
-            <MobileNav footer={account} />
-          </div>
+      {/* Mobile Kopfzeile */}
+      <header className="sticky top-0 z-30 bg-bg/90 backdrop-blur-md no-print lg:hidden">
+        <div className="flex h-16 items-center justify-between gap-3 px-4">
+          <Logo lang={lang} href={lp(lang, "/app/")} />
+          <LanguageSwitcher />
         </div>
       </header>
-      {demo ? (
-        <div role="status" className="border-b border-[#f3d99a] bg-accent-soft px-4 py-2 text-center text-sm font-medium no-print">
-          {t.app.demoBanner}
-        </div>
-      ) : null}
+
       <div className="flex flex-1">
-        <aside className="hidden w-64 shrink-0 border-r border-line bg-surface no-print lg:block">
-          <div className="sticky top-16 flex max-h-[calc(100dvh-4rem)] flex-col gap-6 overflow-y-auto p-4">
+        <aside className="hidden w-[272px] shrink-0 bg-surface shadow-[1px_0_0_rgb(28_33_56/0.06)] no-print lg:block">
+          <div className="sticky top-0 flex h-dvh flex-col gap-6 overflow-y-auto p-4">
+            <div className="flex items-center justify-between px-1 pt-1">
+              <Logo lang={lang} href={lp(lang, "/app/")} />
+              <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-bold text-primary">
+                {t.app.areaName}
+              </span>
+            </div>
             <AppNav />
             <div className="mt-auto border-t border-line pt-4">{account}</div>
           </div>
         </aside>
-        <main id="inhalt" className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10 print:p-0">
-          <div className="mx-auto max-w-5xl">{children}</div>
+
+        <main
+          id="inhalt"
+          className="min-w-0 flex-1 px-4 pb-28 pt-4 sm:px-6 sm:pt-6 lg:px-10 lg:pb-12 lg:pt-10 print:p-0"
+        >
+          <div className="mx-auto max-w-5xl">
+            {demo ? (
+              <div
+                role="status"
+                className="mb-6 flex items-start gap-2.5 rounded-2xl bg-warn-soft px-4 py-3 text-sm font-semibold text-warn-ink no-print"
+              >
+                <FlaskConical aria-hidden className="mt-0.5 size-4 shrink-0" />
+                {t.app.demoBanner}
+              </div>
+            ) : null}
+            {children}
+          </div>
         </main>
       </div>
+
+      <BottomNav footer={account} />
     </div>
   );
 }

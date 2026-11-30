@@ -200,7 +200,7 @@ export function ArbeitsblattTool({
         <ResultStatus status={state.status} error={state.error} warning={state.warning} />
         {!aiEnabled ? <Alert tone="info">{aiUnavailableMessage(t)}</Alert> : null}
 
-        <details className="rounded-[var(--radius-card)] border border-line bg-surface p-4">
+        <details className="rounded-[var(--radius-card)] bg-surface shadow-soft p-4">
           <summary className="cursor-pointer text-sm font-semibold">{T.editTexts}</summary>
           <div className="mt-4 space-y-4">
             <Field label={T.fieldTitle} htmlFor="ab-title">

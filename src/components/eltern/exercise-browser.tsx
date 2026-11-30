@@ -39,10 +39,8 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors",
-        active
-          ? "border-accent bg-accent text-accent-ink"
-          : "border-line-strong bg-surface text-ink hover:border-[#d9a52f]",
+        "inline-flex min-h-11 items-center rounded-full px-4 text-sm transition-[background-color,box-shadow,color]",
+        active ? "bg-primary-soft font-bold text-primary" : "bg-surface font-semibold text-subtle shadow-chip hover:text-ink",
       )}
     >
       {children}
@@ -139,7 +137,7 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
           </label>
           <Search
             aria-hidden
-            className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-coral"
           />
           <input
             id="exercise-search"
@@ -150,7 +148,7 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
               setParam("q", e.target.value.trim() || null);
             }}
             placeholder={t.eltern.searchPlaceholder}
-            className="min-h-12 w-full rounded-full border border-line-strong bg-surface pl-12 pr-4 text-base placeholder:text-[#7c8784] focus:border-primary focus:outline-none focus:ring-3 focus:ring-primary/20"
+            className="min-h-14 w-full rounded-2xl bg-surface pl-12 pr-4 text-base font-semibold shadow-soft placeholder:font-normal placeholder:text-muted focus:outline-none focus:ring-4 focus:ring-coral/20"
           />
         </div>
         <button
@@ -158,12 +156,12 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
           onClick={() => setFiltersOpen((o) => !o)}
           aria-expanded={filtersOpen}
           aria-controls="exercise-filters"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold lg:hidden"
+          className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-surface px-4 text-sm font-bold shadow-soft lg:hidden"
         >
-          <SlidersHorizontal aria-hidden className="size-4" />
+          <SlidersHorizontal aria-hidden className="size-5 text-coral" />
           <span className="sr-only sm:not-sr-only">{t.eltern.filtersTitle}</span>
           {activeCount ? (
-            <span className="grid size-5 place-items-center rounded-full bg-accent text-xs">
+            <span className="grid size-5 place-items-center rounded-full bg-primary-soft text-xs text-primary">
               {activeCount}
             </span>
           ) : null}
@@ -174,12 +172,12 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
         <aside
           id="exercise-filters"
           className={cn(
-            "rounded-[var(--radius-card)] border border-line bg-surface p-5 lg:block lg:self-start",
+            "rounded-[var(--radius-card)] bg-surface shadow-soft p-5 lg:block lg:self-start",
             filtersOpen ? "block" : "hidden",
           )}
         >
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold">{t.eltern.filtersTitle}</h2>
+            <h2 className="text-base font-extrabold">{t.eltern.filtersTitle}</h2>
             {activeCount ? (
               <button
                 type="button"
@@ -202,7 +200,7 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
             {t.eltern.resultsCount(results.length)}
           </p>
           {results.length ? (
-            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
               {results.map((e) => (
                 <li key={e.slug}>
                   <ExerciseCard exercise={e} lang={lang} />
@@ -210,7 +208,7 @@ export function ExerciseBrowser({ exercises }: { exercises: Exercise[] }) {
               ))}
             </ul>
           ) : (
-            <div className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface p-8 text-center">
+            <div className="rounded-[var(--radius-card)] bg-surface shadow-soft p-8 text-center">
               <p className="font-semibold">{t.eltern.noResults}</p>
               <p className="mt-1 text-sm text-muted">{t.eltern.noResultsHint}</p>
             </div>

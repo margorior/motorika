@@ -132,7 +132,7 @@ function Entry({ id }: { id: string }) {
     return (
       <div className="space-y-4">
         <BackLink />
-        <p className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
+        <p className="rounded-[var(--radius-card)] bg-surface shadow-soft p-8 text-center text-muted">
           {V.notFound}
         </p>
       </div>
@@ -150,7 +150,7 @@ function Entry({ id }: { id: string }) {
         <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <Badge tone="primary">{t.app.tools[g.kind]}</Badge>
-            <h1 className="mt-2 text-2xl font-bold">{g.title || t.app.tools[g.kind]}</h1>
+            <h1 className="mt-2 text-2xl font-extrabold">{g.title || t.app.tools[g.kind]}</h1>
             <p className="mt-1 text-sm text-muted">
               {V.created(formatDate(g.created_at, lang))} ·{" "}
               {isTemplate ? V.neverExpires : g.expires_at ? V.expires(formatDate(g.expires_at, lang)) : V.neverExpires}
@@ -160,7 +160,7 @@ function Entry({ id }: { id: string }) {
             {toolHref ? (
               <Link
                 href={lp(lang, `${toolHref}?from=${g.id}`)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold hover:border-primary hover:text-primary"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface shadow-chip px-4 text-sm font-semibold hover:text-primary hover:shadow-raised"
               >
                 <ExternalLink aria-hidden className="size-4" />
                 {V.openTool}
@@ -205,7 +205,7 @@ export function VerlaufEntry() {
     return (
       <div className="space-y-4">
         <BackLink />
-        <p className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
+        <p className="rounded-[var(--radius-card)] bg-surface shadow-soft p-8 text-center text-muted">
           {V.demoEmpty}
         </p>
       </div>

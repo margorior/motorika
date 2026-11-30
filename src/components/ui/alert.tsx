@@ -4,18 +4,19 @@ import { cn } from "@/lib/cn";
 
 type Tone = "info" | "warning" | "error" | "success" | "privacy";
 
+// Hinweise als weiche Flächen ohne Rahmen (Design „Soft“).
 const styles: Record<Tone, string> = {
-  info: "bg-primary-soft border-[#c5e2db] text-ink",
-  privacy: "bg-primary-soft border-[#c5e2db] text-ink",
-  warning: "bg-accent-soft border-[#f3d99a] text-ink",
-  error: "bg-danger-soft border-[#f5c2bd] text-[#7a1a12]",
-  success: "bg-primary-soft border-[#c5e2db] text-ink",
+  info: "bg-surface text-body shadow-soft",
+  privacy: "bg-primary-soft text-body",
+  warning: "bg-warn-soft text-ink",
+  error: "bg-danger-soft text-[#7a1a12]",
+  success: "bg-primary-soft text-body",
 };
 
 const icons: Record<Tone, ReactNode> = {
-  info: <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />,
+  info: <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-coral" />,
   privacy: <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />,
-  warning: <TriangleAlert aria-hidden className="mt-0.5 size-5 shrink-0 text-[#8a5a00]" />,
+  warning: <TriangleAlert aria-hidden className="mt-0.5 size-5 shrink-0 text-warn-ink" />,
   error: <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0 text-danger" />,
   success: <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />,
 };
@@ -36,11 +37,11 @@ export function Alert({
   return (
     <div
       role={role}
-      className={cn("flex gap-3 rounded-[var(--radius-field)] border px-4 py-3 text-sm", styles[tone], className)}
+      className={cn("flex gap-3 rounded-2xl px-4 py-3.5 text-sm", styles[tone], className)}
     >
       {icons[tone]}
       <div className="min-w-0 space-y-1 leading-relaxed">
-        {title ? <p className="font-semibold">{title}</p> : null}
+        {title ? <p className={cn("font-extrabold", tone === "privacy" && "text-primary")}>{title}</p> : null}
         {children ? <div>{children}</div> : null}
       </div>
     </div>

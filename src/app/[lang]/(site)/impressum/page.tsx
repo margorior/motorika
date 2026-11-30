@@ -14,7 +14,7 @@ export default async function ImpressumPage({ params }: LangPageProps) {
   const t = getDictionary(lang);
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold sm:text-4xl">{t.nav.impressum}</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">{t.nav.impressum}</h1>
       <p className="mt-2 text-sm text-muted">
         {t.legal.asOf} <Placeholder>{t.legal.datePlaceholder}</Placeholder>
       </p>

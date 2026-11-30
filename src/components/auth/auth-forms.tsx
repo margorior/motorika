@@ -246,7 +246,7 @@ export function RegisterForm() {
           </Select>
         </Field>
       </div>
-      <div className="rounded-[var(--radius-field)] border border-line bg-bg px-3 py-2">
+      <div className="rounded-[var(--radius-field)] bg-bg px-3 py-2">
         <Checkbox
           name="consent_privacy"
           required

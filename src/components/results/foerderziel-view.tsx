@@ -14,7 +14,7 @@ export function FoerderzielView({ data, age }: { data: FoerderzielOutput; age?: 
       <ResultSection title={S.aktivitaeten}>
         <ul className="grid gap-3 md:grid-cols-2 print:grid-cols-2">
           {data.aktivitaeten.map((a, i) => (
-            <li key={`${i}-${a.name}`} className="rounded-xl border border-line p-4 print:border-[#999]">
+            <li key={`${i}-${a.name}`} className="rounded-2xl bg-fill/70 p-4 print:border print:border-[#999]">
               <p className="font-semibold">{a.name}</p>
               <p className="mt-1 text-sm leading-relaxed text-ink/85">{a.beschreibung}</p>
               {a.alter ? <p className="mt-2 text-xs font-medium text-muted">{a.alter}</p> : null}
@@ -76,7 +76,7 @@ export function FoerderzielView({ data, age }: { data: FoerderzielOutput; age?: 
           </div>
         ) : null}
         {data.begruendung.unsicherheit ? (
-          <p className="mt-4 flex gap-2 rounded-xl bg-accent-soft p-4 text-sm print:bg-transparent print:p-0">
+          <p className="mt-4 flex gap-2 rounded-2xl bg-primary-soft p-4 text-sm print:bg-transparent print:p-0">
             <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
             <span>
               <span className="font-semibold">{S.unsicherheit}: </span>

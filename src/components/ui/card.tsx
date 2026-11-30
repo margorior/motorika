@@ -1,12 +1,10 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
+/** Weiße Karte ohne Rahmen mit weichem Schatten (Design „Soft“). */
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div
-      className={cn("rounded-[var(--radius-card)] border border-line bg-surface", className)}
-      {...props}
-    />
+    <div className={cn("rounded-[var(--radius-card)] bg-surface shadow-soft print-reset", className)} {...props} />
   );
 }
 

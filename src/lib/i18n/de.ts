@@ -79,6 +79,7 @@ export const de = {
 
   landing: {
     heroEyebrow: "Psychomotorik · Ergotherapie · Schule",
+    illustrationAlt: "Psychomotorik-Raum mit Turnmatte, Balancierbank, Ball, Reifen und Sprossenwand",
     heroTitle: "Vorbereitung in Minuten statt Stunden.",
     heroText:
       "Motorika erstellt Stundenbilder, Arbeitsblätter und Fördermaterial für Psychomotorik und Ergotherapie – praxisnah, druckfertig und datenschutzfreundlich auf Servern in der EU.",
@@ -357,7 +358,9 @@ export const de = {
       datenschutz: "Datenschutz-Center",
       groupTools: "Werkzeuge",
       groupAccount: "Konto",
+      more: "Mehr",
     },
+    navShort: { dashboard: "Start", stunde: "Stunde", arbeitsblatt: "Blätter", material: "Material" },
     demoLabel: "Demo-Modus",
     demoBanner:
       "Demo – es wird nichts gespeichert. Ohne Datenbank gibt es keine Anmeldung und keine KI; Arbeitsblätter und Material funktionieren.",

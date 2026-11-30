@@ -81,7 +81,7 @@ export function FoerderzielTool({
                   key={s}
                   type="button"
                   onClick={() => setInput((st) => ({ ...st, goal: s }))}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-4 text-sm hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-sm font-semibold text-subtle shadow-chip hover:text-primary"
                 >
                   {s}
                 </button>

@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
             const t = getDictionary(l);
             return (
               <section key={l} lang={l}>
-                <h1 className="text-2xl font-bold">{t.common.notFoundTitle}</h1>
+                <h1 className="text-2xl font-extrabold">{t.common.notFoundTitle}</h1>
                 <p className="mt-1 text-muted">{t.common.notFoundText}</p>
                 {/* Absichtlich <a>: diese Seite liegt außerhalb der Sprach-Layouts */}
                 <a

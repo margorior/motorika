@@ -7,6 +7,12 @@ import { useLang, useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/cn";
 import { ACCOUNT_ITEMS, TOOL_ITEMS, type NavItem } from "./nav-items";
 
+/** Aktiver Menüpunkt? (Pfad ohne Sprachpräfix und ohne Slash am Ende, trailingSlash: true) */
+export function isNavActive(pathname: string, item: NavItem): boolean {
+  const path = pathname.replace(/^\/(de|fr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  return item.exact ? path === item.path : path === item.path || path.startsWith(`${item.path}/`);
+}
+
 function NavList({
   items,
   pathname,
@@ -18,12 +24,10 @@ function NavList({
 }) {
   const t = useT();
   const lang = useLang();
-  // Pfad ohne Sprachpräfix und ohne abschließenden Slash (trailingSlash: true)
-  const path = pathname.replace(/^\/(de|fr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   return (
-    <ul className="space-y-0.5">
+    <ul className="space-y-1">
       {items.map((item) => {
-        const active = item.exact ? path === item.path : path === item.path || path.startsWith(`${item.path}/`);
+        const active = isNavActive(pathname, item);
         const Icon = item.icon;
         return (
           <li key={item.path}>
@@ -32,11 +36,11 @@ function NavList({
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center gap-3 rounded-xl px-3 text-[0.95rem] font-medium transition-colors",
-                active ? "bg-primary-soft text-primary-hover" : "text-ink hover:bg-bg",
+                "flex min-h-11 items-center gap-3 rounded-[14px] px-3 text-[0.95rem] transition-colors",
+                active ? "bg-primary-soft font-bold text-primary" : "font-semibold text-subtle hover:bg-bg hover:text-ink",
               )}
             >
-              <Icon aria-hidden className={cn("size-5", active ? "text-primary" : "text-muted")} />
+              <Icon aria-hidden strokeWidth={1.8} className={cn("size-5", active ? "text-coral" : "text-muted")} />
               {t.app.nav[item.key]}
             </Link>
           </li>
@@ -52,13 +56,13 @@ export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label={t.nav.mainNav} className="space-y-6">
       <div>
-        <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
+        <p className="mb-1.5 px-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
           {t.app.nav.groupTools}
         </p>
         <NavList items={TOOL_ITEMS} pathname={pathname} onNavigate={onNavigate} />
       </div>
       <div>
-        <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wide text-muted">
+        <p className="mb-1.5 px-3 text-xs font-bold uppercase tracking-[0.06em] text-muted">
           {t.app.nav.groupAccount}
         </p>
         <NavList items={ACCOUNT_ITEMS} pathname={pathname} onNavigate={onNavigate} />

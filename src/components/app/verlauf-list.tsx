@@ -15,7 +15,7 @@ import { useSession } from "./session-provider";
 
 function Empty({ text }: { text: string }) {
   return (
-    <p className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface p-8 text-center text-muted">
+    <p className="rounded-[var(--radius-card)] bg-surface shadow-soft p-8 text-center text-muted">
       {text}
     </p>
   );
@@ -59,8 +59,8 @@ export function VerlaufList() {
           role="tab"
           aria-selected={tab.active}
           className={cn(
-            "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium",
-            tab.active ? "border-primary bg-primary text-white" : "border-line-strong bg-surface hover:border-primary",
+            "inline-flex min-h-11 items-center rounded-full px-4 text-sm transition-[background-color,box-shadow,color]",
+            tab.active ? "bg-primary-soft font-bold text-primary" : "bg-surface font-semibold text-subtle shadow-chip hover:text-ink",
           )}
         >
           {tab.label}
@@ -93,7 +93,7 @@ export function VerlaufList() {
           {current.list.map((g) => (
             <li
               key={g.id}
-              className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-surface shadow-soft p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">

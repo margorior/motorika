@@ -54,16 +54,17 @@ export function pathD(points: readonly Pt[], closed = false): string {
 export function makePalette(color: boolean): Palette {
   return color
     ? {
+        // Design „Soft“: Koralle für Beispiele/Markierungen, gelber Startpunkt wie im Entwurf
         color: true,
-        ink: "#14201E",
-        primary: "#0E6B5C",
+        ink: "#1C2033",
+        primary: "#E8574D",
         accent: "#F5B83D",
-        soft: "#E3F1EE",
+        soft: "#FCEBEA",
         softAccent: "#FDF1D6",
-        trace: "#8A9592",
-        guide: "#AEB9B5",
-        muted: "#55625F",
-        mark: "#0E6B5C",
+        trace: "#A3A9B5",
+        guide: "#C3C8D0",
+        muted: "#4B5263",
+        mark: "#E8574D",
       }
     : {
         color: false,

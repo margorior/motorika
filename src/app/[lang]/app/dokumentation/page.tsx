@@ -4,7 +4,7 @@ import { FileText } from "lucide-react";
 import { RequirePro, ToolLoading } from "@/components/app/pro-gate";
 import { BerichtLoader } from "@/components/app/tools/loaders";
 import { PageHeader } from "@/components/ui/page-header";
-import { getDictionary, langFromParams, type LangPageProps } from "@/lib/i18n";
+import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: LangPageProps): Promise<Metadata> {
   const t = getDictionary(await langFromParams(params));
@@ -12,10 +12,13 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
 }
 
 export default async function Page({ params }: LangPageProps) {
-  const t = getDictionary(await langFromParams(params));
+  const lang = await langFromParams(params);
+  const t = getDictionary(lang);
   return (
     <RequirePro>
       <PageHeader
+        backHref={lp(lang, "/app/")}
+        backLabel={t.common.back}
         icon={<FileText aria-hidden className="size-5" />}
         title={t.app.dokumentation.title}
         text={t.app.dokumentation.text}

@@ -12,7 +12,7 @@ export function FreiView({ data }: { data: FreiOutput }) {
         </ResultSection>
       ))}
       {data.hinweis ? (
-        <p className="flex gap-2 rounded-xl bg-accent-soft p-4 text-sm print:bg-transparent print:p-0">
+        <p className="flex gap-2 rounded-2xl bg-primary-soft p-4 text-sm print:bg-transparent print:p-0">
           <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
           {data.hinweis}
         </p>

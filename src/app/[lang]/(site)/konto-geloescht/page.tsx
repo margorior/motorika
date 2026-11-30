@@ -14,7 +14,7 @@ export default async function AccountDeletedPage({ params }: LangPageProps) {
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-16 text-center">
       <CircleCheck aria-hidden className="mx-auto size-12 text-primary" />
-      <h1 className="mt-4 text-3xl font-bold">{t.app.datenschutz.deleted}</h1>
+      <h1 className="mt-4 text-3xl font-extrabold">{t.app.datenschutz.deleted}</h1>
       <p className="mt-3 text-muted">{t.app.datenschutz.deletedText}</p>
       <div className="mt-8">
         <ButtonLink href={lp(lang, "/")}>{t.common.toHome}</ButtonLink>

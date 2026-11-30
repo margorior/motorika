@@ -4,7 +4,7 @@ import { PenLine } from "lucide-react";
 import { RequirePro, ToolLoading } from "@/components/app/pro-gate";
 import { ArbeitsblattLoader } from "@/components/app/tools/loaders";
 import { PageHeader } from "@/components/ui/page-header";
-import { getDictionary, langFromParams, type LangPageProps } from "@/lib/i18n";
+import { getDictionary, langFromParams, lp, type LangPageProps } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: LangPageProps): Promise<Metadata> {
   const t = getDictionary(await langFromParams(params));
@@ -12,10 +12,13 @@ export async function generateMetadata({ params }: LangPageProps): Promise<Metad
 }
 
 export default async function Page({ params }: LangPageProps) {
-  const t = getDictionary(await langFromParams(params));
+  const lang = await langFromParams(params);
+  const t = getDictionary(lang);
   return (
     <RequirePro>
       <PageHeader
+        backHref={lp(lang, "/app/")}
+        backLabel={t.common.back}
         icon={<PenLine aria-hidden className="size-5" />}
         title={t.app.arbeitsblatt.title}
         text={t.app.arbeitsblatt.text}

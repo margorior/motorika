@@ -1,36 +1,58 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------------
-   Motorika – Look "Turnhalle"
+   Motorika – Design „Soft“
+   Helle Fläche, weiße Karten ohne Rahmen mit weichen Schatten, Akzent Koralle.
+   Kontrast: Weiß auf Koralle nur ab 19 px fett; sonst dunkler Text.
    ------------------------------------------------------------------------ */
 
 @theme {
-  --color-bg: #f6f7f4;
+  --color-bg: #fbfbfd;
   --color-surface: #ffffff;
-  --color-ink: #14201e;
-  --color-muted: #55625f;
-  --color-line: #dde3e0;
-  --color-line-strong: #c3ccc8;
+  --color-ink: #1c2033;
+  --color-body: #2a3042;
+  --color-subtle: #4b5263;
+  --color-muted: #6b7280;
+  --color-fill: #f1f2f5;
+  --color-fill-strong: #eef0f4;
+  --color-line: #e3e5ea;
+  --color-line-strong: #d5d9e0;
 
-  --color-primary: #0e6b5c;
-  --color-primary-hover: #0a5247;
-  --color-primary-soft: #e3f1ee;
+  /* Koralle: Flächen, Icons, Punkte, große Buttons */
+  --color-coral: #e8574d;
+  --color-coral-hover: #d94b41;
+  --color-coral-mid: #f6bcb8;
+  --color-coral-line: #f9d5d3;
 
-  --color-accent: #f5b83d;
-  --color-accent-hover: #e8a724;
-  --color-accent-soft: #fdf1d6;
-  --color-accent-ink: #14201e;
+  /* „primary“ = dunkle Koralle für Text, Links und Icons auf hellem Grund (7:1) */
+  --color-primary: #973932;
+  --color-primary-hover: #7e2f29;
+  --color-primary-soft: #fcebea;
+
+  /* „accent“ (früher Gelb) folgt jetzt ebenfalls der Koralle */
+  --color-accent: #e8574d;
+  --color-accent-hover: #d94b41;
+  --color-accent-soft: #fcebea;
+  --color-accent-ink: #1c2033;
+
+  --color-warn-soft: #fdf1d6;
+  --color-warn-ink: #7a5200;
 
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
 
-  --radius-card: 16px;
-  --radius-field: 12px;
+  --radius-card: 18px;
+  --radius-field: 14px;
+
+  --shadow-soft: 0 10px 24px -14px rgb(28 33 56 / 0.28), 0 1px 3px rgb(28 33 56 / 0.06);
+  --shadow-raised: 0 16px 30px -18px rgb(28 33 56 / 0.4), 0 1px 3px rgb(28 33 56 / 0.06);
+  --shadow-chip: 0 6px 16px -10px rgb(28 33 56 / 0.35);
+  --shadow-cta: 0 16px 30px -14px rgb(232 87 77 / 0.55);
 }
 
 @theme inline {
-  --font-sans: var(--nf-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--nf-bricolage), var(--nf-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--nf-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--nf-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-andika: var(--nf-andika), ui-sans-serif, sans-serif;
   --font-druck: var(--nf-lexend), ui-sans-serif, sans-serif;
   --font-grundschrift: var(--nf-playpen), ui-sans-serif, sans-serif;
@@ -45,7 +67,6 @@
     background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
   }
 
   h1,
@@ -53,8 +74,12 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
   }
 
   p {
@@ -62,7 +87,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 3px solid var(--color-coral);
     outline-offset: 2px;
     border-radius: 6px;
   }
